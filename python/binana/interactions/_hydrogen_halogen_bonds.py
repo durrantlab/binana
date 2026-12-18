@@ -253,8 +253,11 @@ def _remove_extra_noh_hydrogen_bonds(
                 # There's a catastrophic problem
                 bad_score += 10000
             elif len(bad_scores) > 0:
-                # Nothing too catastrophic (use worst score based on angle).
-                bad_score += max(s[0] for s in bad_scores)
+                # Nothing too catastrophic (use worst score based on angle). A
+                # list comprehension rather than a generator expression:
+                # Transcrypt's max() accepts only a real array, and throws on
+                # the iterator a generator expression compiles to.
+                bad_score += max([s[0] for s in bad_scores])
 
             scores_and_bond_infs.append([bad_score, bond_inf])
 

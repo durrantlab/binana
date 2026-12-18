@@ -170,6 +170,80 @@ def strip_atom_indices(value: JSONValue) -> JSONValue:
     return value
 
 
+def describe_interaction(entry: JSONValue) -> str:
+    """Renders one detected interaction as a short, readable label.
+
+    A difference in how many interactions were found is only actionable if you
+    can see which ones, and the full JSON entries are far too verbose to put in
+    an assertion message.
+
+    Args:
+        entry: One element of an interaction list from BINANA's output.
+
+    Returns:
+        A one-line description naming the participating atoms, or a truncated
+        representation for anything not shaped like an interaction.
+    """
+
+    if not isinstance(entry, dict):
+        return repr(entry)[:120]
+
+    parts: List[str] = []
+    for side in ("ligandAtoms", "receptorAtoms"):
+        atoms = entry.get(side)
+        if not isinstance(atoms, list):
+            continue
+        names: List[str] = []
+        for atom in atoms:
+            if not isinstance(atom, dict):
+                continue
+            names.append(
+                str(atom.get("resName", "?")).strip()
+                + str(atom.get("resID", "?"))
+                + ":"
+                + str(atom.get("atomName", "?")).strip()
+            )
+        parts.append(side[: -len("Atoms")] + "=" + "/".join(names))
+
+    if not parts:
+        return repr(entry)[:120]
+    return " ".join(parts)
+
+
+def _describe_missing(
+    source: List[JSONValue], other: List[JSONValue], limit: int = 6
+) -> str:
+    """Summarizes the entries present in one list but not the other.
+
+    Matching is by the atoms involved rather than by exact numeric equality, so
+    that an entry differing only in the last decimal place is not reported as
+    missing.
+
+    Args:
+        source: The list whose exclusive entries are wanted.
+        other: The list to compare against.
+        limit: How many entries to name before truncating.
+
+    Returns:
+        A readable summary, or "none" if every entry has a counterpart.
+    """
+
+    other_labels = [describe_interaction(entry) for entry in other]
+    missing = [
+        describe_interaction(entry)
+        for entry in source
+        if describe_interaction(entry) not in other_labels
+    ]
+
+    if not missing:
+        return "none"
+    if len(missing) > limit:
+        return (
+            "; ".join(missing[:limit]) + " (and " + str(len(missing) - limit) + " more)"
+        )
+    return "; ".join(missing)
+
+
 def find_difference(
     actual: JSONValue,
     expected: JSONValue,
@@ -221,6 +295,10 @@ def find_difference(
                 + str(len(expected))
                 + " entries, got "
                 + str(len(actual))
+                + "\n  only in expected: "
+                + _describe_missing(expected, actual)
+                + "\n  only in actual:   "
+                + _describe_missing(actual, expected)
             )
         for i in range(len(expected)):
             difference = find_difference(

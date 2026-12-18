@@ -1341,12 +1341,13 @@ class Mol:
         for ring_index in range(len(all_rings)):
             ring = all_rings[ring_index]
             is_flat = True
-            for t in range(-3, len(ring) - 3):
-                # For transcrypt compatibility, don't use negative index.
-                while t < 0:
-                    t = t + len(ring)
-
-                # Also need to mod index for transcrypt.
+            for t in range(len(ring)):
+                # Every index below is taken modulo the ring size, so starting
+                # at zero walks the same set of four-atom windows as starting
+                # at -3 would. Transcrypt compiles a Python for loop into a
+                # C-style one, where reassigning the loop variable to bring a
+                # negative start into range also ends the loop, so the loop
+                # variable is left alone here.
                 pt1 = self.non_protein_atoms[ring[t % len(ring)]].coordinates
                 pt2 = self.non_protein_atoms[ring[(t + 1) % len(ring)]].coordinates
                 pt3 = self.non_protein_atoms[ring[(t + 2) % len(ring)]].coordinates
@@ -1589,6 +1590,13 @@ class Mol:
 
     # Return indecies of atoms in ring
     def all_rings_containing_atom(self, index):
+        # Transcrypt gives dictionary keys as strings, while the indices held
+        # in neighbor lists are numbers. A ring seeded from a key would
+        # therefore hold one string among numbers, and the membership tests
+        # that discard duplicate rings compare members strictly, so such a ring
+        # would not match a rotation of itself. In Python this is a no-op.
+        index = int(index)
+
         all_rings = []
 
         atom = self.all_atoms[index]
