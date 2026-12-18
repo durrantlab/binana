@@ -6,13 +6,13 @@ declare var Vue;
 
 /** An object containing the vue-component computed functions. */
 let computedFunctions = {
-    "itemsLeftMsg"(): string {
-        if (this["numItemsInQueue"] === 1) {
-            return "There is currently 1 item in the queue.";
-        } else {
-            return `There are currently ${this["numItemsInQueue"]} items in the queue.`;
-        }
+  itemsLeftMsg(): string {
+    if (this["numItemsInQueue"] === 1) {
+      return "There is currently 1 item in the queue.";
+    } else {
+      return `There are currently ${this["numItemsInQueue"]} items in the queue.`;
     }
+  },
 };
 
 /**
@@ -20,9 +20,9 @@ let computedFunctions = {
  * @returns void
  */
 function mountedFunction(): void {
-    // Start the countdown
-    this["countDownTimeLeft"] = this["countDownSeconds"];
-    setTimeout(this.nextCountDownTick, 1000);
+  // Start the countdown
+  this["countDownTimeLeft"] = this["countDownSeconds"];
+  setTimeout(this.nextCountDownTick, 1000);
 }
 
 /**
@@ -30,72 +30,72 @@ function mountedFunction(): void {
  * @returns void
  */
 export function setupQueueTimer(): void {
-    Vue.component("queue-timer", {
-        /**
-         * Get the data associated with this component.
-         * @returns any  The data.
-         */
-        "data"(): any {
-            return {
-                "countDownPaused": false,
-                "countDownTimeLeft": undefined
-            };
-        },
-        "watch": {},
-        "methods": {
-            /**
-             * If the countdown is enabled, decrement the countdown time by 1
-             * second and call the nextCountDownTick function again after 1
-             * second. In onProceed() if enough time has passed.
-             */
-            nextCountDownTick(): void {
-                if (this["countDownTimeLeft"] === -1) {
-                    // Not enabled from the beginning
-                    return;
-                }
-        
-                let newVal = this["countDownTimeLeft"] - 1;
-                if (newVal >= 0) {
-                    this["countDownTimeLeft"] = newVal;
-        
-                    if (!this["countDownPaused"]) {
-                        setTimeout(this.nextCountDownTick, 1000);
-                    }
-                } else {
-                    // Time up.
-                    this["onProceed"]();
-                }
-            },
+  Vue.component("queue-timer", {
+    /**
+     * Get the data associated with this component.
+     * @returns any  The data.
+     */
+    data(): any {
+      return {
+        countDownPaused: false,
+        countDownTimeLeft: undefined,
+      };
+    },
+    watch: {},
+    methods: {
+      /**
+       * If the countdown is enabled, decrement the countdown time by 1
+       * second and call the nextCountDownTick function again after 1
+       * second. In onProceed() if enough time has passed.
+       */
+      nextCountDownTick(): void {
+        if (this["countDownTimeLeft"] === -1) {
+          // Not enabled from the beginning
+          return;
+        }
 
-            /**
-             * Runs when user pauses or resumes countdown. If the count down is
-             * not paused, set a timeout to call the nextCountDownTick function.
-             */
-            "onPauseOrResume"(): void {
-                this["countDownPaused"] = !this["countDownPaused"];
-        
-                if (!this["countDownPaused"]) {
-                    setTimeout(this.nextCountDownTick, 1000);
-                }
-            },
+        let newVal = this["countDownTimeLeft"] - 1;
+        if (newVal >= 0) {
+          this["countDownTimeLeft"] = newVal;
 
-            /**
-             * Disable countdown timer, emit onProceed.
-             */
-            "onProceed"(): void {
-                this["countDownTimeLeft"] = -1;  // disable
-                this.$emit("onProceed");
-            },
+          if (!this["countDownPaused"]) {
+            setTimeout(this.nextCountDownTick, 1000);
+          }
+        } else {
+          // Time up.
+          this["onProceed"]();
+        }
+      },
 
-            /**
-             * Disable countdown timer, emit onStop.
-             */
-            "onStop"(): void {
-                this["countDownTimeLeft"] = -1;  // disable
-                this.$emit("onStop");
-            }
-        },
-        "template": /*html*/ `
+      /**
+       * Runs when user pauses or resumes countdown. If the count down is
+       * not paused, set a timeout to call the nextCountDownTick function.
+       */
+      onPauseOrResume(): void {
+        this["countDownPaused"] = !this["countDownPaused"];
+
+        if (!this["countDownPaused"]) {
+          setTimeout(this.nextCountDownTick, 1000);
+        }
+      },
+
+      /**
+       * Disable countdown timer, emit onProceed.
+       */
+      onProceed(): void {
+        this["countDownTimeLeft"] = -1; // disable
+        this.$emit("onProceed");
+      },
+
+      /**
+       * Disable countdown timer, emit onStop.
+       */
+      onStop(): void {
+        this["countDownTimeLeft"] = -1; // disable
+        this.$emit("onStop");
+      },
+    },
+    template: /*html*/ `
             <b-alert
                 v-if="countDownTimeLeft !== -1"
                 show variant="primary"
@@ -135,22 +135,22 @@ export function setupQueueTimer(): void {
                 </b-container>
             </b-alert>
         `,
-        "props": {
-            "countDownSeconds": {
-                "type": Number,
-                "default": 5
-            },
-            "numItemsInQueue": {
-                "type": Number,
-                "required": true
-            }
-        },
-        "computed": computedFunctions,
+    props: {
+      countDownSeconds: {
+        type: Number,
+        default: 5,
+      },
+      numItemsInQueue: {
+        type: Number,
+        required: true,
+      },
+    },
+    computed: computedFunctions,
 
-        /**
-         * Runs when the vue component is mounted.
-         * @returns void
-         */
-        "mounted": mountedFunction,
-    });
+    /**
+     * Runs when the vue component is mounted.
+     * @returns void
+     */
+    mounted: mountedFunction,
+  });
 }

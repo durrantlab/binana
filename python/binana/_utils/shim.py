@@ -13,6 +13,7 @@ argv = []
 # os.sep not available
 sep = "/"
 
+
 # os.mkdir not needed.
 def mkdir(d):
     # No need to make directories when using transcrypt.
@@ -27,6 +28,7 @@ class Path:
 
 
 path = Path()
+
 
 # sys.exit doesn't work
 def exit(n):
@@ -60,6 +62,7 @@ def dumps(data, indent=None):
 
     # __pragma__ ('skip')
     import json
+
     data_str = json.dumps(data, indent=indent, sort_keys=True, separators=(",", ": "))
     # __pragma__ ('noskip')
 
@@ -72,11 +75,13 @@ def r_just(s, c):
         s = " " + s
     return s
 
+
 # because key arguments don't seem to work in transcrypt.
 def _set_default(val, default):
     if val is None:
         val = default
     return val
+
 
 def round_to_thousandths_to_str(val):
     val = round(val, 3)

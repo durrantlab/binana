@@ -165,7 +165,7 @@ def _collect_pi_pi(pi_stacking_interactions, json_output):
         json_output["piPiStackingInteractions"][i] = {
             "ligandAtoms": [],
             "receptorAtoms": [],
-            "metrics": atom_pair[2]
+            "metrics": atom_pair[2],
         }
         for detail in individual_ligand_atoms_details:
             json_output["piPiStackingInteractions"][i]["ligandAtoms"].append(
@@ -212,7 +212,7 @@ def _collect_t_stacking(t_stacking_interactions, json_output):
         json_output["tStackingInteractions"][i] = {
             "ligandAtoms": [],
             "receptorAtoms": [],
-            "metrics": atom_pair[2]
+            "metrics": atom_pair[2],
         }
 
         for detail in individual_ligand_atoms_details:
@@ -304,7 +304,11 @@ def _collect_salt_bridge(salt_bridge_interactions, json_output):
                     detail_list.remove(detail)
         # add each detail to the appropriate key in ligand_atoms and receptor_atoms
         # add "ligandAtoms" and "receptorAtoms" keys to dictionary
-        json_output["saltBridges"][i] = {"ligandAtoms": [], "receptorAtoms": [], "metrics": atom_pair[2]}
+        json_output["saltBridges"][i] = {
+            "ligandAtoms": [],
+            "receptorAtoms": [],
+            "metrics": atom_pair[2],
+        }
         for detail in individual_ligand_atoms_details:
             json_output["saltBridges"][i]["ligandAtoms"].append(
                 _atom_details_to_dict(detail)
@@ -333,7 +337,7 @@ def _collect_metal_coordinations(metal_coordinations_interactions, json_output):
         json_output["metalCoordinations"][i] = {
             "ligandAtoms": [_atom_details_to_dict(ligand_atom_details)],
             "receptorAtoms": [_atom_details_to_dict(receptor_atom_details)],
-            "metrics": metal_coord_atoms[2]
+            "metrics": metal_coord_atoms[2],
         }
 
 
@@ -373,8 +377,8 @@ def collect(
         salt_bridges (dict, optional): A dictionary containing information
             about the salt-bridges protein/ligand interactions. Defaults to
             None.
-        metal_coordinations (dict, optional): A dictionary containing 
-            information about the metal-coordination protein/ligand 
+        metal_coordinations (dict, optional): A dictionary containing
+            information about the metal-coordination protein/ligand
             interactions. Defaults to None.
         pi_pi (dict, optional): A dictionary containing information about the
             pi-pi (stacking and T-shaped) protein/ligand interactions. Defaults

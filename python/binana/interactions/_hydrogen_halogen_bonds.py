@@ -90,7 +90,6 @@ def _update_mol_and_data(
             comment,
             {
                 "distance": dist,
-                
                 # Because if no hydrogens, angle might be None
                 "angle": angle,
             },

@@ -180,5 +180,5 @@ def _write_main(
             salt_bridges,
             metal_coordinations,
             ligand,
-            receptor
+            receptor,
         )

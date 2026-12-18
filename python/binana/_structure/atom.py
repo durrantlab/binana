@@ -309,7 +309,7 @@ class Atom:
         if resname in protein_resnames:
             # It's a protein, so determine hybridization that way.
             return self._has_sp3_geometry_if_protein(resname)
-        
+
         ncrs = [
             parent_mol.all_atoms[i].coordinates
             for i in self.indecies_of_atoms_connecting

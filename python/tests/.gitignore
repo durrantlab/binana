@@ -1,0 +1,7 @@
+# Cache of structures and ligand definitions downloaded by build_fixtures.py.
+# The fixtures built from them are committed, so this directory is disposable.
+_downloads/
+
+# Pytest scratch.
+.pytest_cache/
+__pycache__/

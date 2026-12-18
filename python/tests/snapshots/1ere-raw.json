@@ -1,0 +1,1087 @@
+{
+  "activeSiteFlexibility": {
+    "BACKBONE_ALPHA": 5,
+    "SIDECHAIN_ALPHA": 22,
+    "SIDECHAIN_OTHER": 2
+  },
+  "cationPiInteractions": [],
+  "closeContacts": [
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11269,
+          "atomName": "C1",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.6176330659700664
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 257,
+          "atomName": "O",
+          "chain": "A",
+          "resID": 346,
+          "resName": "LEU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11269,
+          "atomName": "C1",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.8918784667561144
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 289,
+          "atomName": "CB",
+          "chain": "A",
+          "resID": 350,
+          "resName": "ALA"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11270,
+          "atomName": "C2",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.2453958156132403
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 317,
+          "atomName": "OE2",
+          "chain": "A",
+          "resID": 353,
+          "resName": "GLU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11271,
+          "atomName": "C3",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.216932234287821
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 317,
+          "atomName": "OE2",
+          "chain": "A",
+          "resID": 353,
+          "resName": "GLU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11272,
+          "atomName": "O3",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.286081100642522
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 315,
+          "atomName": "CD",
+          "chain": "A",
+          "resID": 353,
+          "resName": "GLU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11272,
+          "atomName": "O3",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.5556438235571264
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 316,
+          "atomName": "OE1",
+          "chain": "A",
+          "resID": 353,
+          "resName": "GLU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11272,
+          "atomName": "O3",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 2.343358914037698
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 317,
+          "atomName": "OE2",
+          "chain": "A",
+          "resID": 353,
+          "resName": "GLU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11272,
+          "atomName": "O3",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.834889959307829
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 600,
+          "atomName": "O",
+          "chain": "A",
+          "resID": 387,
+          "resName": "LEU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11272,
+          "atomName": "O3",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.712555723487525
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 604,
+          "atomName": "CD2",
+          "chain": "A",
+          "resID": 387,
+          "resName": "LEU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11272,
+          "atomName": "O3",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.1515051959341593
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 664,
+          "atomName": "NH2",
+          "chain": "A",
+          "resID": 394,
+          "resName": "ARG"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11273,
+          "atomName": "C4",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.662990854479439
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 600,
+          "atomName": "O",
+          "chain": "A",
+          "resID": 387,
+          "resName": "LEU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11273,
+          "atomName": "C4",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.8919498969025805
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 601,
+          "atomName": "CB",
+          "chain": "A",
+          "resID": 387,
+          "resName": "LEU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11274,
+          "atomName": "C5",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.86163812390545
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 743,
+          "atomName": "CE2",
+          "chain": "A",
+          "resID": 404,
+          "resName": "PHE"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11275,
+          "atomName": "C6",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.6836461556452464
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 632,
+          "atomName": "CD2",
+          "chain": "A",
+          "resID": 391,
+          "resName": "LEU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11279,
+          "atomName": "C10",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.8038272831452224
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 743,
+          "atomName": "CE2",
+          "chain": "A",
+          "resID": 404,
+          "resName": "PHE"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11285,
+          "atomName": "C16",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.9583118876611976
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 895,
+          "atomName": "CD1",
+          "chain": "A",
+          "resID": 424,
+          "resName": "ILE"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11285,
+          "atomName": "C16",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.355409065970941
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1681,
+          "atomName": "ND1",
+          "chain": "A",
+          "resID": 524,
+          "resName": "HIS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11285,
+          "atomName": "C16",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.9397412351574546
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1683,
+          "atomName": "CE1",
+          "chain": "A",
+          "resID": 524,
+          "resName": "HIS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11286,
+          "atomName": "C17",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.441293070925519
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1681,
+          "atomName": "ND1",
+          "chain": "A",
+          "resID": 524,
+          "resName": "HIS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11286,
+          "atomName": "C17",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.8823223719830384
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1683,
+          "atomName": "CE1",
+          "chain": "A",
+          "resID": 524,
+          "resName": "HIS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11287,
+          "atomName": "O17",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.8475106237670085
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 241,
+          "atomName": "CE",
+          "chain": "A",
+          "resID": 343,
+          "resName": "MET"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11287,
+          "atomName": "O17",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.9541090020382557
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1680,
+          "atomName": "CG",
+          "chain": "A",
+          "resID": 524,
+          "resName": "HIS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11287,
+          "atomName": "O17",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 2.8039425814377745
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1681,
+          "atomName": "ND1",
+          "chain": "A",
+          "resID": 524,
+          "resName": "HIS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11287,
+          "atomName": "O17",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.469397209891069
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1683,
+          "atomName": "CE1",
+          "chain": "A",
+          "resID": 524,
+          "resName": "HIS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11287,
+          "atomName": "O17",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.5164199123540394
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1685,
+          "atomName": "N",
+          "chain": "A",
+          "resID": 525,
+          "resName": "LEU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11287,
+          "atomName": "O17",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.3311924291460584
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1686,
+          "atomName": "CA",
+          "chain": "A",
+          "resID": 525,
+          "resName": "LEU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11287,
+          "atomName": "O17",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.355012667636291
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1689,
+          "atomName": "CB",
+          "chain": "A",
+          "resID": 525,
+          "resName": "LEU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11287,
+          "atomName": "O17",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.85804963679837
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1691,
+          "atomName": "CD1",
+          "chain": "A",
+          "resID": 525,
+          "resName": "LEU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11288,
+          "atomName": "C18",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.979557890017429
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1689,
+          "atomName": "CB",
+          "chain": "A",
+          "resID": 525,
+          "resName": "LEU"
+        }
+      ]
+    }
+  ],
+  "closestContacts": [
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11272,
+          "atomName": "O3",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 2.343358914037698
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 317,
+          "atomName": "OE2",
+          "chain": "A",
+          "resID": 353,
+          "resName": "GLU"
+        }
+      ]
+    }
+  ],
+  "electrostaticEnergies": {
+    "C_C": 0.0,
+    "C_N": 0.0,
+    "C_O": 0.0,
+    "N_O": 0.0,
+    "O_O": 0.0
+  },
+  "halogenBonds": [],
+  "hydrogenBonds": [
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11272,
+          "atomName": "O3",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.1515051959341593
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 664,
+          "atomName": "NH2",
+          "chain": "A",
+          "resID": 394,
+          "resName": "ARG"
+        },
+        {
+          "atomIndex": 664,
+          "atomName": "NH2",
+          "chain": "A",
+          "resID": 394,
+          "resName": "ARG"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11287,
+          "atomName": "O17",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 2.8039425814377745
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1681,
+          "atomName": "ND1",
+          "chain": "A",
+          "resID": 524,
+          "resName": "HIS"
+        },
+        {
+          "atomIndex": 1681,
+          "atomName": "ND1",
+          "chain": "A",
+          "resID": 524,
+          "resName": "HIS"
+        }
+      ]
+    }
+  ],
+  "hydrophobicContacts": [
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11269,
+          "atomName": "C1",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.8918784667561144
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 289,
+          "atomName": "CB",
+          "chain": "A",
+          "resID": 350,
+          "resName": "ALA"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11273,
+          "atomName": "C4",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.8919498969025805
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 601,
+          "atomName": "CB",
+          "chain": "A",
+          "resID": 387,
+          "resName": "LEU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11274,
+          "atomName": "C5",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.86163812390545
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 743,
+          "atomName": "CE2",
+          "chain": "A",
+          "resID": 404,
+          "resName": "PHE"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11275,
+          "atomName": "C6",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.6836461556452464
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 632,
+          "atomName": "CD2",
+          "chain": "A",
+          "resID": 391,
+          "resName": "LEU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11279,
+          "atomName": "C10",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.8038272831452224
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 743,
+          "atomName": "CE2",
+          "chain": "A",
+          "resID": 404,
+          "resName": "PHE"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11285,
+          "atomName": "C16",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.9583118876611976
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 895,
+          "atomName": "CD1",
+          "chain": "A",
+          "resID": 424,
+          "resName": "ILE"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11285,
+          "atomName": "C16",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.9397412351574546
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1683,
+          "atomName": "CE1",
+          "chain": "A",
+          "resID": 524,
+          "resName": "HIS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11286,
+          "atomName": "C17",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.8823223719830384
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1683,
+          "atomName": "CE1",
+          "chain": "A",
+          "resID": 524,
+          "resName": "HIS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11288,
+          "atomName": "C18",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "distance": 3.979557890017429
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1689,
+          "atomName": "CB",
+          "chain": "A",
+          "resID": 525,
+          "resName": "LEU"
+        }
+      ]
+    }
+  ],
+  "ligandAtomTypes": {
+    "C": 18,
+    "O": 2
+  },
+  "ligandRotatableBonds": -1,
+  "metalCoordinations": [],
+  "piPiStackingInteractions": [],
+  "saltBridges": [],
+  "tStackingInteractions": [
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11269,
+          "atomName": "C1",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        },
+        {
+          "atomIndex": 11270,
+          "atomName": "C2",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        },
+        {
+          "atomIndex": 11271,
+          "atomName": "C3",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        },
+        {
+          "atomIndex": 11273,
+          "atomName": "C4",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        },
+        {
+          "atomIndex": 11274,
+          "atomName": "C5",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        },
+        {
+          "atomIndex": 11279,
+          "atomName": "C10",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "angle": 86.78322580591632,
+        "distance": 4.254648399104205
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 739,
+          "atomName": "CG",
+          "chain": "A",
+          "resID": 404,
+          "resName": "PHE"
+        },
+        {
+          "atomIndex": 740,
+          "atomName": "CD1",
+          "chain": "A",
+          "resID": 404,
+          "resName": "PHE"
+        },
+        {
+          "atomIndex": 742,
+          "atomName": "CE1",
+          "chain": "A",
+          "resID": 404,
+          "resName": "PHE"
+        },
+        {
+          "atomIndex": 744,
+          "atomName": "CZ",
+          "chain": "A",
+          "resID": 404,
+          "resName": "PHE"
+        },
+        {
+          "atomIndex": 743,
+          "atomName": "CE2",
+          "chain": "A",
+          "resID": 404,
+          "resName": "PHE"
+        },
+        {
+          "atomIndex": 741,
+          "atomName": "CD2",
+          "chain": "A",
+          "resID": 404,
+          "resName": "PHE"
+        }
+      ]
+    }
+  ]
+}

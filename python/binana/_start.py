@@ -119,6 +119,7 @@ def _intro():
 
     import sys
     import time
+
     if sys.version_info[0] < 3:
         print("\nWARNING: Only Python 3 is officially supported!\n")
         time.sleep(2)

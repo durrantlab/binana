@@ -1,0 +1,39 @@
+{
+  "built": "2026-12-18",
+  "ligand_chain": "A",
+  "ligand_resname": "E20",
+  "ligand_resseq": "2001",
+  "pdb_id": "1EVE",
+  "populated_categories": {
+    "protonated": [
+      "activeSiteFlexibility",
+      "cationPiInteractions",
+      "closeContacts",
+      "closestContacts",
+      "hydrophobicContacts",
+      "ligandAtomTypes",
+      "ligandRotatableBonds",
+      "piPiStackingInteractions"
+    ],
+    "raw": [
+      "activeSiteFlexibility",
+      "cationPiInteractions",
+      "closeContacts",
+      "hydrophobicContacts",
+      "ligandAtomTypes",
+      "ligandRotatableBonds",
+      "piPiStackingInteractions"
+    ]
+  },
+  "protonated": true,
+  "source_url": "https://files.rcsb.org/download/1EVE.pdb",
+  "tools": {
+    "dimorphite_dl": "2.1.0",
+    "pdb2pqr": "pdb2pqr 3.8.0",
+    "python": "3.11.18",
+    "rdkit": "2026.09.3"
+  },
+  "trim_flank_residues": 5,
+  "trim_radius": 10.0,
+  "trim_radius_protonated": 10.0
+}

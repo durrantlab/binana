@@ -57,7 +57,7 @@ def _run_test(cmd_params):
             args.append(cmd_params.params[arg])
 
         binana.run(args)
-        
+
         print("=" * 80)
         print("TEST: " + os.path.basename(test_dir[:-1]).strip() + "\n")
 

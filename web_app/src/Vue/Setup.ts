@@ -2,7 +2,6 @@
 // LICENSE.md or go to https://opensource.org/licenses/Apache-2.0 for full
 // details. Copyright 2021 Jacob D. Durrant.
 
-
 import * as NumericInput from "../UI/Forms/NumericInput";
 import * as BINANAParams from "../UI/Tabs/BINANAParams";
 import * as StartOver from "../UI/Tabs/StartOver";
@@ -23,17 +22,17 @@ declare var BootstrapVue;
  * @returns void
  */
 export function setup(): void {
-    Vue.use(BootstrapVue)
-    Vue.use(Vuex)
+  Vue.use(BootstrapVue);
+  Vue.use(Vuex);
 
-    CheckMark.setup();
-    SubSection.setup();
-    FormButton.setup();
-    OpenModal.setup();
-    FormGroup.setup();
-    ThreeDMol.setup();
-    NumericInput.setup();
-    setupMolLoader();
-    BINANAParams.setup();
-    StartOver.setup();
+  CheckMark.setup();
+  SubSection.setup();
+  FormButton.setup();
+  OpenModal.setup();
+  FormGroup.setup();
+  ThreeDMol.setup();
+  NumericInput.setup();
+  setupMolLoader();
+  BINANAParams.setup();
+  StartOver.setup();
 }

@@ -2,6 +2,7 @@
 # LICENSE.md or go to https://opensource.org/licenses/Apache-2.0 for full
 # details. Copyright 2021 Jacob D. Durrant.
 
+
 def _sanitize(s):
     return s.replace(",", "-").replace('"', "-")
 
@@ -54,7 +55,7 @@ def collect(data):
 
     Args:
         data (dict): A dictionary containing information about all the
-            interactions. The output of 
+            interactions. The output of
             :py:func:`~binana.output.dictionary.collect`
 
     Returns:

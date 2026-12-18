@@ -6,447 +6,479 @@ import * as Utils from "../../Utils";
 import * as BINANAInterface from "../../BINANAInterface";
 import * as Store from "../../Vue/Store";
 import { viewer } from "../ThreeDMol";
-import { IExtractInfo, IFileInfo, IFileLoadError } from "../FileLoaderSystem/Common/Interfaces";
+import {
+  IExtractInfo,
+  IFileInfo,
+  IFileLoadError,
+} from "../FileLoaderSystem/Common/Interfaces";
 import { jsZipAndFileSaverPromises } from "../FileLoaderSystem/Queue/LocalForageWrapper";
 
 declare var Vue;
 
 /** An object containing the vue-component computed functions. */
 let computedFunctions = {
-    /**
-     * Gets text describing the current interaction coloring scheme.
-     * DEPRECIATED, but leave commented out in case you bring it back in the
-     * future.
-     * @returns string  The text.
-     */
-    // "colorByInteractionBtnTxt"(): string {
-    //     switch (this.$store.state["colorByInteraction"]) {
-    //         case Store.InteractionColoring.MOLECULE:
-    //             return "By Molecule";
-    //         case Store.InteractionColoring.INTERACTION:
-    //             return "By Interaction";
-    //         case Store.InteractionColoring.NONE:
-    //             return "None";
-    //     }
-    // },
+  /**
+   * Gets text describing the current interaction coloring scheme.
+   * DEPRECIATED, but leave commented out in case you bring it back in the
+   * future.
+   * @returns string  The text.
+   */
+  // "colorByInteractionBtnTxt"(): string {
+  //     switch (this.$store.state["colorByInteraction"]) {
+  //         case Store.InteractionColoring.MOLECULE:
+  //             return "By Molecule";
+  //         case Store.InteractionColoring.INTERACTION:
+  //             return "By Interaction";
+  //         case Store.InteractionColoring.NONE:
+  //             return "None";
+  //     }
+  // },
 
-    /**
-     * DEPRECIATED. Gets the text too use on the bond-visible buttton.
-     * @returns string  The text to use.
-     */
-    // "bondVisBtnTxt"(): string {
-    //     if (this.$store.state["bondVisible"]) {
-    //         return "Interactions";
-    //     } else {
-    //         return "<span style='text-decoration: line-through;'>Interactions</span>";
-    //     }
-    // },
+  /**
+   * DEPRECIATED. Gets the text too use on the bond-visible buttton.
+   * @returns string  The text to use.
+   */
+  // "bondVisBtnTxt"(): string {
+  //     if (this.$store.state["bondVisible"]) {
+  //         return "Interactions";
+  //     } else {
+  //         return "<span style='text-decoration: line-through;'>Interactions</span>";
+  //     }
+  // },
 
-    interactionVisibilityStatus: {
-        get(): string {
-            return this.$store.state["interactionVisibilityStatus"];
-        },
-        set(val: string): void {
-            this.$store.commit("setVar", {
-                name: "interactionVisibilityStatus",
-                val: val
-            })
-        }
+  interactionVisibilityStatus: {
+    get(): string {
+      return this.$store.state["interactionVisibilityStatus"];
     },
-
-    "legendItems"() {
-        let legendItems = this.$store.state["legendItems"];
-        
-        legendItems = legendItems.filter((l) => {
-            let interactionName = l["interactionName"];
-            return this.$store.state["bondTypesDetected"][interactionName];
-        });
-        
-        legendItems = legendItems.map((l) => {
-            delete l["interactionName"];
-            return l;
-        });
-        
-        return legendItems;
+    set(val: string): void {
+      this.$store.commit("setVar", {
+        name: "interactionVisibilityStatus",
+        val: val,
+      });
     },
+  },
 
-    "missingHydrogensWarning"(): string {
-        let receptorHasHydrogens = this.$store.state["receptorHasHydrogens"];
-        let ligandHasHydrogens = this.$store.state["ligandHasHydrogens"];
-        if (receptorHasHydrogens && ligandHasHydrogens) {
-            // Hydrogens added to both, so return "".
-            return "";
-        }
+  legendItems() {
+    let legendItems = this.$store.state["legendItems"];
 
-        let msg = "";
-        if (!receptorHasHydrogens && !ligandHasHydrogens) {
-            // Neither has hydrogen atoms.
-            msg += "Do your receptor and ligand files include hydrogen atoms? ";
-        } else if (!receptorHasHydrogens) {
-            msg += "Does your receptor file include hydrogen atoms? ";
-        } else {
-            msg += "Does your ligand file include hydrogen atoms? ";
-        }
-        
-        msg += "You can further improve BINANA accuracy by adding them if appropriate. ";
-        
-        if (!receptorHasHydrogens) {
-            msg += `To add hydrogen atoms to your receptor, consider using
+    legendItems = legendItems.filter((l) => {
+      let interactionName = l["interactionName"];
+      return this.$store.state["bondTypesDetected"][interactionName];
+    });
+
+    legendItems = legendItems.map((l) => {
+      delete l["interactionName"];
+      return l;
+    });
+
+    return legendItems;
+  },
+
+  missingHydrogensWarning(): string {
+    let receptorHasHydrogens = this.$store.state["receptorHasHydrogens"];
+    let ligandHasHydrogens = this.$store.state["ligandHasHydrogens"];
+    if (receptorHasHydrogens && ligandHasHydrogens) {
+      // Hydrogens added to both, so return "".
+      return "";
+    }
+
+    let msg = "";
+    if (!receptorHasHydrogens && !ligandHasHydrogens) {
+      // Neither has hydrogen atoms.
+      msg += "Do your receptor and ligand files include hydrogen atoms? ";
+    } else if (!receptorHasHydrogens) {
+      msg += "Does your receptor file include hydrogen atoms? ";
+    } else {
+      msg += "Does your ligand file include hydrogen atoms? ";
+    }
+
+    msg +=
+      "You can further improve BINANA accuracy by adding them if appropriate. ";
+
+    if (!receptorHasHydrogens) {
+      msg += `To add hydrogen atoms to your receptor, consider using
         <a href="http://molprobity.biochem.duke.edu/"
         target="_blank">MolProbity</a> or
         <a href="http://server.poissonboltzmann.org/"
-        target="_blank">PDB2PQR</a>. `
-        }
+        target="_blank">PDB2PQR</a>. `;
+    }
 
-        if (!ligandHasHydrogens) {
-            msg += `To add hydrogen atoms to your
+    if (!ligandHasHydrogens) {
+      msg += `To add hydrogen atoms to your
         ligand, consider <a href="http://durrantlab.com/gypsum-dl/"
         target="_blank">Gypsum-DL</a> or <a
         href="https://avogadro.cc/docs/menus/build-menu/"
-        target="_blank">Avogadro</a>.`
-        }
-
-        return msg;
+        target="_blank">Avogadro</a>.`;
     }
-}
+
+    return msg;
+  },
+};
 
 /** An object containing the vue-component methods functions. */
 let methodsFunctions = {
-    /**
-     * Runs when user indicates theye want to use example BINANA files,
-     * rather than provide their own.
-     * @returns void
-     */
-    "useExampleInputFiles"(): void {
-        this["showFileInputs"] = false;
+  /**
+   * Runs when user indicates theye want to use example BINANA files,
+   * rather than provide their own.
+   * @returns void
+   */
+  useExampleInputFiles(): void {
+    this["showFileInputs"] = false;
 
-        setTimeout(() => {  // Vue.nextTick doesn't work...
-            // Update some values.
-            this.$store.commit("setVar", {
-                name: "receptorContents",
-                val: this.$store.state["receptorContentsExample"]
-            });
+    setTimeout(() => {
+      // Vue.nextTick doesn't work...
+      // Update some values.
+      this.$store.commit("setVar", {
+        name: "receptorContents",
+        val: this.$store.state["receptorContentsExample"],
+      });
 
-            this.$store.commit("setVar", {
-                name: "ligandContents",
-                val: this.$store.state["ligandContentsExample"]
-            });
+      this.$store.commit("setVar", {
+        name: "ligandContents",
+        val: this.$store.state["ligandContentsExample"],
+      });
 
-            // Also update file names so example BINANA command line is valid.
-            this.$store.commit("updateFileName", { type: "ligand", filename: "ATP.pdbqt" });
-            this.$store.commit("updateFileName", { type: "receptor", filename: "1xdn.pdbqt" });
+      // Also update file names so example BINANA command line is valid.
+      this.$store.commit("updateFileName", {
+        type: "ligand",
+        filename: "ATP.pdbqt",
+      });
+      this.$store.commit("updateFileName", {
+        type: "receptor",
+        filename: "1xdn.pdbqt",
+      });
 
-            // These values should now validate.
-            let validateVars = ["receptor", "ligand"];
-            const validateVarsLen = validateVars.length;
-            for (let i = 0; i < validateVarsLen; i++) {
-                const validateVar = validateVars[i];
-                this.$store.commit("setValidationParam", {
-                    name: validateVar,
-                    val: true
-                });
-            }
-        }, 100);
-    },
-
-    /**
-     * Displays a modal with a video tutorial.
-     * @returns void
-     */
-    "videoTutorial"(): void {
-        this.$store.commit("openModal", {
-            title: "Video Tutorial",
-            body: `<iframe style="height: 479px; box-shadow: 0px 0px 5px rgb(150 150 150);" id="tutorial-iframe" width="100%" height="315" src="https://www.youtube.com/embed/BMnSYvH4Qwg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
+      // These values should now validate.
+      let validateVars = ["receptor", "ligand"];
+      const validateVarsLen = validateVars.length;
+      for (let i = 0; i < validateVarsLen; i++) {
+        const validateVar = validateVars[i];
+        this.$store.commit("setValidationParam", {
+          name: validateVar,
+          val: true,
         });
+      }
+    }, 100);
+  },
 
-        setTimeout(() => {
-            let iframe = document.querySelectorAll("#tutorial-iframe")[0] as HTMLIFrameElement;
-            let width = iframe.offsetWidth;
-            let height = Math.round(width / 1.6);
-            iframe.style.height = height.toString() + "px";
-        }, 1000);
-    },
+  /**
+   * Displays a modal with a video tutorial.
+   * @returns void
+   */
+  videoTutorial(): void {
+    this.$store.commit("openModal", {
+      title: "Video Tutorial",
+      body: `<iframe style="height: 479px; box-shadow: 0px 0px 5px rgb(150 150 150);" id="tutorial-iframe" width="100%" height="315" src="https://www.youtube.com/embed/BMnSYvH4Qwg" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`,
+    });
 
-    /**
-     * Highlights interactions in the 3Dmoljs viewer.
-     * @param  {string} interactionName  The name of the interaction type to
-     *                                   highlight.
-     * @returns void
-     */
-    "updateHighlight"(interactionName: string): void {
-        if (interactionName === undefined) {
-            interactionName = this.lastInteractionNameUsed;
-        } else {
-            this.lastInteractionNameUsed = interactionName;
-        }
+    setTimeout(() => {
+      let iframe = document.querySelectorAll(
+        "#tutorial-iframe",
+      )[0] as HTMLIFrameElement;
+      let width = iframe.offsetWidth;
+      let height = Math.round(width / 1.6);
+      iframe.style.height = height.toString() + "px";
+    }, 1000);
+  },
 
-        if (interactionName === undefined) {
-            // Apparently, this.lastInteractionNameUsed not set either (For
-            // example, happens when click on interactions between any specific
-            // kind of interaction).
-            return;
-        }
-
-        // update interactionVisibilityStatus
-        let interactionVisibilityStatus = JSON.parse(this.interactionVisibilityStatus);
-        interactionVisibilityStatus[interactionName] =
-            (interactionVisibilityStatus[interactionName] === undefined)
-            ? true : !interactionVisibilityStatus[interactionName];
-        this.interactionVisibilityStatus = JSON.stringify(interactionVisibilityStatus);
-
-        BINANAInterface.highlightAll();
-    },
-
-    /**
-     * Clears the interactions currently displayed in the 3Dmoljs viewer.
-     * @returns void
-     */
-    "clearInteraction"(): void {
-        this.interactionVisibilityStatus = Store.defaultInteractionVisibilityStatus;
-        BINANAInterface.highlightAll();
-    },
-
-    /**
-     * DEPRECIATED. Fires when the user indicates s/he would like to change the
-     * color scheme.
-     * @returns void
-     */
-    // "onChangeColor"(): void {
-    //     let newVal = undefined;
-    //     switch (this.$store.state["colorByInteraction"]) {
-    //         case Store.InteractionColoring.MOLECULE:
-    //             newVal = Store.InteractionColoring.INTERACTION;
-    //             break;
-    //         case Store.InteractionColoring.INTERACTION:
-    //             newVal = Store.InteractionColoring.NONE;
-
-    //             // If none, make sure bonds are visible.
-    //             this.$store.commit("setVar", {
-    //                 name: "bondVisible",
-    //                 val: true
-    //             });
-
-    //             break;
-    //         case Store.InteractionColoring.NONE:
-    //             newVal = Store.InteractionColoring.MOLECULE;
-    //             break;
-    //     }
-
-    //     this.$store.commit("setVar", {
-    //         name: "colorByInteraction",
-    //         val: newVal
-    //     });
-
-    //     this["updateHighlight"]();
-    // },
-
-    /**
-     * Runs when the bond-visibility button is pressed. DEPRECIATED, but keep
-     * commented out in case you bring it back in the future.
-     * @returns void
-     */
-    // "onBondVisChange"(): void {
-    //     this.$store.commit("setVar", {
-    //         name: "bondVisible",
-    //         val: !this.$store.state["bondVisible"]
-    //     });
-
-    //     this["updateHighlight"]();
-    // },
-
-    /**
-     * Runs when the save button is pressed.
-     * @returns void
-     */
-    "onSaveFiles"(): void {
-        let getBinana = import(
-            /* webpackChunkName: "binana" */ 
-            /* webpackMode: "lazy" */
-            '../../binanajs/binana'
-        );
-
-        jsZipAndFileSaverPromises([getBinana])
-        .then((mods) => {
-            let FileSaver;
-            let JSZip;
-            let binana;
-            [JSZip, FileSaver, binana] = mods;
-
-            debugger;
-
-            var zip = new JSZip();
-            let dataURI = viewer.pngURI();
-            let pngBlob = Utils.dataURIToBlob(dataURI);
-    
-            zip["folder"]("binana_output")["file"]
-                // TODO: was receptor.txt. Why?
-                ("receptor.pdb", this.$store.state["receptorContents"]
-            );
-    
-            zip["folder"]("binana_output")["file"](
-                // TODO: was ligand.txt. Why?
-                "ligand.pdb", this.$store.state["ligandContents"]
-            );
-    
-            zip["folder"]("binana_output")["file"](
-                "binana.json", this.$store.state["filesToSave"]["output.json"]
-            );
-    
-            zip["folder"]("binana_output")["file"](
-                "binana.csv", this.$store.state["filesToSave"]["output.csv"]
-            );
-    
-            zip["folder"]("binana_output")["file"](
-                "log.txt", this.$store.state["filesToSave"]["log.txt"]
-            );
-    
-            for (let flnm in this.$store.state["filesToSave"]) {
-                zip["folder"]("binana_output")["file"](
-                    "vmd/" + flnm, this.$store.state["filesToSave"][flnm]
-                );
-            }
-    
-            zip["folder"]("binana_output")["file"](
-                "image.png", pngBlob
-            );
-            zip["generateAsync"]({["type"]:"blob"}).then(
-                function (blob) {
-                    FileSaver["saveAs"](blob, "binana_output.zip");
-                }
-            );
-        });
-    },
-
-    /**
-     * Determines whether all form values are valid.
-     * @param  {boolean=true} modalWarning  Whether to show a modal if
-     *                                      they are not valid.
-     * @returns boolean  True if they are valid, false otherwise.
-     */
-    "validate"(modalWarning: boolean=true): boolean {
-        let validations = this.$store.state["validation"];
-
-        let pass = true;
-
-        const paramName = Object.keys(validations);
-        const paramNameLen = paramName.length;
-        let badParams: string[] = [];
-        for (let i = 0; i < paramNameLen; i++) {
-            const name = paramName[i];
-
-            if (name === "output") {
-                // This one isn't part of the validation.
-                continue;
-            }
-
-            const valid = validations[name];
-            if (valid === false) {
-                pass = false;
-                badParams.push(name);
-            }
-        }
-
-        if (pass === false) {
-            if (modalWarning === true) {
-                this.$store.commit("openModal", {
-                    title: "Invalid Parameters!",
-                    body: "<p>Please correct the following parameter(s) before continuing: <code>" + badParams.join(" ") + "</code></p>"
-                });
-            }
-        }
-
-        this.$store.commit("setVar", {
-            name: "binanaParamsValidates",
-            val: pass
-        })
-
-        return pass;
-    },
-
-    "getInteractionVisibility"(interactionID: string): boolean {
-        let interactionVisibilityStatus = JSON.parse(this.interactionVisibilityStatus);
-        if (interactionVisibilityStatus[interactionID] === undefined) {
-            return false;
-        }
-        return interactionVisibilityStatus[interactionID];
-    },
-
-    "onError"(msg: IFileLoadError) {
-        this.$store.commit("openModal", {
-            title: msg.title,
-            body: `${msg.body}`
-        });
-    },
-
-    "onReceptorFileReady"(fileInfo: IFileInfo) {
-        this.$store.commit("setVar", {
-            name: "receptorContents",
-            val: fileInfo.mol.toText(),
-        });
-        this.$store.commit("updateFileName", {
-            type: "receptor",
-            filename: fileInfo.filename,
-        });
-    },
-
-    "onLigandFileReady"(fileInfo: IFileInfo) {
-        this.$store.commit("setVar", {
-            name: "ligandContents",
-            val: fileInfo.mol.toText(),
-        });
-        this.$store.commit("updateFileName", {
-            type: "ligand",
-            filename: fileInfo.filename,
-        });
-    },
-
-    "onExtractReceptorAtomsToLigand"(residueInfo: IExtractInfo): void {
-        // Get the existing ligand contents
-        let ligContents = residueInfo.pdbLines;
-        let ligFilename = residueInfo.suggestedNewFilename;  // residueInfo.residueId.filter(r => [undefined, ""].indexOf(r) === -1).join("-") + ".pdb";
-
-        this.$refs["ligandMolLoader"]["loadMolFromExternal"](
-            ligFilename, ligContents
-        );
-    },
-
-    /**
-     * Shows more details about how the interactions are detected.
-     * @returns void
-     */
-    "moreDetails"(): void {
-        let getInteractionsMD = fetch("INTERACTIONS.md")
-            .then((response) => response.text())
-            .then((data) => Promise.resolve(data));
-
-        let getMarkdownIt = import(
-            /* webpackChunkName: "MarkdownIt" */ 
-            /* webpackMode: "lazy" */
-            'markdown-it'
-        ).then((mod) => {
-            // @ts-ignore
-            let MarkdownIt = mod.default;
-            return Promise.resolve(MarkdownIt);
-        });
-
-        Promise.all([getInteractionsMD, getMarkdownIt]).then((payload) => {
-            let interactions: string;
-            let MarkdownIt: any;
-            [interactions, MarkdownIt] = payload;
-            let md = new MarkdownIt();
-            var result = md.render(interactions);
-            this.$store.commit("openModal", {
-                title: "Detecting Intramolecular Interactions",
-                body: result
-                    .replace(/h1\>/g, "h5>")
-                    .replace(/\<a /g, '<a target="_blank" ')
-                    .replace(/\<table/g, '<table style="margin-bottom:8px;"')
-                    .replace(/\<td/g, '<td style="min-width:45px;font-size:80%;padding:4px;"')
-                    .replace(/\<th/g, '<th style="min-width:45px;font-size:80%;padding:4px;"')
-            });
-        })
+  /**
+   * Highlights interactions in the 3Dmoljs viewer.
+   * @param  {string} interactionName  The name of the interaction type to
+   *                                   highlight.
+   * @returns void
+   */
+  updateHighlight(interactionName: string): void {
+    if (interactionName === undefined) {
+      interactionName = this.lastInteractionNameUsed;
+    } else {
+      this.lastInteractionNameUsed = interactionName;
     }
-}
+
+    if (interactionName === undefined) {
+      // Apparently, this.lastInteractionNameUsed not set either (For
+      // example, happens when click on interactions between any specific
+      // kind of interaction).
+      return;
+    }
+
+    // update interactionVisibilityStatus
+    let interactionVisibilityStatus = JSON.parse(
+      this.interactionVisibilityStatus,
+    );
+    interactionVisibilityStatus[interactionName] =
+      interactionVisibilityStatus[interactionName] === undefined
+        ? true
+        : !interactionVisibilityStatus[interactionName];
+    this.interactionVisibilityStatus = JSON.stringify(
+      interactionVisibilityStatus,
+    );
+
+    BINANAInterface.highlightAll();
+  },
+
+  /**
+   * Clears the interactions currently displayed in the 3Dmoljs viewer.
+   * @returns void
+   */
+  clearInteraction(): void {
+    this.interactionVisibilityStatus = Store.defaultInteractionVisibilityStatus;
+    BINANAInterface.highlightAll();
+  },
+
+  /**
+   * DEPRECIATED. Fires when the user indicates s/he would like to change the
+   * color scheme.
+   * @returns void
+   */
+  // "onChangeColor"(): void {
+  //     let newVal = undefined;
+  //     switch (this.$store.state["colorByInteraction"]) {
+  //         case Store.InteractionColoring.MOLECULE:
+  //             newVal = Store.InteractionColoring.INTERACTION;
+  //             break;
+  //         case Store.InteractionColoring.INTERACTION:
+  //             newVal = Store.InteractionColoring.NONE;
+
+  //             // If none, make sure bonds are visible.
+  //             this.$store.commit("setVar", {
+  //                 name: "bondVisible",
+  //                 val: true
+  //             });
+
+  //             break;
+  //         case Store.InteractionColoring.NONE:
+  //             newVal = Store.InteractionColoring.MOLECULE;
+  //             break;
+  //     }
+
+  //     this.$store.commit("setVar", {
+  //         name: "colorByInteraction",
+  //         val: newVal
+  //     });
+
+  //     this["updateHighlight"]();
+  // },
+
+  /**
+   * Runs when the bond-visibility button is pressed. DEPRECIATED, but keep
+   * commented out in case you bring it back in the future.
+   * @returns void
+   */
+  // "onBondVisChange"(): void {
+  //     this.$store.commit("setVar", {
+  //         name: "bondVisible",
+  //         val: !this.$store.state["bondVisible"]
+  //     });
+
+  //     this["updateHighlight"]();
+  // },
+
+  /**
+   * Runs when the save button is pressed.
+   * @returns void
+   */
+  onSaveFiles(): void {
+    let getBinana = import(
+      /* webpackChunkName: "binana" */
+      /* webpackMode: "lazy" */
+      "../../binanajs/binana"
+    );
+
+    jsZipAndFileSaverPromises([getBinana]).then((mods) => {
+      let FileSaver;
+      let JSZip;
+      let binana;
+      [JSZip, FileSaver, binana] = mods;
+
+      debugger;
+
+      var zip = new JSZip();
+      let dataURI = viewer.pngURI();
+      let pngBlob = Utils.dataURIToBlob(dataURI);
+
+      zip["folder"]("binana_output")["file"](
+        // TODO: was receptor.txt. Why?
+        "receptor.pdb",
+        this.$store.state["receptorContents"],
+      );
+
+      zip["folder"]("binana_output")["file"](
+        // TODO: was ligand.txt. Why?
+        "ligand.pdb",
+        this.$store.state["ligandContents"],
+      );
+
+      zip["folder"]("binana_output")["file"](
+        "binana.json",
+        this.$store.state["filesToSave"]["output.json"],
+      );
+
+      zip["folder"]("binana_output")["file"](
+        "binana.csv",
+        this.$store.state["filesToSave"]["output.csv"],
+      );
+
+      zip["folder"]("binana_output")["file"](
+        "log.txt",
+        this.$store.state["filesToSave"]["log.txt"],
+      );
+
+      for (let flnm in this.$store.state["filesToSave"]) {
+        zip["folder"]("binana_output")["file"](
+          "vmd/" + flnm,
+          this.$store.state["filesToSave"][flnm],
+        );
+      }
+
+      zip["folder"]("binana_output")["file"]("image.png", pngBlob);
+      zip["generateAsync"]({ ["type"]: "blob" }).then(function (blob) {
+        FileSaver["saveAs"](blob, "binana_output.zip");
+      });
+    });
+  },
+
+  /**
+   * Determines whether all form values are valid.
+   * @param  {boolean=true} modalWarning  Whether to show a modal if
+   *                                      they are not valid.
+   * @returns boolean  True if they are valid, false otherwise.
+   */
+  validate(modalWarning: boolean = true): boolean {
+    let validations = this.$store.state["validation"];
+
+    let pass = true;
+
+    const paramName = Object.keys(validations);
+    const paramNameLen = paramName.length;
+    let badParams: string[] = [];
+    for (let i = 0; i < paramNameLen; i++) {
+      const name = paramName[i];
+
+      if (name === "output") {
+        // This one isn't part of the validation.
+        continue;
+      }
+
+      const valid = validations[name];
+      if (valid === false) {
+        pass = false;
+        badParams.push(name);
+      }
+    }
+
+    if (pass === false) {
+      if (modalWarning === true) {
+        this.$store.commit("openModal", {
+          title: "Invalid Parameters!",
+          body:
+            "<p>Please correct the following parameter(s) before continuing: <code>" +
+            badParams.join(" ") +
+            "</code></p>",
+        });
+      }
+    }
+
+    this.$store.commit("setVar", {
+      name: "binanaParamsValidates",
+      val: pass,
+    });
+
+    return pass;
+  },
+
+  getInteractionVisibility(interactionID: string): boolean {
+    let interactionVisibilityStatus = JSON.parse(
+      this.interactionVisibilityStatus,
+    );
+    if (interactionVisibilityStatus[interactionID] === undefined) {
+      return false;
+    }
+    return interactionVisibilityStatus[interactionID];
+  },
+
+  onError(msg: IFileLoadError) {
+    this.$store.commit("openModal", {
+      title: msg.title,
+      body: `${msg.body}`,
+    });
+  },
+
+  onReceptorFileReady(fileInfo: IFileInfo) {
+    this.$store.commit("setVar", {
+      name: "receptorContents",
+      val: fileInfo.mol.toText(),
+    });
+    this.$store.commit("updateFileName", {
+      type: "receptor",
+      filename: fileInfo.filename,
+    });
+  },
+
+  onLigandFileReady(fileInfo: IFileInfo) {
+    this.$store.commit("setVar", {
+      name: "ligandContents",
+      val: fileInfo.mol.toText(),
+    });
+    this.$store.commit("updateFileName", {
+      type: "ligand",
+      filename: fileInfo.filename,
+    });
+  },
+
+  onExtractReceptorAtomsToLigand(residueInfo: IExtractInfo): void {
+    // Get the existing ligand contents
+    let ligContents = residueInfo.pdbLines;
+    let ligFilename = residueInfo.suggestedNewFilename; // residueInfo.residueId.filter(r => [undefined, ""].indexOf(r) === -1).join("-") + ".pdb";
+
+    this.$refs["ligandMolLoader"]["loadMolFromExternal"](
+      ligFilename,
+      ligContents,
+    );
+  },
+
+  /**
+   * Shows more details about how the interactions are detected.
+   * @returns void
+   */
+  moreDetails(): void {
+    let getInteractionsMD = fetch("INTERACTIONS.md")
+      .then((response) => response.text())
+      .then((data) => Promise.resolve(data));
+
+    let getMarkdownIt = import(
+      /* webpackChunkName: "MarkdownIt" */
+      /* webpackMode: "lazy" */
+      "markdown-it"
+    ).then((mod) => {
+      // @ts-ignore
+      let MarkdownIt = mod.default;
+      return Promise.resolve(MarkdownIt);
+    });
+
+    Promise.all([getInteractionsMD, getMarkdownIt]).then((payload) => {
+      let interactions: string;
+      let MarkdownIt: any;
+      [interactions, MarkdownIt] = payload;
+      let md = new MarkdownIt();
+      var result = md.render(interactions);
+      this.$store.commit("openModal", {
+        title: "Detecting Intramolecular Interactions",
+        body: result
+          .replace(/h1\>/g, "h5>")
+          .replace(/\<a /g, '<a target="_blank" ')
+          .replace(/\<table/g, '<table style="margin-bottom:8px;"')
+          .replace(
+            /\<td/g,
+            '<td style="min-width:45px;font-size:80%;padding:4px;"',
+          )
+          .replace(
+            /\<th/g,
+            '<th style="min-width:45px;font-size:80%;padding:4px;"',
+          ),
+      });
+    });
+  },
+};
 
 /**
  * The vue-component mounted function.
@@ -459,8 +491,8 @@ function mountedFunction(): void {}
  * @returns void
  */
 export function setup(): void {
-    Vue.component('binana-params', {
-        "template": /* html */ `
+  Vue.component("binana-params", {
+    template: /* html */ `
             <div>
                 <sub-section
                     v-if="$store.state.receptorContents === '' || $store.state.ligandContents === ''"
@@ -826,27 +858,27 @@ export function setup(): void {
                 <span style="display:none;">{{validate(false)}}</span>  <!-- Hackish. Just to make reactive. -->
             </div>
         `,
-        "props": {},
-        "computed": computedFunctions,
+    props: {},
+    computed: computedFunctions,
 
-        /**
-         * Get the data associated with this component.
-         * @returns any  The data.
-         */
-        "data"() {
-            return {
-                "showFileInputs": true,
-                lastInteractionNameUsed: undefined,
-                "forceLigandFileName": null,
-                "nonProteinResidues": ""
-            }
-        },
-        "methods": methodsFunctions,
+    /**
+     * Get the data associated with this component.
+     * @returns any  The data.
+     */
+    data() {
+      return {
+        showFileInputs: true,
+        lastInteractionNameUsed: undefined,
+        forceLigandFileName: null,
+        nonProteinResidues: "",
+      };
+    },
+    methods: methodsFunctions,
 
-        /**
-         * Runs when the vue component is mounted.
-         * @returns void
-         */
-        "mounted": mountedFunction
-    })
+    /**
+     * Runs when the vue component is mounted.
+     * @returns void
+     */
+    mounted: mountedFunction,
+  });
 }

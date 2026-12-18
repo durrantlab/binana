@@ -2,7 +2,6 @@
 // LICENSE.md or go to https://opensource.org/licenses/Apache-2.0 for full
 // details. Copyright 2021 Jacob D. Durrant.
 
-
 declare var Vue;
 
 /**
@@ -10,32 +9,32 @@ declare var Vue;
  * @returns void
  */
 export function setup(): void {
-    Vue.component('sub-section', {
-        /**
-         * Get the data associated with this component.
-         * @returns any  The data.
-         */
-        "data"(): any {
-            return {}
-        },
-        "computed": {
-            /**
-             * Gets the style of the card.
-             * @returns string  The css style string.
-             */
-            "cardStyle"(): string {
-                return this["title"] !== undefined ? 'margin-top: 16px;' : '';
-            }
-        },
-        "template": `
+  Vue.component("sub-section", {
+    /**
+     * Get the data associated with this component.
+     * @returns any  The data.
+     */
+    data(): any {
+      return {};
+    },
+    computed: {
+      /**
+       * Gets the style of the card.
+       * @returns string  The css style string.
+       */
+      cardStyle(): string {
+        return this["title"] !== undefined ? "margin-top: 16px;" : "";
+      },
+    },
+    template: `
             <b-card :title="title" class="mb-4">
                 <b-card-text :style="cardStyle">
                     <slot></slot>
                 </b-card-text>
             </b-card>
         `,
-        "props": {
-            "title": String
-        }
-    })
+    props: {
+      title: String,
+    },
+  });
 }

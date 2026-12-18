@@ -714,17 +714,11 @@ def get_all_interactions(
     hydrophobics = get_hydrophobics(ligand, receptor, hydrophobic_dist_cutoff)
 
     hydrogen_bonds = get_hydrogen_bonds(
-        ligand,
-        receptor,
-        hydrogen_bond_dist_cutoff,
-        hydrogen_halogen_bond_angle_cutoff
+        ligand, receptor, hydrogen_bond_dist_cutoff, hydrogen_halogen_bond_angle_cutoff
     )
 
     halogen_bonds = get_halogen_bonds(
-        ligand,
-        receptor,
-        halogen_bond_dist_cutoff,
-        hydrogen_halogen_bond_angle_cutoff
+        ligand, receptor, halogen_bond_dist_cutoff, hydrogen_halogen_bond_angle_cutoff
     )
 
     metal_coordinations = get_metal_coordinations(

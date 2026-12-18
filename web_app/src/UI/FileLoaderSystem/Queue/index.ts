@@ -10,7 +10,7 @@ import { setupQueueTimer } from "./QueueTimer.Vue";
  * Setup the queue system.
  */
 export function setupQueueSystem(): void {
-    setupQueueTimer();
-    setupQueueController();
-    setupQueueCatcher();
+  setupQueueTimer();
+  setupQueueController();
+  setupQueueCatcher();
 }

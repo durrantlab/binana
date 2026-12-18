@@ -11,7 +11,7 @@ let computedFunctions = {};
 let methodsFunctions = {};
 
 /** An object containing the vue-component watch functions. */
-let watchFunctions = {}
+let watchFunctions = {};
 
 /**
  * The vue-component mounted function.
@@ -24,16 +24,16 @@ function mountedFunction(): void {}
  * @returns void
  */
 export function setup(): void {
-    Vue.component("check-mark", {
-        /**
-         * Get the data associated with this component.
-         * @returns any  The data.
-         */
-        "data"(): any {
-            return {};
-        },
-        "methods": methodsFunctions,
-        "template": /* html */ `
+  Vue.component("check-mark", {
+    /**
+     * Get the data associated with this component.
+     * @returns any  The data.
+     */
+    data(): any {
+      return {};
+    },
+    methods: methodsFunctions,
+    template: /* html */ `
             <span>
                 <div class="spacer25px" v-if="value">✔️</div>
                 <div class="spacer25px" v-else></div>
@@ -42,17 +42,17 @@ export function setup(): void {
                 <div class="spacer25px"></div>
             </span>
         `,
-        "props": {
-            "value": Boolean,
-        },
-        "computed": computedFunctions,
+    props: {
+      value: Boolean,
+    },
+    computed: computedFunctions,
 
-        /**
-         * Runs when the vue component is mounted.
-         * @returns void
-         */
-        "mounted": mountedFunction,
+    /**
+     * Runs when the vue component is mounted.
+     * @returns void
+     */
+    mounted: mountedFunction,
 
-        "watch": watchFunctions
-    });
+    watch: watchFunctions,
+  });
 }

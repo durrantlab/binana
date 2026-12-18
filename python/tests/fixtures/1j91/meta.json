@@ -1,0 +1,27 @@
+{
+  "built": "2026-12-18",
+  "ligand_chain": "A",
+  "ligand_resname": "TBS",
+  "ligand_resseq": "338",
+  "pdb_id": "1J91",
+  "populated_categories": {
+    "raw": [
+      "activeSiteFlexibility",
+      "closeContacts",
+      "halogenBonds",
+      "hydrophobicContacts",
+      "ligandAtomTypes",
+      "ligandRotatableBonds"
+    ]
+  },
+  "protonated": false,
+  "source_url": "https://files.rcsb.org/download/1J91.pdb",
+  "tools": {
+    "dimorphite_dl": "2.1.0",
+    "python": "3.11.18",
+    "rdkit": "2026.09.3"
+  },
+  "trim_flank_residues": 5,
+  "trim_radius": 10.0,
+  "trim_radius_protonated": null
+}

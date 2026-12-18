@@ -4,11 +4,11 @@
 
 /** An object containing the vue-component methods functions. */
 export let fileLoaderInputMethodsFunctions = {
-    /**
-     * Returns the placeholder value.
-     * @returns {string}
-     */
-    "formatFileNames"(): string {
-        return this["placeholder"];
-    },
+  /**
+   * Returns the placeholder value.
+   * @returns {string}
+   */
+  formatFileNames(): string {
+    return this["placeholder"];
+  },
 };

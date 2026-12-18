@@ -2,7 +2,6 @@
 // LICENSE.md or go to https://opensource.org/licenses/Apache-2.0 for full
 // details. Copyright 2021 Jacob D. Durrant.
 
-
 import * as Store from "../Vue/Store";
 import * as Utils from "../Utils";
 import { VERSION } from "../Version";
@@ -14,10 +13,10 @@ declare var Vue;
  * @returns void
  */
 export function setup(): void {
-    new Vue({
-        "el": '#app',
-        "store": Store.store,
-        "template": /*html*/ `
+  new Vue({
+    el: "#app",
+    store: Store.store,
+    template: /*html*/ `
             <div class="container-fluid">
                 <open-modal></open-modal>
                 <b-jumbotron 
@@ -47,40 +46,40 @@ export function setup(): void {
             </div>
         `,
 
-        /**
-         * Get the data associated with this component.
-         * @returns any  The data.
-         */
-        "data"() {
-            return {
-                "receptorFile": false,
-                "ligandFile": false
-            }
-        },
-        "computed": {
-            /** Gets and sets the tabIdx. */
-            "tabIdx": {
-                get(): number {
-                    return this.$store.state["tabIdx"];
-                },
-
-                set(val: number): void {
-                    this.$store.commit("setVar", {
-                        name: "tabIdx",
-                        val: val
-                    });
-                }
-            },
+    /**
+     * Get the data associated with this component.
+     * @returns any  The data.
+     */
+    data() {
+      return {
+        receptorFile: false,
+        ligandFile: false,
+      };
+    },
+    computed: {
+      /** Gets and sets the tabIdx. */
+      tabIdx: {
+        get(): number {
+          return this.$store.state["tabIdx"];
         },
 
-        "methods": {},
+        set(val: number): void {
+          this.$store.commit("setVar", {
+            name: "tabIdx",
+            val: val,
+          });
+        },
+      },
+    },
 
-        /**
-         * Runs when the vue component is mounted.
-         * @returns void
-         */
-        "mounted"() {
-            // window["$store"] = this.$store;  // For debugging
-        }
-    })
+    methods: {},
+
+    /**
+     * Runs when the vue component is mounted.
+     * @returns void
+     */
+    mounted() {
+      // window["$store"] = this.$store;  // For debugging
+    },
+  });
 }

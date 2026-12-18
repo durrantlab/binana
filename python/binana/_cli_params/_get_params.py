@@ -34,6 +34,7 @@ from binana.interactions.default_params import (
 # __pragma__ ('skip')
 # Python
 from os import sep
+
 # __pragma__ ('noskip')
 
 """?
@@ -62,12 +63,14 @@ class CommandLineParameters:
         self.params["close_contacts_dist1_cutoff"] = CLOSE_CONTACTS_DIST1_CUTOFF
         self.params["close_contacts_dist2_cutoff"] = CLOSE_CONTACTS_DIST2_CUTOFF
         self.params["electrostatic_dist_cutoff"] = ELECTROSTATIC_DIST_CUTOFF
-        self.params[
-            "active_site_flexibility_dist_cutoff"
-        ] = ACTIVE_SITE_FLEXIBILITY_DIST_CUTOFF
+        self.params["active_site_flexibility_dist_cutoff"] = (
+            ACTIVE_SITE_FLEXIBILITY_DIST_CUTOFF
+        )
         self.params["hydrophobic_dist_cutoff"] = HYDROPHOBIC_DIST_CUTOFF
         self.params["hydrogen_bond_dist_cutoff"] = HYDROGEN_BOND_DIST_CUTOFF
-        self.params["hydrogen_halogen_bond_angle_cutoff"] = HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF
+        self.params["hydrogen_halogen_bond_angle_cutoff"] = (
+            HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF
+        )
         self.params["halogen_bond_dist_cutoff"] = HALOGEN_BOND_DIST_CUTOFF
         self.params["pi_padding_dist"] = PI_PADDING_DIST
         self.params["pi_pi_interacting_dist_cutoff"] = PI_PI_INTERACTING_DIST_CUTOFF
@@ -111,7 +114,11 @@ class CommandLineParameters:
 
         # If an output directory is specified but a log file isn't, set a
         # default logfile
-        single_output_files = [("output_file", "pdb"), ("output_json", "json"), ("output_csv", "csv")]
+        single_output_files = [
+            ("output_file", "pdb"),
+            ("output_json", "json"),
+            ("output_csv", "csv"),
+        ]
         for single_output_file, ext in single_output_files:
             if (
                 self.params["output_dir"] != ""

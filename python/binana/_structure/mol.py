@@ -547,7 +547,6 @@ class Mol:
     # Param element1 (string): symbol of first element
     # Param element2 (string): symbol of second element
     def bond_length(self, element1, element2):
-
         """Bond lengths taken from Handbook of Chemistry and Physics. The information provided there was very specific,
         so I tried to pick representative examples and used the bond lengths from those. Sitautions could arise where these
         lengths would be incorrect, probably slight errors (<0.06) in the hundreds."""
@@ -1382,13 +1381,11 @@ class Mol:
             if not is_flat:
                 all_rings[ring_index] = []
             if len(ring) < 5:
-                all_rings[
-                    ring_index
-                ] = []  # While I'm at it, three and four member rings are not aromatic
+                all_rings[ring_index] = (
+                    []
+                )  # While I'm at it, three and four member rings are not aromatic
             if len(ring) > 6:
-                all_rings[
-                    ring_index
-                ] = (
+                all_rings[ring_index] = (
                     []
                 )  # While I'm at it, if the ring has more than 6, also throw it out. So only 5 and 6 member rings are allowed.
 

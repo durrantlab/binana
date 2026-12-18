@@ -1,0 +1,11 @@
+# Environment for compiling the Python library to JavaScript. Transcrypt pins
+# itself to a specific CPython version (3.9 as of release 3.9.5), so it cannot
+# share the environment that runs the test suite. Point the suite at this
+# environment's compiler with BINANA_TRANSCRYPT.
+name: binana-transcrypt
+channels: [conda-forge]
+dependencies:
+  - python=3.9
+  - pip
+  - pip:
+      - transcrypt==3.9.5

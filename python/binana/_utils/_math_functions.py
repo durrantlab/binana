@@ -104,9 +104,7 @@ def planrity(point1, point2, point3, point4):
 
 
 def vector_subtraction(vector1, vector2):  # vector1 - vector2
-    return Point(
-        vector1.x - vector2.x, vector1.y - vector2.y, vector1.z - vector2.z
-    )
+    return Point(vector1.x - vector2.x, vector1.y - vector2.y, vector1.z - vector2.z)
 
 
 def cross_product(pt1, pt2):  # never tested

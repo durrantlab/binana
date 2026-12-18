@@ -448,6 +448,7 @@ def _get_salt_bridges(salt_bridges, output):
         )
     return output
 
+
 def _get_metal_coordinations(metal_coordinations, output):
     output = output + preface + "" + "\n"
     output = output + preface + "Metal Coordinations:" + "\n"
@@ -556,7 +557,7 @@ def collect(
     output = _get_rotateable_bonds_count(ligand, output)
     output = _get_active_site_flexibility(active_site_flexibility, output)
 
-    output = _get_hbonds(hydrogen_bonds, output, True)   # hydrogen bonds
+    output = _get_hbonds(hydrogen_bonds, output, True)  # hydrogen bonds
     output = _get_hbonds(halogen_bonds, output, False)  # halogen bonds
 
     output = _get_hydrophobics(hydrophobics, output)

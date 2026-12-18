@@ -14,9 +14,12 @@ from binana._utils.shim import OpenFile
 _openFile = OpenFile
 ?"""
 
+
 def add_rep(vmd, filename, rep_str, display=False):
     vmd.append(
-        "mol new " + filename + " type pdb first 0 last -1 step 1 filebonds 1 autobonds 1 waitfor all"
+        "mol new "
+        + filename
+        + " type pdb first 0 last -1 step 1 filebonds 1 autobonds 1 waitfor all"
     )
     vmd.append("mol delrep 0 top")
     vmd.append(rep_str)
@@ -37,17 +40,18 @@ def add_rep(vmd, filename, rep_str, display=False):
     )
     vmd.append("lappend viewplist [molinfo top]")
 
+
 def vmd_state_file(parameters):
     vmd = [
-        'set viewplist {}',
-        'set fixedlist {}',
-        '# Display settings',
-        'display projection   Orthographic',
-        'display depthcue   on',
-        'display cuestart   0.500000',
-        'display cueend     10.000000',
-        'display cuedensity 0.200000',
-        'display cuemode    Exp2',
+        "set viewplist {}",
+        "set fixedlist {}",
+        "# Display settings",
+        "display projection   Orthographic",
+        "display depthcue   on",
+        "display cuestart   0.500000",
+        "display cueend     10.000000",
+        "display cuedensity 0.200000",
+        "display cuemode    Exp2",
     ]
 
     big_vmd = "mol representation VDW 1.000000 8.000000"
@@ -69,9 +73,14 @@ def vmd_state_file(parameters):
     add_rep(vmd, "cat_pi.pdb", thick_sticks)
     add_rep(vmd, "pi_pi_stacking.pdb", thick_sticks)
     add_rep(vmd, "T_stacking.pdb", thick_sticks)
-    add_rep(vmd, "ligand.pdb", "mol representation CPK 1.000000 0.300000 8.000000 6.000000", True)
+    add_rep(
+        vmd,
+        "ligand.pdb",
+        "mol representation CPK 1.000000 0.300000 8.000000 6.000000",
+        True,
+    )
     vmd.append("set topmol [molinfo top]")
-    
+
     add_rep(vmd, "receptor.pdb", "mol representation Lines 3.000000", True)
 
     vmd.append("foreach v $viewplist {")

@@ -1,0 +1,14 @@
+# Environment for running the BINANA test suite and rebuilding its fixtures.
+# The suite itself needs only python and pytest; rdkit, pdb2pqr, and
+# dimorphite-dl are used by build_fixtures.py.
+name: binana-tests
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - pytest
+  - rdkit
+  - pdb2pqr
+  - nodejs
+  - pip
+  - pip:
+      - dimorphite-dl

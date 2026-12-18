@@ -1,0 +1,152 @@
+# BINANA test suite
+
+This directory holds a pytest suite that checks BINANA keeps detecting the
+right interactions, and that the Python library still transpiles to working
+JavaScript. It exists so that changes to the library can be made with
+confidence that nothing quietly broke.
+
+## Running the tests
+
+```bash
+cd python
+pytest tests
+```
+
+The suite needs only pytest and the BINANA package itself. It performs no
+downloads and requires no protonation tools, because the structures it analyzes
+are committed under `tests/fixtures/`.
+
+To include the JavaScript checks, point the suite at a Transcrypt installation
+(see below):
+
+```bash
+BINANA_TRANSCRYPT=/path/to/transcrypt pytest tests
+```
+
+## What is checked
+
+Each complex is analyzed in up to two forms: as deposited (no hydrogens), and
+with hydrogens added to both receptor and ligand. Four things are then
+verified.
+
+- **Snapshots.** The full output of `binana.output.dictionary.collect_all()` is
+  compared against a recorded copy in `tests/snapshots/`, with an absolute
+  tolerance of 1e-4 on distances, angles, and energies. This is what catches an
+  unintended change in behavior anywhere in the library.
+- **Expected interactions.** Each complex was chosen to demonstrate particular
+  interactions, listed in its `expect` entry in `_cases.py`. Those categories
+  must be non-empty. A regression that drops a whole class of interaction fails
+  here even if the snapshots were re-recorded carelessly. A case may also carry
+  `expect_raw`, for interactions only the hydrogen-free variant detects: BINANA
+  judges the charge of a non-protein group differently depending on whether
+  hydrogens are present, so the two variants of one complex can legitimately
+  disagree. 3PTB is the one case that needs this, and its entry says why.
+- **Protonation.** For the protonated structures, BINANA must report measured
+  hydrogen-bond angles. Without explicit hydrogens it infers hydrogen bonds
+  from donor and acceptor geometry alone and reports a null angle, so a
+  measured angle is direct evidence that the hydrogens were read and used. This
+  applies to the protonated cases that claim `hydrogenBonds`; one that forms
+  none cannot demonstrate it either way.
+- **Transpilation.** The Python library is compiled with Transcrypt into a
+  temporary directory and run under Node on every fixture. Its output must
+  match the Python library's. A clean compile is not enough on its own:
+  Transcrypt accepts constructs it then translates differently from CPython.
+
+## Updating snapshots
+
+When a change to BINANA alters its output on purpose, re-record the snapshots
+and review the diff before committing:
+
+```bash
+cd python
+pytest tests --update-snapshots
+git diff tests/snapshots
+```
+
+Treat a large diff as a question rather than an answer. The point of the
+snapshots is that a change nobody intended shows up here.
+
+## Rebuilding the fixtures
+
+`build_fixtures.py` regenerates everything under `tests/fixtures/`. It is run
+by hand, needs network access, and needs tools the test suite does not:
+
+```bash
+conda env create -f tests/environment.yml
+conda activate binana-tests
+pip install dimorphite-dl
+python tests/build_fixtures.py
+```
+
+For each complex it downloads the PDB entry into `tests/_downloads/` (untracked),
+splits it into receptor and ligand, adds hydrogens where the manifest asks for
+them, trims the receptor to the residues around the ligand, and verifies the
+result before writing anything.
+
+A few details are worth knowing if you change a case:
+
+- **Trimming is verified, not assumed.** The full and trimmed receptors are both
+  analyzed and compared, ignoring atom serial numbers. If they disagree, the
+  radius is widened and the comparison repeated; if none of the radii work, the
+  case fails rather than producing a fixture. Residues are also kept five deep
+  on each side of every retained stretch, because BINANA assigns secondary
+  structure from backbone dihedrals and runs of consecutive residues, and
+  isolated pocket residues would change the active-site flexibility tallies.
+- **Waters and loose heteroresidues are dropped**, since they vary between
+  depositions. Ions are kept with the receptor. If dropping a heteroresidue
+  would remove something within 5 Å of the ligand, the case fails and asks you
+  to decide where that residue belongs.
+- **Receptor hydrogens come from PDB2PQR**, run without a titration-state
+  method so PROPKA is not required. Its AMBER-style residue names (HID, HIE,
+  HIP, CYX, and so on) are left alone, because BINANA already recognizes them.
+  PDB2PQR discards heteroatoms, so ions are restored afterwards.
+- **Ligand hydrogens come from RDKit.** A PDB file records no bond orders, so
+  the ligand's chemistry is taken from the Chemical Component Dictionary's
+  idealized structure, or from the case's `ligand_smiles`, and matched onto the
+  deposited coordinates. Dimorphite-DL is then used as a check rather than a
+  transformation: if that charge state is not one Dimorphite-DL considers
+  plausible at pH 7.4, the case fails and reports both, rather than committing a
+  fixture whose protonation state is in doubt. The check runs on a hand-written
+  `ligand_smiles` too, so pinning a state does not bypass it. Four cases carry
+  one, because the dictionary defines those ligands neutral where physiological
+  pH does not: biotin's carboxylate, benzamidine's amidinium, methotrexate's two
+  carboxylates, and donepezil's piperidinium. If a ligand genuinely should not
+  be in its pH 7.4 state, as with a zinc-binding sulfonamide, move the case to
+  `protonate: False` instead.
+
+After rebuilding, re-record the snapshots and review both diffs together.
+
+## Transcrypt
+
+Transcrypt pins itself to a specific CPython version (3.9, as of release
+3.9.5), so it needs an environment of its own:
+
+```bash
+conda env create -f tests/environment.transcrypt.yml
+conda activate binana-transcrypt
+which transcrypt
+```
+
+Then point the suite at it with `BINANA_TRANSCRYPT`. Without that variable the
+JavaScript tests skip rather than fail, since a missing compiler says nothing
+about the code. `BINANA_NODE` does the same for Node if several versions are
+installed.
+
+## Adding or changing a complex
+
+`_cases.py` is the only place the set of complexes is defined; the tests and
+the fixture builder both read it. To add one, append an entry, run
+`build_fixtures.py --only <PDB ID>`, then `pytest tests --update-snapshots`.
+
+The manifest still has one open slot: no complex in it demonstrates a cation-pi
+interaction with the cation on the *receptor* rather than the ligand. The
+builder reports both directions for every case it analyzes, and `--scan` screens
+candidates that are not in the manifest at all:
+
+```bash
+python tests/build_fixtures.py --scan 1A4G,3LN1,1HNN
+```
+
+That downloads and analyzes each one, writes nothing, and reports what it found,
+so a candidate earns its place on real output rather than on a recollection of
+what a structure ought to contain.

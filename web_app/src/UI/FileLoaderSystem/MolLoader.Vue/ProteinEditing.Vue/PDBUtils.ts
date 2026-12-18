@@ -15,14 +15,14 @@ import { PDBMol } from "../../Mols/PDBMol";
  * @returns The PDBMol with deleted atoms.
  */
 export function deleteResidues(sel: ISelection): PDBMol {
-    let pdb: PDBMol = this["value"][this["selectedFilename"]]
+  let pdb: PDBMol = this["value"][this["selectedFilename"]];
 
-    let [delPDB, keepPDB] = pdb.partitionBySelection(sel);
+  let [delPDB, keepPDB] = pdb.partitionBySelection(sel);
 
-    this.$set(this["value"], this["selectedFilename"], keepPDB);
-    this.$emit("input", this["value"]);
+  this.$set(this["value"], this["selectedFilename"], keepPDB);
+  this.$emit("input", this["value"]);
 
-    return delPDB;
+  return delPDB;
 }
 
 // Must be called in context of vue component
@@ -32,17 +32,18 @@ export function deleteResidues(sel: ISelection): PDBMol {
  * @param {ISelection} sel  The atom selection to extract.
  */
 export function extractResidues(sel: ISelection): void {
-    let deletedAtomsMol = deleteResidues.bind(this)(sel);
-    let origFilename = this["selectedFilename"];
+  let deletedAtomsMol = deleteResidues.bind(this)(sel);
+  let origFilename = this["selectedFilename"];
 
-    let ext = getExt(origFilename);
-    let baseName = getBasename(origFilename);
+  let ext = getExt(origFilename);
+  let baseName = getBasename(origFilename);
 
-    let suggestedNewFilename = baseName + "-" + slugify(iSelectionToStr(sel)).toUpperCase() + "." + ext;
-    this.$emit("onExtractAtoms", {
-        selection: sel,
-        pdbLines: deletedAtomsMol,  // .toText().split("\n"),  // TODO: ???
-        origFilename: origFilename,
-        suggestedNewFilename: suggestedNewFilename
-    } as IExtractInfo);
+  let suggestedNewFilename =
+    baseName + "-" + slugify(iSelectionToStr(sel)).toUpperCase() + "." + ext;
+  this.$emit("onExtractAtoms", {
+    selection: sel,
+    pdbLines: deletedAtomsMol, // .toText().split("\n"),  // TODO: ???
+    origFilename: origFilename,
+    suggestedNewFilename: suggestedNewFilename,
+  } as IExtractInfo);
 }

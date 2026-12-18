@@ -38,7 +38,7 @@ for ts_file in ts_files:
             match = line.startswith("function ")
 
             # if not match:
-                # match = "=>" in line and not "= () =>" in line and not "() => {" in line
+            # match = "=>" in line and not "= () =>" in line and not "() => {" in line
 
             if not match:
                 match = (

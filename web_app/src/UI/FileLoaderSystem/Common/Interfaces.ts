@@ -5,35 +5,35 @@
 import { ISelection, ParentMol } from "../Mols/ParentMol";
 
 export interface IVueXVar {
-    name: string;
-    val: any;
+  name: string;
+  val: any;
 }
 
 export interface IConvert extends IFileInfo {
-    onConvertDone: Function;  // Must return IFileInfo
-    onConvertCancel: Function;
+  onConvertDone: Function; // Must return IFileInfo
+  onConvertCancel: Function;
 }
 
 export interface IFileInfo {
-    filename: string;
-    mol: ParentMol;
+  filename: string;
+  mol: ParentMol;
 }
 
 export interface IFileLoadError {
-    title: string;
-    body: string;
+  title: string;
+  body: string;
 }
 
 export interface IAllFiles {
-    selectedFilename: string;
-    allFiles: {[key: string]: string};  // filename => contents
+  selectedFilename: string;
+  allFiles: { [key: string]: string }; // filename => contents
 }
 
 export interface IExtractInfo {
-    selection: ISelection[],
-    pdbLines: string,
-    origFilename: string,
-    suggestedNewFilename: string
+  selection: ISelection[];
+  pdbLines: string;
+  origFilename: string;
+  suggestedNewFilename: string;
 }
 
 /**
@@ -42,14 +42,20 @@ export interface IExtractInfo {
  * @returns string
  */
 export function iSelectionToStr(sel: ISelection): string {
-    if (sel["chains"] && !sel["resnames"] && !sel["resids"]) {
-        // Only has chain.
-        return "Chain: " + sel["chains"];
-    }
-    
-    let prts = [];
-    if (sel["resnames"]) { prts.push(sel["resnames"]); }
-    if (sel["resids"]) { prts.push(sel["resids"]); }
-    if (sel["chains"]) { prts.push(sel["chains"]); }
-    return prts.join(":");
+  if (sel["chains"] && !sel["resnames"] && !sel["resids"]) {
+    // Only has chain.
+    return "Chain: " + sel["chains"];
+  }
+
+  let prts = [];
+  if (sel["resnames"]) {
+    prts.push(sel["resnames"]);
+  }
+  if (sel["resids"]) {
+    prts.push(sel["resids"]);
+  }
+  if (sel["chains"]) {
+    prts.push(sel["chains"]);
+  }
+  return prts.join(":");
 }

@@ -2,6 +2,7 @@
 # LICENSE.md or go to https://opensource.org/licenses/Apache-2.0 for full
 # details. Copyright 2021 Jacob D. Durrant.
 
+
 def output_dir_pdbs(
     pdb_closest_contacts,
     parameters,
@@ -48,6 +49,8 @@ def output_dir_pdbs(
     pdb_pi_T.save_pdb(parameters.params["output_dir"] + "/T_stacking.pdb")
     pdb_pi_cat.save_pdb(parameters.params["output_dir"] + "/cat_pi.pdb")
     pdb_salt_bridges.save_pdb(parameters.params["output_dir"] + "/salt_bridges.pdb")
-    pdb_metal_coordinations.save_pdb(parameters.params["output_dir"] + "/metal_coordinations.pdb")
+    pdb_metal_coordinations.save_pdb(
+        parameters.params["output_dir"] + "/metal_coordinations.pdb"
+    )
     ligand.save_pdb(parameters.params["output_dir"] + "/ligand.pdb")
     receptor.save_pdb(parameters.params["output_dir"] + "/receptor.pdb")

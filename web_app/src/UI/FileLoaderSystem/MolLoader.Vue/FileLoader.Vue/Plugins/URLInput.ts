@@ -7,17 +7,17 @@ import { loadRemote } from "../../../Common/Utils";
 import { FileLoaderPluginParent } from "./PluginParent/PluginParent";
 
 export class URLInputPlugin extends FileLoaderPluginParent {
-    tag = "url-input";
-    tabName = "URL";
-    defaultPlaceHolder = "Type your URL here...";
+  tag = "url-input";
+  tabName = "URL";
+  defaultPlaceHolder = "Type your URL here...";
 
-    /**
-     * How to clear the entry after a file has loaded.
-     */    
-    clearEntryAfterLoad = function() {
-        this["val"] = "";
-    }
-    template = /*html*/ `
+  /**
+   * How to clear the entry after a file has loaded.
+   */
+  clearEntryAfterLoad = function () {
+    this["val"] = "";
+  };
+  template = /*html*/ `
         <file-loader-text-input
             v-model="val"
             ref="textInput"
@@ -26,24 +26,24 @@ export class URLInputPlugin extends FileLoaderPluginParent {
             :valid="valid"
         >
         </file-loader-text-input>`;
-    
-    data = function() {
-        return {
-            "val": ""
-        };
-    }
 
-    methods = {
-        /**
-         * Loads a remote file.
-         * @param {string} url  The URL to load.
-         */
-        "loadUrl"(url: string): void {
-            loadRemote(url, this).then((success) => {});
-        }
+  data = function () {
+    return {
+      val: "",
     };
-    
-    props = {
-        ...commonFileLoaderProps,
-    };
+  };
+
+  methods = {
+    /**
+     * Loads a remote file.
+     * @param {string} url  The URL to load.
+     */
+    loadUrl(url: string): void {
+      loadRemote(url, this).then((success) => {});
+    },
+  };
+
+  props = {
+    ...commonFileLoaderProps,
+  };
 }

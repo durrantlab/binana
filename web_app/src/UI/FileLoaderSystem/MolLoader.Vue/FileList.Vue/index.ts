@@ -9,13 +9,13 @@ declare var Vue;
 
 /** An object containing the vue-component computed functions. */
 let computedFunctions = {
-    /**
-     * Return the filenames of the currently loaded molecules.
-     * @returns {string[]}
-     */
-    "filenames"(): string[] {
-        return Object.keys(this["value"]);
-    }
+  /**
+   * Return the filenames of the currently loaded molecules.
+   * @returns {string[]}
+   */
+  filenames(): string[] {
+    return Object.keys(this["value"]);
+  },
 };
 
 /**
@@ -23,8 +23,10 @@ let computedFunctions = {
  * @returns void
  */
 function mountedFunction(): void {
-    // Add some CSS
-    addCSS(`.alert-dismissible { padding: 0.15rem !important;} .alert-dismissible .close {padding-top: 1px; padding-right: 8px; padding-left: 8px; padding-bottom: 0;}`);
+  // Add some CSS
+  addCSS(
+    `.alert-dismissible { padding: 0.15rem !important;} .alert-dismissible .close {padding-top: 1px; padding-right: 8px; padding-left: 8px; padding-bottom: 0;}`,
+  );
 }
 
 /**
@@ -32,29 +34,29 @@ function mountedFunction(): void {
  * @returns void
  */
 export function setupFileList(): void {
-    Vue.component("file-list", {
-        /**
-         * Get the data associated with this component.
-         * @returns any  The data.
-         */
-        "data"(): any {
-            return {
-                "currentlySelectedFilenameToUse": ""
-            };
-        },
-        "watch": {
-            /**
-             * When the selectedFilename property changes, call the
-             * fileNameClicked method with the new value.
-             * @param {string} newVal  The new value of the property.
-             * @param {string} oldVal  The old value of the property.
-             */
-            "selectedFilename"(newVal: string, oldVal: string): void {
-                this["fileNameClicked"](newVal);
-            }
-        },
-        "methods": fileLoaderFileListMethodsFunctions,
-        "template": /*html*/ `
+  Vue.component("file-list", {
+    /**
+     * Get the data associated with this component.
+     * @returns any  The data.
+     */
+    data(): any {
+      return {
+        currentlySelectedFilenameToUse: "",
+      };
+    },
+    watch: {
+      /**
+       * When the selectedFilename property changes, call the
+       * fileNameClicked method with the new value.
+       * @param {string} newVal  The new value of the property.
+       * @param {string} oldVal  The old value of the property.
+       */
+      selectedFilename(newVal: string, oldVal: string): void {
+        this["fileNameClicked"](newVal);
+      },
+    },
+    methods: fileLoaderFileListMethodsFunctions,
+    template: /*html*/ `
             <div>
                 <div 
                     ref="filesDiv" 
@@ -89,28 +91,28 @@ export function setupFileList(): void {
                 </div>
             </div>
         `,
-        "props": {
-            "selectedFilename": {
-                "type": String,
-                "default": ""
-            },
-            "id": {
-                "type": String,
-                "default": undefined
-            },
+    props: {
+      selectedFilename: {
+        type: String,
+        default: "",
+      },
+      id: {
+        type: String,
+        default: undefined,
+      },
 
-            // for v-model
-            "value": {
-                "type": Object,
-                "default": {}
-            }
-        },
-        "computed": computedFunctions,
+      // for v-model
+      value: {
+        type: Object,
+        default: {},
+      },
+    },
+    computed: computedFunctions,
 
-        /**
-         * Runs when the vue component is mounted.
-         * @returns void
-         */
-        "mounted": mountedFunction,
-    });
+    /**
+     * Runs when the vue component is mounted.
+     * @returns void
+     */
+    mounted: mountedFunction,
+  });
 }

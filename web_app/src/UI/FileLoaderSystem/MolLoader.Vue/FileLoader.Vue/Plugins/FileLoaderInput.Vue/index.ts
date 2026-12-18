@@ -9,16 +9,16 @@ import { FileLoaderPluginParent } from "../PluginParent/PluginParent";
 import { commonFileLoaderProps } from "../../../../Common/CommonProps.VueFuncs";
 
 export class FileLoaderInputPlugin extends FileLoaderPluginParent {
-    tag = "file-loader-input";
-    tabName = "File";
-    defaultPlaceHolder = "Choose a file or drop it here...";
+  tag = "file-loader-input";
+  tabName = "File";
+  defaultPlaceHolder = "Choose a file or drop it here...";
 
-    /**
-     * How to clear the entry after a file has loaded.
-     */    
-    clearEntryAfterLoad = function() {}
-    
-    template = /*html*/ `
+  /**
+   * How to clear the entry after a file has loaded.
+   */
+  clearEntryAfterLoad = function () {};
+
+  template = /*html*/ `
         <div>
             <b-form-file
                 ref="fileInput"
@@ -32,20 +32,20 @@ export class FileLoaderInputPlugin extends FileLoaderPluginParent {
                 :multiple="true"
             ></b-form-file>
         </div>`;
-    
-    data = function() {
-        return {
-            "files": null
-        };
-    }
 
-    methods = fileLoaderInputMethodsFunctions;
-    
-    props = {
-        ...commonFileLoaderProps
+  data = function () {
+    return {
+      files: null,
     };
+  };
 
-    computed = fileLoaderInputComputedFunctions;
+  methods = fileLoaderInputMethodsFunctions;
 
-    mounted = fileLoaderInputMountedFunction
+  props = {
+    ...commonFileLoaderProps,
+  };
+
+  computed = fileLoaderInputComputedFunctions;
+
+  mounted = fileLoaderInputMountedFunction;
 }

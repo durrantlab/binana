@@ -5,23 +5,23 @@
 declare var Vue;
 
 /** An object containing the vue-component computed functions. */
-let computedFunctions = {}
+let computedFunctions = {};
 
 /**
  * Setup the small-pill-btn Vue commponent.
  * @returns void
  */
 export function setupSmallPillBtn(): void {
-    Vue.component('small-pill-btn', {
-        /**
-         * Get the data associated with this component.
-         * @returns any  The data.
-         */
-        "data": function() {
-            return {}
-        },
-        "computed": computedFunctions,
-        "template": /* html */ `
+  Vue.component("small-pill-btn", {
+    /**
+     * Get the data associated with this component.
+     * @returns any  The data.
+     */
+    data: function () {
+      return {};
+    },
+    computed: computedFunctions,
+    template: /* html */ `
             <b-button 
                 pill :variant="actionStyling === 'delete' ? 'secondary' : 'outline-secondary'" size="sm" 
                 class="py-0 px-1"
@@ -37,17 +37,17 @@ export function setupSmallPillBtn(): void {
             </b-button>
             <!-- style="line-height:14px; font-size:80%;" -->
         `,
-        "props": {
-            "actionStyling": {
-                "type": String,
-                "default": "delete"  // Can also be "extract"
-            }
-        },
-        "methods": {
-            "onClick"(): void {
-                this.$emit("click");
-            }
-        },
-        "mounted"() {}
-    })
+    props: {
+      actionStyling: {
+        type: String,
+        default: "delete", // Can also be "extract"
+      },
+    },
+    methods: {
+      onClick(): void {
+        this.$emit("click");
+      },
+    },
+    mounted() {},
+  });
 }
