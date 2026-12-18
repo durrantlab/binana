@@ -100,18 +100,86 @@ class Mol:
         # aren't loaded This basically gets rid of rotamers, I think.
         atom_already_loaded = []
 
+        # When a box is given, work out which residues it touches before
+        # loading anything. Testing each atom against the box on its own loads
+        # residues in part, and a residue missing N, C, or CA cannot be
+        # assigned a secondary structure, so it silently keeps the default
+        # OTHER and check_protein_format reports the gap. Selecting whole
+        # residues keeps max_cutoff a speedup rather than a change of result.
+        box_given = (
+            min_x > -9999.99
+            or max_x < 9999.99
+            or min_y > -9999.99
+            or max_y < 9999.99
+            or min_z > -9999.99
+            or max_z < 9999.99
+        )
+
+        residues_in_box = {}
+        if box_given:
+            for p in range(len(lines)):
+                pre_line = lines[p]
+
+                if (
+                    pre_line[:3] == "END"
+                    and pre_line[:7] != "ENDROOT"
+                    and pre_line[:9] != "ENDBRANCH"
+                ):
+                    break
+
+                if pre_line[0:4] != "ATOM" and pre_line[0:6] != "HETATM":
+                    continue
+
+                # Read coordinates straight from the PDB columns: this pass
+                # only decides which residues to keep, so building an Atom for
+                # every line would double the parse for nothing.
+                try:
+                    pre_x = float(pre_line[30:38])
+                    pre_y = float(pre_line[38:46])
+                    pre_z = float(pre_line[46:54])
+                except ValueError:
+                    continue
+
+                if (
+                    pre_x > min_x
+                    and pre_x < max_x
+                    and pre_y > min_y
+                    and pre_y < max_y
+                    and pre_z > min_z
+                    and pre_z < max_z
+                ):
+                    pre_key = (
+                        pre_line[17:20].strip()
+                        + "_"
+                        + pre_line[22:26].strip()
+                        + "_"
+                        + pre_line[21:22].strip()
+                    )
+                    residues_in_box[pre_key] = True
+
         for t in range(len(lines)):
             line = lines[t]
 
             if line[:3] == "END" and line[:7] != "ENDROOT" and line[:9] != "ENDBRANCH":
-                t = textwrap.wrap(
-                    "WARNING: END or ENDMDL term found in "
-                    + filename_to_use
-                    + ". Everything after the first instance of this term will be ignored. If any of your files have multiple frames/poses, please partition them into separate files using (e.g., using vina_split) and feed each of the the single-frame files into BINANA separately.",
-                    80,
-                )
-                print(("\n".join(t) + "\n"))
-                # print(line)
+                # Only warn when atom records actually follow. A PDB block that
+                # merely ends with END, as RDKit's MolToPDBBlock writes, has
+                # nothing after it to ignore, and warning there is noise on
+                # every single-molecule input.
+                records_follow = False
+                for u in range(t + 1, len(lines)):
+                    later = lines[u]
+                    if later[0:4] == "ATOM" or later[0:6] == "HETATM":
+                        records_follow = True
+                        break
+
+                if records_follow:
+                    wrapped = textwrap.wrap(
+                        "WARNING: END or ENDMDL term found in "
+                        + filename_to_use
+                        + ". Everything after the first instance of this term will be ignored. If any of your files have multiple frames/poses, please partition them into separate files using (e.g., using vina_split) and feed each of the the single-frame files into BINANA separately.",
+                        80,
+                    )
+                    print(("\n".join(wrapped) + "\n"))
                 break
 
             if "between atoms" in line and " A " in line:
@@ -134,14 +202,28 @@ class Mol:
                 temp_y = temp_atom.coordinates.y
                 temp_z = temp_atom.coordinates.z
 
-                if (
-                    temp_x > min_x
-                    and temp_x < max_x
-                    and temp_y > min_y
-                    and temp_y < max_y
-                    and temp_z > min_z
-                    and temp_z < max_z
-                ):
+                # A residue is in or out whole. Without a box every residue
+                # is in, and the key lookup is skipped.
+                if box_given:
+                    residue_key = (
+                        line[17:20].strip()
+                        + "_"
+                        + line[22:26].strip()
+                        + "_"
+                        + line[21:22].strip()
+                    )
+                    atom_in_region = residue_key in residues_in_box
+                else:
+                    atom_in_region = (
+                        temp_x > min_x
+                        and temp_x < max_x
+                        and temp_y > min_y
+                        and temp_y < max_y
+                        and temp_z > min_z
+                        and temp_z < max_z
+                    )
+
+                if atom_in_region:
 
                     self.max_x = max(self.max_x, temp_x)
                     self.max_y = max(self.max_y, temp_y)
