@@ -23,6 +23,7 @@ from _cases import (
     CASES,
     COUNT_CATEGORIES,
     LIST_CATEGORIES,
+    PDBQT_VARIANT,
     PROTONATED_VARIANT,
     RAW_VARIANT,
     UNIVERSAL_CATEGORIES,
@@ -47,6 +48,9 @@ _HYDROGEN_BOND_CASES = [
     case for case in _PROTONATED_CASES if "hydrogenBonds" in case["expect"]
 ]
 _HYDROGEN_BOND_IDS = [case_id(case) for case in _HYDROGEN_BOND_CASES]
+
+_PDBQT_CASES = [case for case in CASES if case["pdbqt"]]
+_PDBQT_IDS = [case_id(case) for case in _PDBQT_CASES]
 
 
 def _write_snapshot(path: str, data: JSONDict) -> None:
@@ -305,3 +309,93 @@ def test_fixture_provenance_recorded(case: Case) -> None:
 
     for key in ["pdb_id", "ligand_resname", "ligand_chain", "trim_radius", "tools"]:
         assert key in meta, case["pdb_id"] + " meta.json is missing " + key
+
+
+@pytest.mark.parametrize("case", _PDBQT_CASES, ids=_PDBQT_IDS)
+def test_pdbqt_reports_rotatable_bonds(case: Case, results: ResultCache) -> None:
+    """Asserts that the rotatable-bond count is read from the torsion tree.
+
+    BINANA counts rotatable bonds from a ligand's PDBQT BRANCH records and
+    reports -1 when there are none to count, so only a PDBQT fixture exercises
+    this at all.
+
+    Args:
+        case: The complex under test.
+        results: The session-wide analysis cache.
+    """
+
+    data = results.get(case, PDBQT_VARIANT)
+    count = data["ligandRotatableBonds"]
+    assert isinstance(count, int)
+    assert count > 0, (
+        case["pdb_id"]
+        + " reported "
+        + str(count)
+        + " rotatable bonds from its PDBQT ligand, so the torsion tree was not "
+        + "read"
+    )
+
+
+@pytest.mark.parametrize("case", _PDBQT_CASES, ids=_PDBQT_IDS)
+def test_pdbqt_reports_electrostatic_energies(case: Case, results: ResultCache) -> None:
+    """Asserts that electrostatic energies are summed from partial charges.
+
+    Those charges are carried only by PDBQT, so every tally is zero for a PDB
+    fixture however the summation behaves.
+
+    Args:
+        case: The complex under test.
+        results: The session-wide analysis cache.
+    """
+
+    data = results.get(case, PDBQT_VARIANT)
+    energies = data["electrostaticEnergies"]
+    assert isinstance(energies, dict) and energies, (
+        case["pdb_id"] + " reported no electrostatic energy tallies"
+    )
+    assert any(value != 0 for value in energies.values()), (
+        case["pdb_id"]
+        + " reported only zero electrostatic energies from a PDBQT fixture, so "
+        + "the partial charges were not read"
+    )
+
+
+@pytest.mark.parametrize("case,variant", all_case_variants(), ids=case_variant_ids())
+def test_pdb_variants_carry_no_charge_data(
+    case: Case, variant: str, results: ResultCache
+) -> None:
+    """Records what the PDB format cannot express.
+
+    Partial charges and rotatable-bond records exist only in PDBQT, so a PDB
+    fixture must report zero electrostatic energies and a rotatable-bond count
+    of -1. Asserting it keeps the distinction visible: if these ever became
+    non-trivial for PDB input, something would be inventing data.
+
+    Args:
+        case: The complex under test.
+        variant: The variant under test.
+        results: The session-wide analysis cache.
+    """
+
+    if variant == PDBQT_VARIANT:
+        pytest.skip("Charge data is expected in PDBQT")
+
+    data = results.get(case, variant)
+
+    energies = data["electrostaticEnergies"]
+    assert isinstance(energies, dict)
+    assert all(value == 0 for value in energies.values()), (
+        case["pdb_id"]
+        + " ("
+        + variant
+        + ") reported a non-zero electrostatic energy from a PDB fixture, "
+        + "which carries no partial charges"
+    )
+
+    assert data["ligandRotatableBonds"] == -1, (
+        case["pdb_id"]
+        + " ("
+        + variant
+        + ") reported a rotatable-bond count from a PDB fixture, which carries "
+        + "no torsion tree"
+    )

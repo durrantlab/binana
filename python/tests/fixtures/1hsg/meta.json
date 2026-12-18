@@ -5,6 +5,16 @@
   "ligand_resseq": "902",
   "pdb_id": "1HSG",
   "populated_categories": {
+    "pdbqt": [
+      "activeSiteFlexibility",
+      "closeContacts",
+      "closestContacts",
+      "electrostaticEnergies",
+      "hydrogenBonds",
+      "hydrophobicContacts",
+      "ligandAtomTypes",
+      "ligandRotatableBonds"
+    ],
     "protonated": [
       "activeSiteFlexibility",
       "closeContacts",
@@ -27,6 +37,7 @@
   "source_url": "https://files.rcsb.org/download/1HSG.pdb",
   "tools": {
     "dimorphite_dl": "2.1.0",
+    "openbabel": "Open Babel 3.2.1 -- Aug 19 2026 -- 17:28:04",
     "pdb2pqr": "pdb2pqr 3.8.0",
     "python": "3.11.18",
     "rdkit": "2026.09.3"

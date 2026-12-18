@@ -43,6 +43,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _cases import (  # noqa: E402
     CASES,
     DOWNLOADS_DIR,
+    PDBQT_VARIANT,
     PROTONATED_VARIANT,
     PYTHON_DIR,
     RAW_VARIANT,
@@ -499,19 +500,23 @@ def _write_pdb(path: str, lines: Sequence[str]) -> None:
         structure_file.write("END\n")
 
 
-def _read_atoms(path: str) -> List[str]:
-    """Reads the atom records back out of a PDB file.
+def _read_atoms(path: str, normalize_element: bool = True) -> List[str]:
+    """Reads the atom records back out of a structure file.
 
     Args:
-        path: Path to a PDB file.
+        path: Path to a PDB or PDBQT file.
+        normalize_element: Whether to fill in the element column. This must be
+            False for PDBQT, where columns 77 to 79 hold the AutoDock atom
+            type rather than the element, and overwriting them would corrupt
+            the file.
 
     Returns:
-        Atom records, padded to 80 columns with the element column filled in.
+        The atom records, padded to 80 columns.
     """
 
     with open(path) as structure_file:
         return [
-            _with_element_column(line)
+            _with_element_column(line) if normalize_element else line.rstrip("\n")
             for line in structure_file
             if _is_atom_record(line)
         ]
@@ -703,6 +708,66 @@ def _reinsert_ions(
         if line.startswith("HETATM") and _resname(line) in _ION_RESNAMES
     ]
     return list(protonated_lines) + ions
+
+
+def _make_pdbqt(source_path: str, destination_path: str, rigid: bool) -> str:
+    """Converts a structure to PDBQT with Open Babel.
+
+    PDBQT is the format BINANA prefers, and the only one carrying the partial
+    charges and rotatable-bond records that electrostatic energies and the
+    rotatable-bond count are computed from. Open Babel runs here only as a
+    separate command whose output is committed as data, so nothing in BINANA
+    links against it.
+
+    Args:
+        source_path: The PDB file to convert.
+        destination_path: Where to write the PDBQT file.
+        rigid: Whether to treat the input as a rigid receptor rather than a
+            flexible ligand. A ligand needs its torsion tree; a receptor does
+            not, and emitting one would make the file far larger.
+
+    Returns:
+        The version of Open Babel that was used.
+
+    Raises:
+        FixtureError: If Open Babel is missing or fails.
+    """
+
+    executable = _tool_path("BINANA_OBABEL", "obabel")
+    if executable is None:
+        raise FixtureError(
+            "obabel not found. Install Open Babel, or set BINANA_OBABEL to "
+            "its executable. It is needed only to build fixtures, not to run "
+            "the tests."
+        )
+
+    # Without an explicit partial-charge model, Open Babel writes +0.000 for
+    # every atom, and BINANA's electrostatic energies are then all zero. The
+    # model has to be named rather than left to the default.
+    command = [
+        executable,
+        "-ipdb",
+        source_path,
+        "-opdbqt",
+        "-O",
+        destination_path,
+        "--partialcharge",
+        "gasteiger",
+    ]
+    if rigid:
+        command.append("-xr")
+
+    completed = subprocess.run(command, capture_output=True, text=True)
+    if completed.returncode != 0 or not os.path.exists(destination_path):
+        raise FixtureError(
+            "obabel failed with exit code "
+            + str(completed.returncode)
+            + ":\n"
+            + completed.stderr[-3000:]
+        )
+
+    version = subprocess.run([executable, "-V"], capture_output=True, text=True)
+    return (version.stdout + version.stderr).strip().splitlines()[0]
 
 
 def _dimorphite_states(smiles: str) -> List[str]:
@@ -1123,6 +1188,14 @@ def _build_case(
     analyses: Dict[str, JSONDict] = {}
     radius_used: Dict[str, float] = {}
 
+    # The PDBQT variant is derived from whichever form already has hydrogens,
+    # so these record the full, untrimmed structures each variant was built
+    # from. A ligand's PDBQT text is kept whole rather than as atom records,
+    # because its torsion tree is what the rotatable-bond count is read from.
+    full_receptors: Dict[str, List[str]] = {}
+    ligand_sources: Dict[str, str] = {}
+    verbatim_ligands: Dict[str, str] = {}
+
     with tempfile.TemporaryDirectory() as scratch:
         raw_ligand_path = os.path.join(scratch, "ligand.pdb")
         _write_pdb(raw_ligand_path, ligand_lines)
@@ -1137,6 +1210,8 @@ def _build_case(
             flank,
         )
         outputs[RAW_VARIANT] = {"receptor": trimmed, "ligand": list(ligand_lines)}
+        full_receptors[RAW_VARIANT] = list(receptor_lines)
+        ligand_sources[RAW_VARIANT] = raw_ligand_path
         analyses[RAW_VARIANT] = analysis
         radius_used[RAW_VARIANT] = radius
 
@@ -1179,6 +1254,47 @@ def _build_case(
             }
             analyses[PROTONATED_VARIANT] = analysis_h
             radius_used[PROTONATED_VARIANT] = radius_h
+            full_receptors[PROTONATED_VARIANT] = list(protonated_receptor)
+            ligand_sources[PROTONATED_VARIANT] = protonated_ligand_path
+
+        if case["pdbqt"]:
+            # Charges are assigned to the whole receptor before trimming, so
+            # that the trimmed structure is verified against a full one whose
+            # charges were computed the same way.
+            base = PROTONATED_VARIANT if case["protonate"] else RAW_VARIANT
+            _log("  converting the " + base + " structures to PDBQT")
+
+            base_receptor_path = os.path.join(scratch, "pdbqt_source.pdb")
+            _write_pdb(base_receptor_path, full_receptors[base])
+
+            receptor_pdbqt_path = os.path.join(scratch, "receptor.pdbqt")
+            tools["openbabel"] = _make_pdbqt(
+                base_receptor_path, receptor_pdbqt_path, True
+            )
+
+            ligand_pdbqt_path = os.path.join(scratch, "ligand.pdbqt")
+            _make_pdbqt(ligand_sources[base], ligand_pdbqt_path, False)
+
+            receptor_pdbqt = _read_atoms(receptor_pdbqt_path, False)
+            ligand_pdbqt = _read_atoms(ligand_pdbqt_path, False)
+
+            trimmed_q, radius_q, analysis_q = _trim_and_verify(
+                receptor_pdbqt,
+                ligand_pdbqt_path,
+                ligand_pdbqt,
+                scratch,
+                "pdbqt",
+                radii,
+                flank,
+            )
+            outputs[PDBQT_VARIANT] = {
+                "receptor": trimmed_q,
+                "ligand": ligand_pdbqt,
+            }
+            with open(ligand_pdbqt_path) as ligand_file:
+                verbatim_ligands[PDBQT_VARIANT] = ligand_file.read()
+            analyses[PDBQT_VARIANT] = analysis_q
+            radius_used[PDBQT_VARIANT] = radius_q
 
     report["trim_radius"] = radius_used[RAW_VARIANT]
     report["receptor_residues"] = len(
@@ -1210,7 +1326,11 @@ def _build_case(
     for variant, files in outputs.items():
         paths = fixture_paths(case, variant)
         _write_pdb(paths["receptor"], files["receptor"])
-        _write_pdb(paths["ligand"], files["ligand"])
+        if variant in verbatim_ligands:
+            with open(paths["ligand"], "w") as ligand_file:
+                ligand_file.write(verbatim_ligands[variant])
+        else:
+            _write_pdb(paths["ligand"], files["ligand"])
 
     meta = {
         "pdb_id": case["pdb_id"],

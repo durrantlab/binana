@@ -1,0 +1,102 @@
+REMARK  Name = /var/folders/n3/qms18y6d10v7mzmv_y1ph02c0000gr/T/tmpc3eotwch/ligand_h.pdb
+REMARK  17 active torsions:
+REMARK  status: ('A' for Active; 'I' for Inactive)
+REMARK    1  A    between atoms: N1_1  and  C31_39
+REMARK    2  A    between atoms: C2_3  and  C3_4
+REMARK    3  A    between atoms: N2_6  and  C4_7
+REMARK    4  A    between atoms: C4_7  and  C5_8
+REMARK    5  A    between atoms: C4_7  and  C6_9
+REMARK    6  A    between atoms: C4_7  and  C7_10
+REMARK    7  A    between atoms: N3_11  and  C10_14
+REMARK    8  A    between atoms: C10_14  and  C11_15
+REMARK    9  A    between atoms: C11_15  and  O2_16
+REMARK   10  A    between atoms: C11_15  and  C12_17
+REMARK   11  A    between atoms: C12_17  and  C13_18
+REMARK   12  A    between atoms: C13_18  and  C14_19
+REMARK   13  A    between atoms: C13_18  and  C21_26
+REMARK   14  A    between atoms: C14_19  and  C15_20
+REMARK   15  A    between atoms: N4_28  and  C22_29
+REMARK   16  A    between atoms: C23_30  and  O4_31
+REMARK   17  A    between atoms: C31_39  and  C32_40
+REMARK                            x       y       z     vdW  Elec       q    Type
+REMARK                         _______ _______ _______ _____ _____    ______ ____
+ROOT
+ATOM      1  C11 MK1 B 902      14.203  24.064   5.078  0.00  0.00    +0.129 C 
+ENDROOT
+BRANCH   1   2
+ATOM      2  O2  MK1 B 902      15.242  24.884   4.634  0.00  0.00    -0.391 OA
+ATOM      3 H65  MK1 B 902      15.721  25.262   5.414  0.00  0.00    +0.210 HD
+ENDBRANCH   1   2
+BRANCH   1   4
+ATOM      4  C12 MK1 B 902      14.440  23.761   6.569  0.00  0.00    +0.045 C 
+BRANCH   4   5
+ATOM      5  C13 MK1 B 902      15.573  22.821   7.005  0.00  0.00    +0.082 C 
+BRANCH   5   6
+ATOM      6  C21 MK1 B 902      15.447  21.440   6.373  0.00  0.00    +0.217 C 
+ATOM      7  O3  MK1 B 902      14.367  20.831   6.397  0.00  0.00    -0.275 OA
+ATOM      8  N4  MK1 B 902      16.583  20.913   5.924  0.00  0.00    -0.306 N 
+ATOM      9 H76  MK1 B 902      17.405  21.521   5.800  0.00  0.00    +0.149 HD
+BRANCH   8  10
+ATOM     10  C22 MK1 B 902      16.692  19.500   5.604  0.00  0.00    +0.132 C 
+ATOM     11  C23 MK1 B 902      18.067  18.945   5.936  0.00  0.00    +0.143 C 
+ATOM     12  C24 MK1 B 902      18.226  17.726   5.057  0.00  0.00    +0.069 C 
+ATOM     13  C25 MK1 B 902      17.476  17.904   3.760  0.00  0.00    -0.040 A 
+ATOM     14  C26 MK1 B 902      17.500  17.363   2.496  0.00  0.00    +0.004 A 
+ATOM     15  C27 MK1 B 902      16.613  17.872   1.541  0.00  0.00    +0.000 A 
+ATOM     16  C28 MK1 B 902      15.722  18.906   1.865  0.00  0.00    +0.000 A 
+ATOM     17  C29 MK1 B 902      15.683  19.479   3.129  0.00  0.00    +0.006 A 
+ATOM     18  C30 MK1 B 902      16.504  19.061   4.128  0.00  0.00    -0.022 A 
+BRANCH  11  19
+ATOM     19  O4  MK1 B 902      19.061  19.938   5.729  0.00  0.00    -0.389 OA
+ATOM     20 H79  MK1 B 902      19.388  20.265   6.604  0.00  0.00    +0.210 HD
+ENDBRANCH  11  19
+ENDBRANCH   8  10
+ENDBRANCH   5   6
+BRANCH   5  21
+ATOM     21  C14 MK1 B 902      15.644  22.664   8.534  0.00  0.00    +0.048 C 
+BRANCH  21  22
+ATOM     22  C15 MK1 B 902      16.733  21.750   8.961  0.00  0.00    -0.047 A 
+ATOM     23  C16 MK1 B 902      18.058  21.916   8.553  0.00  0.00    +0.003 A 
+ATOM     24  C17 MK1 B 902      19.037  21.016   8.947  0.00  0.00    +0.000 A 
+ATOM     25  C18 MK1 B 902      18.673  19.939   9.758  0.00  0.00    +0.000 A 
+ATOM     26  C19 MK1 B 902      17.347  19.773  10.176  0.00  0.00    +0.000 A 
+ATOM     27  C20 MK1 B 902      16.374  20.687   9.772  0.00  0.00    +0.003 A 
+ENDBRANCH  21  22
+ENDBRANCH   5  21
+ENDBRANCH   4   5
+ENDBRANCH   1   4
+BRANCH   1  28
+ATOM     28  C10 MK1 B 902      13.083  24.963   4.552  0.00  0.00    +0.116 C 
+BRANCH  28  32
+ATOM     29  N1  MK1 B 902       9.280  23.763   3.004  0.00  0.00    -0.295 NA
+ATOM     30  C1  MK1 B 902       9.498  23.983   4.459  0.00  0.00    +0.113 C 
+ATOM     31  C2  MK1 B 902      10.591  24.905   4.962  0.00  0.00    +0.157 C 
+ATOM     32  N3  MK1 B 902      11.819  24.282   4.355  0.00  0.00    -0.287 NA
+ATOM     33  C8  MK1 B 902      11.753  23.776   2.961  0.00  0.00    +0.100 C 
+ATOM     34  C9  MK1 B 902      10.440  23.182   2.493  0.00  0.00    +0.100 C 
+BRANCH  31  35
+ATOM     35  C3  MK1 B 902      10.591  24.864   6.466  0.00  0.00    +0.232 C 
+ATOM     36  O1  MK1 B 902      10.937  23.849   7.057  0.00  0.00    -0.274 OA
+ATOM     37  N2  MK1 B 902      10.193  25.953   7.094  0.00  0.00    -0.309 N 
+ATOM     38 H48  MK1 B 902       9.864  26.711   6.479  0.00  0.00    +0.149 HD
+BRANCH  37  39
+ATOM     39  C4  MK1 B 902      10.145  26.250   8.490  0.00  0.00    +0.026 C 
+ATOM     40  C5  MK1 B 902       9.379  27.577   8.641  0.00  0.00    +0.031 C 
+ATOM     41  C6  MK1 B 902      11.398  26.347   9.074  0.00  0.00    +0.031 C 
+ATOM     42  C7  MK1 B 902       9.364  25.283   9.268  0.00  0.00    +0.031 C 
+ENDBRANCH  37  39
+ENDBRANCH  31  35
+BRANCH  29  43
+ATOM     43  C31 MK1 B 902       8.033  23.100   2.604  0.00  0.00    +0.121 C 
+BRANCH  43  44
+ATOM     44  C32 MK1 B 902       6.666  23.739   2.876  0.00  0.00    -0.015 A 
+ATOM     45  C33 MK1 B 902       6.158  24.808   2.124  0.00  0.00    +0.115 A 
+ATOM     46  N5  MK1 B 902       4.911  25.430   2.300  0.00  0.00    -0.263 NA
+ATOM     47  C34 MK1 B 902       4.207  24.839   3.348  0.00  0.00    +0.111 A 
+ATOM     48  C35 MK1 B 902       4.654  23.774   4.136  0.00  0.00    +0.020 A 
+ATOM     49  C36 MK1 B 902       5.905  23.211   3.897  0.00  0.00    +0.008 A 
+ENDBRANCH  43  44
+ENDBRANCH  29  43
+ENDBRANCH  28  32
+ENDBRANCH   1  28
+TORSDOF 14

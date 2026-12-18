@@ -25,9 +25,9 @@ BINANA_TRANSCRYPT=/path/to/transcrypt pytest tests
 
 ## What is checked
 
-Each complex is analyzed in up to two forms: as deposited (no hydrogens), and
-with hydrogens added to both receptor and ligand. Four things are then
-verified.
+Each complex is analyzed in up to three forms: as deposited (no hydrogens),
+with hydrogens added to both receptor and ligand, and, for one complex, as
+PDBQT. Five things are then verified.
 
 - **Snapshots.** The full output of `binana.output.dictionary.collect_all()` is
   compared against a recorded copy in `tests/snapshots/`, with an absolute
@@ -47,6 +47,12 @@ verified.
   measured angle is direct evidence that the hydrogens were read and used. This
   applies to the protonated cases that claim `hydrogenBonds`; one that forms
   none cannot demonstrate it either way.
+- **Charge data.** Partial charges and rotatable-bond records exist only in
+  PDBQT, so 1HSG is kept in that format too. Its electrostatic energies must be
+  non-zero and its rotatable-bond count positive, while every PDB fixture must
+  report zero energies and a count of -1. Without the PDBQT variant those two
+  outputs would be present but inert, and nothing would exercise the format
+  BINANA's own documentation prefers.
 - **Transpilation.** The Python library is compiled with Transcrypt into a
   temporary directory and run under Node on every fixture. Its output must
   match the Python library's. A clean compile is not enough on its own:
@@ -100,6 +106,16 @@ A few details are worth knowing if you change a case:
   method so PROPKA is not required. Its AMBER-style residue names (HID, HIE,
   HIP, CYX, and so on) are left alone, because BINANA already recognizes them.
   PDB2PQR discards heteroatoms, so ions are restored afterwards.
+- **PDBQT comes from Open Babel**, run as a separate command whose output is
+  committed as data, so nothing in BINANA links against it. The charge model is
+  named explicitly (`--partialcharge gasteiger`); without it Open Babel writes
+  +0.000 for every atom and the electrostatic energies are all zero. The
+  conversion starts from the protonated structures, since Gasteiger charges want
+  polar hydrogens present, and the receptor is converted before trimming so that the
+  trimmed structure is verified against a full one whose charges were computed
+  the same way. The ligand's PDBQT file is committed whole rather than as atom
+  records, because its torsion tree is what the rotatable-bond count is read
+  from.
 - **Ligand hydrogens come from RDKit.** A PDB file records no bond orders, so
   the ligand's chemistry is taken from the Chemical Component Dictionary's
   idealized structure, or from the case's `ligand_smiles`, and matched onto the
@@ -138,8 +154,9 @@ installed.
 the fixture builder both read it. To add one, append an entry, run
 `build_fixtures.py --only <PDB ID>`, then `pytest tests --update-snapshots`.
 
-The manifest still has one open slot: no complex in it demonstrates a cation-pi
-interaction with the cation on the *receptor* rather than the ligand. The
+Cation-pi is the thinnest coverage in the suite: 1EVE is the only complex
+showing it, and only with the cation on the ligand. No complex demonstrates the
+cation sitting on the *receptor*. The
 builder reports both directions for every case it analyzes, and `--scan` screens
 candidates that are not in the manifest at all:
 

@@ -27,6 +27,11 @@ DOWNLOADS_DIR = os.path.join(TESTS_DIR, "_downloads")
 RAW_VARIANT = "raw"
 PROTONATED_VARIANT = "protonated"
 
+# A third form, for the one case that also exists as PDBQT. Partial charges
+# and rotatable-bond records live only in that format, so electrostatic
+# energies and the rotatable-bond count cannot be exercised without it.
+PDBQT_VARIANT = "pdbqt"
+
 # Keys of binana.output.dictionary.collect_all() output that hold lists of
 # detected interactions.
 LIST_CATEGORIES: Tuple[str, ...] = (
@@ -68,6 +73,7 @@ class Case(TypedDict):
     pdb_id: str
     ligand_resname: Optional[str]
     protonate: bool
+    pdbqt: bool
     expect: List[str]
     expect_raw: List[str]
     description: str
@@ -95,11 +101,15 @@ CASES: List[Case] = [
         "pdb_id": "1HSG",
         "ligand_resname": "MK1",
         "protonate": True,
+        "pdbqt": True,
         "expect": ["hydrogenBonds"],
         "expect_raw": [],
         "description": (
             "HIV-1 protease with indinavir. Hydrogen bonds to the catalytic "
-            "Asp25 pair, extensive hydrophobic contacts, many rotatable bonds."
+            "Asp25 pair, extensive hydrophobic contacts, many rotatable "
+            "bonds. Also kept as PDBQT, which is the only format carrying the "
+            "partial charges and rotatable-bond records that electrostatic "
+            "energies and the rotatable-bond count depend on."
         ),
         "ligand_smiles": None,
     },
@@ -107,6 +117,7 @@ CASES: List[Case] = [
         "pdb_id": "1STP",
         "ligand_resname": "BTN",
         "protonate": True,
+        "pdbqt": False,
         "expect": ["hydrogenBonds"],
         "expect_raw": [],
         "description": (
@@ -119,6 +130,7 @@ CASES: List[Case] = [
         "pdb_id": "1ERE",
         "ligand_resname": "EST",
         "protonate": True,
+        "pdbqt": False,
         "expect": ["hydrogenBonds"],
         "expect_raw": [],
         "description": (
@@ -132,6 +144,7 @@ CASES: List[Case] = [
         "pdb_id": "3PTB",
         "ligand_resname": "BEN",
         "protonate": True,
+        "pdbqt": False,
         "expect": ["hydrogenBonds"],
         "expect_raw": ["saltBridges"],
         "description": (
@@ -148,6 +161,7 @@ CASES: List[Case] = [
         "pdb_id": "2HU4",
         "ligand_resname": None,
         "protonate": True,
+        "pdbqt": False,
         "expect": ["saltBridges", "hydrogenBonds"],
         "expect_raw": [],
         "description": (
@@ -161,6 +175,7 @@ CASES: List[Case] = [
         "pdb_id": "4DFR",
         "ligand_resname": "MTX",
         "protonate": True,
+        "pdbqt": False,
         "expect": ["saltBridges", "hydrogenBonds"],
         "expect_raw": [],
         "description": (
@@ -175,6 +190,7 @@ CASES: List[Case] = [
         "pdb_id": "1EVE",
         "ligand_resname": "E20",
         "protonate": True,
+        "pdbqt": False,
         "expect": ["piPiStackingInteractions", "cationPiInteractions"],
         "expect_raw": [],
         "description": (
@@ -188,6 +204,7 @@ CASES: List[Case] = [
         "pdb_id": "1VRT",
         "ligand_resname": "NVP",
         "protonate": False,
+        "pdbqt": False,
         "expect": ["tStackingInteractions"],
         "expect_raw": [],
         "description": (
@@ -200,6 +217,7 @@ CASES: List[Case] = [
         "pdb_id": "1J91",
         "ligand_resname": "TBS",
         "protonate": False,
+        "pdbqt": False,
         "expect": ["halogenBonds"],
         "expect_raw": [],
         "description": (
@@ -212,6 +230,7 @@ CASES: List[Case] = [
         "pdb_id": "3HS4",
         "ligand_resname": "AZM",
         "protonate": False,
+        "pdbqt": False,
         "expect": ["metalCoordinations", "hydrogenBonds"],
         "expect_raw": [],
         "description": (
@@ -226,6 +245,7 @@ CASES: List[Case] = [
         "pdb_id": "1TLP",
         "ligand_resname": "RDF",
         "protonate": False,
+        "pdbqt": False,
         "expect": ["metalCoordinations"],
         "expect_raw": [],
         "description": (
@@ -238,6 +258,7 @@ CASES: List[Case] = [
         "pdb_id": "1IEP",
         "ligand_resname": "STI",
         "protonate": False,
+        "pdbqt": False,
         "expect": ["hydrogenBonds"],
         "expect_raw": [],
         "description": (
@@ -250,6 +271,7 @@ CASES: List[Case] = [
         "pdb_id": "1M17",
         "ligand_resname": "AQ4",
         "protonate": False,
+        "pdbqt": False,
         "expect": ["hydrogenBonds"],
         "expect_raw": [],
         "description": (
@@ -262,6 +284,7 @@ CASES: List[Case] = [
         "pdb_id": "3EML",
         "ligand_resname": "ZMA",
         "protonate": False,
+        "pdbqt": False,
         "expect": ["piPiStackingInteractions", "hydrogenBonds"],
         "expect_raw": [],
         "description": (
@@ -318,13 +341,17 @@ def case_variants(case: Case) -> List[str]:
         case: The case in question.
 
     Returns:
-        Just the raw variant, or the raw and protonated variants if the case
-        is one of those that gets hydrogens added.
+        The raw variant, plus the protonated variant if the case gets
+        hydrogens added, plus the PDBQT variant if the case is kept in that
+        format too.
     """
 
+    variants = [RAW_VARIANT]
     if case["protonate"]:
-        return [RAW_VARIANT, PROTONATED_VARIANT]
-    return [RAW_VARIANT]
+        variants.append(PROTONATED_VARIANT)
+    if case["pdbqt"]:
+        variants.append(PDBQT_VARIANT)
+    return variants
 
 
 def get_case(pdb_id: str) -> Case:
@@ -364,7 +391,7 @@ def fixture_paths(case: Case, variant: str) -> Dict[str, str]:
 
     Args:
         case: The case in question.
-        variant: Either RAW_VARIANT or PROTONATED_VARIANT.
+        variant: One of RAW_VARIANT, PROTONATED_VARIANT, or PDBQT_VARIANT.
 
     Returns:
         A dict with "ligand" and "receptor" keys. The files may not exist yet.
@@ -375,15 +402,20 @@ def fixture_paths(case: Case, variant: str) -> Dict[str, str]:
 
     if variant == RAW_VARIANT:
         suffix = ""
+        extension = ".pdb"
     elif variant == PROTONATED_VARIANT:
         suffix = "_h"
+        extension = ".pdb"
+    elif variant == PDBQT_VARIANT:
+        suffix = ""
+        extension = ".pdbqt"
     else:
         raise ValueError("Unknown variant: " + variant)
 
     directory = fixture_dir(case)
     return {
-        "ligand": os.path.join(directory, "ligand" + suffix + ".pdb"),
-        "receptor": os.path.join(directory, "receptor" + suffix + ".pdb"),
+        "ligand": os.path.join(directory, "ligand" + suffix + extension),
+        "receptor": os.path.join(directory, "receptor" + suffix + extension),
     }
 
 
