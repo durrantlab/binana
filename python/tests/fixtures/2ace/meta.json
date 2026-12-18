@@ -1,0 +1,30 @@
+{
+  "built": "2026-12-18",
+  "ligand_chain": "A",
+  "ligand_resname": "ACH",
+  "ligand_resseq": "998",
+  "pdb_id": "2ACE",
+  "populated_categories": {
+    "raw": [
+      "activeSiteFlexibility",
+      "cationPiInteractions",
+      "closeContacts",
+      "closestContacts",
+      "hydrogenBonds",
+      "hydrophobicContacts",
+      "ligandAtomTypes",
+      "ligandRotatableBonds",
+      "saltBridges"
+    ]
+  },
+  "protonated": false,
+  "source_url": "https://files.rcsb.org/download/2ACE.pdb",
+  "tools": {
+    "dimorphite_dl": "2.1.0",
+    "python": "3.11.18",
+    "rdkit": "2026.09.3"
+  },
+  "trim_flank_residues": 5,
+  "trim_radius": 10.0,
+  "trim_radius_protonated": null
+}

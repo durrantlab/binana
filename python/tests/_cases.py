@@ -81,7 +81,11 @@ class Case(TypedDict):
 
 
 # The complexes were chosen so that, between them, they exercise every
-# interaction type BINANA detects. "expect" lists only the interactions a given
+# interaction type BINANA detects. One directional gap remains: no complex here
+# shows a cation-pi interaction whose cation sits on the receptor rather than
+# the ligand. That geometry, a lysine or arginine stacked over a ligand ring,
+# is uncommon; build_fixtures.py reports both directions for every case and can
+# screen candidates with --scan. "expect" lists only the interactions a given
 # complex was chosen to demonstrate; build_fixtures.py verifies those claims
 # against real output and reports everything else it found, so the lists can be
 # tightened once the fixtures exist.
@@ -199,6 +203,22 @@ CASES: List[Case] = [
             "on the ligand."
         ),
         "ligand_smiles": ("COc1cc2c(cc1OC)C(=O)[C@H](CC1CC[NH+](Cc3ccccc3)CC1)C2"),
+    },
+    {
+        "pdb_id": "2ACE",
+        "ligand_resname": "ACH",
+        "protonate": False,
+        "pdbqt": False,
+        "expect": ["cationPiInteractions"],
+        "expect_raw": [],
+        "description": (
+            "Acetylcholinesterase with acetylcholine. The substrate's "
+            "quaternary ammonium against the aromatic gorge is the canonical "
+            "cation-pi interaction, and this complex shows six of them, so it "
+            "carries that category rather than leaving it to a single "
+            "interaction elsewhere."
+        ),
+        "ligand_smiles": None,
     },
     {
         "pdb_id": "1VRT",

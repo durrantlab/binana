@@ -154,15 +154,22 @@ installed.
 the fixture builder both read it. To add one, append an entry, run
 `build_fixtures.py --only <PDB ID>`, then `pytest tests --update-snapshots`.
 
-Cation-pi is the thinnest coverage in the suite: 1EVE is the only complex
-showing it, and only with the cation on the ligand. No complex demonstrates the
-cation sitting on the *receptor*. The
+One directional gap remains. Cation-pi is covered by 2ACE, where
+acetylcholine's quaternary ammonium meets the aromatic gorge, and by 1EVE, but
+in both the cation sits on the *ligand*. No complex here shows the cation on the
+*receptor*, which needs a lysine or arginine stacked over a ligand ring: an
+uncommon geometry, and one that screening structures at random is a poor way to
+find. The
 builder reports both directions for every case it analyzes, and `--scan` screens
 candidates that are not in the manifest at all:
 
 ```bash
-python tests/build_fixtures.py --scan 1A4G,3LN1,1HNN
+python tests/build_fixtures.py --scan 1A4G,3LN1:CEL,1HNN:SKF
 ```
+
+Name the ligand after a colon whenever a structure holds something larger than
+the ligand of interest, such as a heme or a cofactor, since auto-detection takes
+the largest heteroresidue.
 
 That downloads and analyzes each one, writes nothing, and reports what it found,
 so a candidate earns its place on real output rather than on a recollection of

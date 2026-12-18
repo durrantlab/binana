@@ -1434,7 +1434,7 @@ def _print_summary(reports: Sequence[BuildReport]) -> None:
         )
 
 
-def _scan_case(pdb_id: str) -> Case:
+def _scan_case(specification: str) -> Case:
     """Builds a throwaway case for screening a complex not in the manifest.
 
     Screening candidates this way means a complex earns its place in the
@@ -1442,17 +1442,24 @@ def _scan_case(pdb_id: str) -> Case:
     than on a recollection of what it ought to contain.
 
     Args:
-        pdb_id: The PDB ID to screen.
+        specification: A PDB ID, optionally followed by a colon and the ligand
+            residue name. Naming the ligand matters whenever a structure holds
+            something larger than the ligand of interest, such as a heme or a
+            cofactor, since auto-detection takes the largest heteroresidue.
 
     Returns:
         A case with no expectations and no protonation, suitable for a
         report-only run.
     """
 
+    parts = specification.split(":")
+    resname = parts[1].strip().upper() if len(parts) > 1 and parts[1].strip() else None
+
     return {
-        "pdb_id": pdb_id.upper(),
-        "ligand_resname": None,
+        "pdb_id": parts[0].strip().upper(),
+        "ligand_resname": resname,
         "protonate": False,
+        "pdbqt": False,
         "expect": [],
         "expect_raw": [],
         "description": "Screened with --scan; not in the manifest.",
@@ -1481,8 +1488,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         default="",
         help=(
             "Comma-separated PDB IDs to screen without adding them to the "
-            "manifest. Implies --report-only, and reports which interactions "
-            "each one shows."
+            "manifest, each optionally as ID:LIGAND to name the ligand "
+            "residue (for example 3LN1:CEL). Implies --report-only, and "
+            "reports which interactions each one shows."
         ),
     )
     parser.add_argument(
