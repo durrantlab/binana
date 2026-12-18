@@ -8,10 +8,11 @@
 # Clean previous version.
 rm -rf ../python/__target__/ ./lib/
 
-# Compile the python file.
+# Compile the python file. Minification is off so that the generated library
+# stays readable: it is committed, so a rebuild should produce a diff a person
+# can review. The web app minifies during its own build anyway.
 cd ../python/
-# --nomin
-transcrypt --build --ecom --verbose binana.py
+transcrypt --build --ecom --nomin --verbose binana.py
 cd -
 
 # Move the javascript library to the lib directory.
