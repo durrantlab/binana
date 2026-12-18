@@ -47,6 +47,44 @@ if [ ! -d "$TARGET_DIR" ]; then
     exit 1
 fi
 
+# Normalize two things Transcrypt varies between runs, so that a rebuild of
+# unchanged source produces no diff at all. The library is committed, so
+# without this every rebuild dirties files regardless of whether the generated
+# code changed, which hides the changes that matter.
+#
+#   - The build timestamp at the top of every module.
+#   - The order of the names in each module's export list, which Transcrypt
+#     emits unsorted and in a different order from run to run.
+#
+# LC_ALL=C keeps the sort order the same whatever locale the builder uses.
+for module in "$TARGET_DIR"/*.js; do
+    sed "s|^// Transcrypt'ed from Python, .*|// Transcrypt'ed from Python|" \
+        "$module" |
+        LC_ALL=C awk '
+            /^export \{[^}]*\};$/ {
+                names = $0
+                sub(/^export \{/, "", names)
+                sub(/\};$/, "", names)
+                count = split(names, name, ", ")
+                for (i = 2; i <= count; i++) {
+                    key = name[i]
+                    j = i - 1
+                    while (j >= 1 && name[j] > key) {
+                        name[j + 1] = name[j]
+                        j--
+                    }
+                    name[j + 1] = key
+                }
+                sorted = name[1]
+                for (i = 2; i <= count; i++) sorted = sorted ", " name[i]
+                print "export {" sorted "};"
+                next
+            }
+            { print }
+        ' > "$module.tmp"
+    mv "$module.tmp" "$module"
+done
+
 # Add the license notice to each compiled module.
 for module in "$TARGET_DIR"/binana*.js; do
     cat ./src_aux/license_info.txt "$module" > "$module.tmp"

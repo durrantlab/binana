@@ -10,7 +10,7 @@ import * as __module_binana__ from './binana.js';
 __nest__ (binana, '', __module_binana__);
 import * as vmd_state from './binana.output._directory.vmd_state.js';
 import * as pdbs from './binana.output._directory.pdbs.js';
-export {vmd_state, pdbs, shim};
+export {pdbs, shim, vmd_state};
 var __name__ = 'binana.output._directory';
 export var os = shim;
 export var make_directory_output = function (parameters, closest, close, active_site_flexibility, hydrophobics, hydrogen_bonds, halogen_bonds, pi_pi, cat_pi, salt_bridges, metal_coordinations, ligand, receptor) {
