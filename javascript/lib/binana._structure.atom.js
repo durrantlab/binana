@@ -2,7 +2,7 @@
 // LICENSE.md or go to https://opensource.org/licenses/Apache-2.0 for full
 // details. Copyright 2020 Jacob D. Durrant.
 
-// Transcrypt'ed from Python, 2026-12-18 13:14:14
+// Transcrypt'ed from Python
 var binana = {};
 var math = {};
 var re = {};
