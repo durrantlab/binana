@@ -1,28 +1,75 @@
+#!/usr/bin/env bash
+
 # This file is part of BINANA, released under the Apache 2.0 License. See
 # LICENSE.md or go to https://opensource.org/licenses/Apache-2.0 for full
 # details. Copyright 2021 Jacob D. Durrant.
 
-# This script only works if transcrypt is installed.
-# pip install transcrypt
+# Compiles the Python library to JavaScript and installs the result in ./lib/,
+# then copies it into the web app. Nothing already on disk is replaced until the
+# compile has succeeded, so a failed run leaves the committed library intact.
 
-# Clean previous version.
-rm -rf ../python/__target__/ ./lib/
+set -euo pipefail
 
-# Compile the python file. Minification is off so that the generated library
-# stays readable: it is committed, so a rebuild should produce a diff a person
-# can review. The web app minifies during its own build anyway.
-cd ../python/
-transcrypt --build --ecom --nomin --verbose binana.py
-cd -
+cd "$(dirname "$0")"
 
-# Move the javascript library to the lib directory.
-mv ../python/__target__/ ./lib
+# Transcrypt pins itself to a specific CPython version (3.9, as of release
+# 3.9.5), so it usually lives in an environment of its own. BINANA_TRANSCRYPT
+# names its executable there; otherwise whatever is on the PATH is used.
+TRANSCRYPT="${BINANA_TRANSCRYPT:-transcrypt}"
 
-# Copy aux files.
+if ! command -v "$TRANSCRYPT" > /dev/null 2>&1; then
+    echo "Error: transcrypt not found." >&2
+    echo "" >&2
+    echo "Install it in a Python 3.9 environment:" >&2
+    echo "    conda env create -f ../python/tests/environment.transcrypt.yml" >&2
+    echo "" >&2
+    echo "Then either activate that environment, or point this script at it:" >&2
+    echo "    BINANA_TRANSCRYPT=/path/to/transcrypt ./compile.sh" >&2
+    exit 1
+fi
+
+TARGET_DIR="../python/__target__"
+
+echo "Compiling with $TRANSCRYPT ..."
+rm -rf "$TARGET_DIR"
+(
+    cd ../python/
+    # The module is named without its .py extension because Transcrypt
+    # resolves the argument like an import: "binana" finds the package's
+    # __init__.py. Minification is off so that the generated library stays
+    # readable: it is committed, so a rebuild should produce a diff a person
+    # can review. The web app minifies during its own build anyway.
+    "$TRANSCRYPT" --build --ecom --nomin --verbose binana
+)
+
+if [ ! -d "$TARGET_DIR" ]; then
+    echo "Error: transcrypt reported success but produced no output." >&2
+    exit 1
+fi
+
+# Add the license notice to each compiled module.
+for module in "$TARGET_DIR"/binana*.js; do
+    cat ./src_aux/license_info.txt "$module" > "$module.tmp"
+    mv "$module.tmp" "$module"
+done
+
+# Only now replace the committed library.
+echo "Installing into ./lib/ ..."
+rm -rf ./lib/
+mv "$TARGET_DIR" ./lib
 cp ./src_aux/* ./lib/
 
-# Modify all js files to include license notice.
-ls lib/binana*.js | awk '{print "cat src_aux/license_info.txt > t; cat " $1 " >> t; mv t " $1}' | bash
+# Keep the web app's copy in step, so the two cannot drift apart. Filenames
+# match between builds, so copying over the top leaves nothing stale.
+WEB_APP_DIR="../web_app/src/binanajs"
+if [ -d "$WEB_APP_DIR" ]; then
+    echo "Copying into $WEB_APP_DIR ..."
+    cp ./lib/* "$WEB_APP_DIR"/
+fi
+
+echo ""
+echo "Done. Verify with:"
+echo "    cd ../python && BINANA_TRANSCRYPT=$TRANSCRYPT pytest tests/test_transpile.py"
 
 # For debugging
 # rm ./lib/*.ipynb

@@ -1,12 +1,14 @@
-source activate Python36
+#!/usr/bin/env bash
 
-# Compile the python to javascript. Assumes transcrypt installed.
-cd ../../../javascript/
-./compile.sh
-cd -
+# This file is part of BINANA, released under the Apache 2.0 License. See
+# LICENSE.md or go to https://opensource.org/licenses/Apache-2.0 for full
+# details. Copyright 2021 Jacob D. Durrant.
 
-# Clean up old files.
-ls | grep -v "compile_and_copy_here.sh" | awk '{print "rm " $1}' | bash
+# Kept so that either directory can serve as the entry point. The real work,
+# including copying the compiled library here, is done by javascript/compile.sh.
+# See that script for how to point it at a Transcrypt installation.
 
-# Copy over compiled files.
-cp ../../../javascript/lib/* ./
+set -euo pipefail
+
+cd "$(dirname "$0")"
+exec ../../../javascript/compile.sh
