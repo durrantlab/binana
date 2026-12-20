@@ -1,4 +1,4 @@
-REMARK  Name = /var/folders/n3/qms18y6d10v7mzmv_y1ph02c0000gr/T/tmpq9qisroi/ligand_h.pdb
+REMARK  Name = ligand_h.pdb
 REMARK  17 active torsions:
 REMARK  status: ('A' for Active; 'I' for Inactive)
 REMARK    1  A    between atoms: N1_1  and  C31_39

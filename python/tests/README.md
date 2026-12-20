@@ -154,7 +154,10 @@ A few details are worth knowing if you change a case:
   be in its pH 7.4 state, as with a zinc-binding sulfonamide, move the case to
   `protonate: False` instead.
 
-After rebuilding, re-record the snapshots and review both diffs together.
+Rebuilding unchanged cases produces no diff: neither the build date nor the
+temporary path Open Babel records survives into a fixture, so a modified file
+means something real changed. After rebuilding, re-record the snapshots and
+review both diffs together.
 
 ## Transcrypt
 

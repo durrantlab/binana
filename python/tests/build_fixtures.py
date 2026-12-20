@@ -26,7 +26,6 @@ Usage::
 
 import argparse
 import contextlib
-import datetime
 import io
 import json
 import math
@@ -777,6 +776,18 @@ def _make_pdbqt(source_path: str, destination_path: str, rigid: bool) -> str:
             + completed.stderr[-3000:]
         )
 
+    # Open Babel records the path it read from, which is a temporary directory
+    # here and so differs on every build. Only the file name carries meaning in
+    # a committed fixture.
+    with open(destination_path) as converted:
+        lines = converted.read().splitlines()
+    for i in range(len(lines)):
+        if lines[i].startswith("REMARK") and "Name = " in lines[i]:
+            prefix, _, value = lines[i].partition("Name = ")
+            lines[i] = prefix + "Name = " + os.path.basename(value.strip())
+    with open(destination_path, "w") as converted:
+        converted.write("\n".join(lines) + "\n")
+
     version = subprocess.run([executable, "-V"], capture_output=True, text=True)
     return (version.stdout + version.stderr).strip().splitlines()[0]
 
@@ -1353,7 +1364,6 @@ def _build_case(
         "trim_radius_protonated": radius_used.get(PROTONATED_VARIANT),
         "trim_flank_residues": flank,
         "protonated": case["protonate"],
-        "built": datetime.date.today().isoformat(),
         "tools": tools,
         "populated_categories": report["populated"],
     }
