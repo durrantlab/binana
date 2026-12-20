@@ -12,7 +12,6 @@ from binana._cli_params import _get_params
 
 # __pragma__ ('skip')
 # Python
-from binana._test import _run_test
 import sys as _sys
 
 # __pragma__ ('noskip')
@@ -78,12 +77,14 @@ def run(args=None):
     cmd_params = _get_params.CommandLineParameters(args)
 
     if cmd_params.params["test"]:
-        # Run the tests, because `-test true` from command line. Not available
-        # in JS module.
-
-        # __pragma__ ('skip')
-        _run_test(cmd_params)
-        # __pragma__ ('noskip')
+        # The former `-test true` harness has been replaced by the pytest
+        # suite in python/tests, which covers more and needs no input from
+        # whoever runs it.
+        print(
+            "The -test option has been removed. Run the test suite with:\n"
+            "    cd python && pytest tests\n"
+            "See python/tests/README.md for details.\n"
+        )
         return
     elif cmd_params.okay_to_proceed() == False:
         print(

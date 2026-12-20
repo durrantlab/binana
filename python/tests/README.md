@@ -5,6 +5,10 @@ right interactions, and that the Python library still transpiles to working
 JavaScript. It exists so that changes to the library can be made with
 confidence that nothing quietly broke.
 
+The former `-test true` harness in `binana/_test` has been removed; what was
+useful in it, driving the real entry point and normalizing text output before
+comparing, lives here now.
+
 ## Running the tests
 
 ```bash
@@ -53,6 +57,15 @@ PDBQT. Five things are then verified.
   report zero energies and a count of -1. Without the PDBQT variant those two
   outputs would be present but inert, and nothing would exercise the format
   BINANA's own documentation prefers.
+- **Chemical plausibility.** `test_interaction_chemistry.py` asserts what
+  BINANA is allowed to report, for every fixture and variant: a halogen bond
+  needs a halogen, a metal coordination needs a metal and a donor atom, ring
+  stacking is only possible against phenylalanine, tyrosine, tryptophan, or
+  histidine, hydrophobic contacts are carbon to carbon, both sides of a
+  hydrogen bond need a nitrogen, oxygen, or sulfur, and every reported distance
+  falls inside the cutoff it was searched under, read from BINANA's own
+  defaults. These catch a wrong answer rather than a changed one, which
+  snapshots cannot.
 - **Charge assignment.** `test_charge_assignment.py` pins specific answers for
   the two complexes that exposed a bug in how non-protein groups are charged:
   biotin's ureido nitrogens must form no salt bridge, and benzamidine's

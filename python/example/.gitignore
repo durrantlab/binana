@@ -1,0 +1,6 @@
+# Superseded by python/tests/build_fixtures.py, which downloads, splits,
+# protonates, and trims structures with verification. Kept out of the
+# repository rather than deleted in case the scratch output is still wanted
+# locally.
+metal_coordination/
+ligand.delme.pdbqt
