@@ -523,6 +523,46 @@ export var Mol =  __class__ ('Mol', [object], {
 			self.charges.append (chrg);
 		}
 	});},
+	get atom_in_aromatic_ring () {return __get__ (this, function (self, atom_index) {
+		var index = int (atom_index);
+		for (var ring of self.aromatic_rings) {
+			if (__in__ (index, ring.indices)) {
+				return true;
+			}
+		}
+		return false;
+	});},
+	get nitrogen_in_amide_like_group () {return __get__ (this, function (self, atom_index) {
+		for (var neighbor_index of self.connected_heavy_atoms (atom_index)) {
+			if (self.all_atoms [neighbor_index].element != 'C') {
+				continue;
+			}
+			for (var oxygen_index of self.connected_atoms_of_element (neighbor_index, 'O')) {
+				if (len (self.connected_heavy_atoms (oxygen_index)) == 1) {
+					return true;
+				}
+			}
+		}
+		return false;
+	});},
+	get nitrogen_in_amidine_like_group () {return __get__ (this, function (self, atom_index) {
+		for (var neighbor_index of self.connected_heavy_atoms (atom_index)) {
+			var neighbor = self.all_atoms [neighbor_index];
+			if (neighbor.element != 'C' || neighbor.number_of_neighbors () != 3) {
+				continue;
+			}
+			var terminal_nitrogens = 0;
+			for (var nitrogen_index of self.connected_atoms_of_element (neighbor_index, 'N')) {
+				if (len (self.connected_heavy_atoms (nitrogen_index)) == 1) {
+					var terminal_nitrogens = terminal_nitrogens + 1;
+				}
+			}
+			if (terminal_nitrogens >= 2) {
+				return true;
+			}
+		}
+		return false;
+	});},
 	get charges_arginine_like () {return __get__ (this, function (self, atom_index, atom) {
 		if (atom.element != 'C' || atom.number_of_neighbors () != 3) {
 			return ;
@@ -542,7 +582,7 @@ export var Mol =  __class__ ('Mol', [object], {
 				var no_term_atm = self.all_atoms [no_term_nitro_idx];
 				var no_term_elem = no_term_atm.element;
 				var no_term_neigh = no_term_atm.number_of_neighbors ();
-				if (!(self.has_hydrogens) || (no_term_elem == 'C' && no_term_neigh == 4 || no_term_elem == 'O' && no_term_neigh == 2 || __in__ (no_term_elem, ['N', 'S', 'P']))) {
+				if (!(self.has_hydrogens) || (no_term_elem == 'C' && no_term_neigh == 4 || no_term_elem == 'O' && no_term_neigh == 2 || __in__ (no_term_elem, ['N', 'S', 'P']) || no_term_elem == 'C' && self.atom_in_aromatic_ring (no_term_nitro_idx))) {
 					var pt = self.all_atoms [nitros_to_use [0]].coordinates.copy_of ();
 					var coor_to_use2 = self.all_atoms [nitros_to_use [1]].coordinates;
 					pt.x = pt.x + coor_to_use2.x;
@@ -581,14 +621,7 @@ export var Mol =  __class__ ('Mol', [object], {
 			}
 		}
 		else if (num_neighors == 1 || atom.has_sp3_geometry (self)) {
-			var is_in_aromatic_ring = any ((function () {
-				var __accu0__ = [];
-				for (var ring of self.aromatic_rings) {
-					__accu0__.append (__in__ (int (atom_index), ring.indices));
-				}
-				return py_iter (__accu0__);
-			}) ());
-			if (!(is_in_aromatic_ring)) {
+			if (!(self.atom_in_aromatic_ring (atom_index)) && !(self.nitrogen_in_amide_like_group (atom_index)) && !(self.nitrogen_in_amidine_like_group (atom_index))) {
 				var chrg = self.Charged (atom.coordinates, [atom_index], true);
 				self.charges.append (chrg);
 			}
