@@ -18,6 +18,7 @@ export {_directory, _json, _log, _openFile, csv, dictionary, pdb_file};
 var __name__ = 'binana.output';
 export var _write_main = function (parameters, ligand, receptor, closest, close, hydrophobics, hydrogen_bonds, halogen_bonds, salt_bridges, metal_coordinations, pi_pi, cat_pi, electrostatic_energies, active_site_flexibility, ligand_atom_types) {
 	var json_output = binana.output.dictionary.collect (closest, close, hydrophobics, hydrogen_bonds, halogen_bonds, salt_bridges, metal_coordinations, pi_pi, cat_pi, electrostatic_energies, active_site_flexibility, ligand_atom_types, __kwargtrans__ ({ligand_rotatable_bonds: ligand.rotatable_bonds_count}));
+	_directory.ensure_output_directory (parameters);
 	var log_output = binana.output._log.collect (parameters, ligand, closest, close, hydrophobics, hydrogen_bonds, halogen_bonds, salt_bridges, metal_coordinations, pi_pi, cat_pi, electrostatic_energies, active_site_flexibility, ligand_atom_types, json_output);
 	if (parameters.params ['output_csv'] != '') {
 		var csv_txt = csv.collect (json_output);

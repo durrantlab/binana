@@ -111,6 +111,11 @@ def _write_main(
         ligand_rotatable_bonds=ligand.rotatable_bonds_count,
     )
 
+    # The log is written into the output directory, so the directory has to
+    # exist before the log is collected rather than when the remaining
+    # directory output is written.
+    _directory.ensure_output_directory(parameters)
+
     # Get the log text. You'll also use this regardless of single file or
     # directory output.
     log_output = binana.output._log.collect(

@@ -225,6 +225,39 @@ def test_library_transpiles(transpiled_library: str) -> None:
 
 
 @pytest.mark.transpile
+def test_no_generator_reaches_a_transcrypt_builtin(transpiled_library: str) -> None:
+    """Asserts that no builtin is handed an iterator it cannot consume.
+
+    Transcrypt compiles a generator expression into an iterator, while its
+    max() and min() accept only a real array and throw on anything else. The
+    resulting crash has happened twice in this library, so rather than wait for
+    a fixture to walk into it, the generated code is checked directly. A list
+    comprehension in the Python source avoids it.
+
+    Args:
+        transpiled_library: The compiled output directory.
+    """
+
+    import re
+
+    offenders = []
+    for name in sorted(os.listdir(transpiled_library)):
+        if not name.endswith(".js"):
+            continue
+        with open(os.path.join(transpiled_library, name)) as module:
+            contents = module.read()
+        for match in re.finditer(r"(max|min)\s*\(\s*py_iter\s*\(", contents):
+            offenders.append(name + ": " + match.group(1) + "(py_iter(...))")
+
+    assert not offenders, (
+        "A generator expression reaches a Transcrypt builtin that cannot "
+        + "consume one, which throws at runtime: "
+        + "; ".join(offenders)
+        + ". Use a list comprehension in the Python source instead."
+    )
+
+
+@pytest.mark.transpile
 @pytest.mark.parametrize("case,variant", all_case_variants(), ids=case_variant_ids())
 def test_transpiled_output_matches_python(
     case: Case,

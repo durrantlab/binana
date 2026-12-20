@@ -36,11 +36,16 @@ def _get_all_interactions(parameters):
             The BINANA parameters to use.
     """
 
+    # A list comprehension rather than a generator expression: Transcrypt's
+    # max() accepts only a real array, and throws on the iterator a generator
+    # expression compiles to.
     max_cutoff = (
         max(
-            i[1]
-            for i in parameters.params.items()
-            if "dist" in i[0] and "cutoff" in i[0]
+            [
+                i[1]
+                for i in parameters.params.items()
+                if "dist" in i[0] and "cutoff" in i[0]
+            ]
         )
         + 15
     )

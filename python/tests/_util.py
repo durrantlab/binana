@@ -58,6 +58,48 @@ def element_from_pdb_line(line: str) -> str:
     return ""
 
 
+def normalize_text_output(text: str, scratch_dir: str) -> str:
+    """Makes one of BINANA's text output files comparable across runs.
+
+    Three things vary between runs without the analysis changing: the input and
+    output paths echoed into the file, which point at a temporary directory
+    here; trailing digits beyond what any platform agrees on; and line endings.
+    BINANA's own legacy harness normalized the first two the same way before
+    comparing against its expected output.
+
+    Args:
+        text: The contents of a log, CSV, PDB, or VMD state file.
+        scratch_dir: The temporary directory the run wrote into, which is
+            replaced wherever it appears.
+
+    Returns:
+        The text with run-specific detail removed.
+    """
+
+    import re
+
+    normalized = text.replace("\r\n", "\n").replace(scratch_dir, "SCRATCH")
+
+    # Parameter echoes carry absolute paths even outside the scratch directory.
+    for parameter in [
+        "ligand",
+        "receptor",
+        "output_dir",
+        "output_file",
+        "output_json",
+        "output_csv",
+        "test",
+    ]:
+        normalized = re.sub(
+            r"^REMARK +?" + parameter + r".+?\n", "", normalized, flags=re.M
+        )
+        normalized = re.sub(r"^ +?" + parameter + r".+?\n", "", normalized, flags=re.M)
+
+    # Keep four decimal places, which is the tolerance the rest of the suite
+    # compares numbers to.
+    return re.sub(r"([0-9]\.[0-9]{4})[0-9]{1,15}", r"\1", normalized)
+
+
 def run_binana_from_files(ligand_path: str, receptor_path: str) -> JSONDict:
     """Runs a full BINANA analysis on two files on disk.
 

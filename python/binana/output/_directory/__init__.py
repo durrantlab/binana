@@ -19,6 +19,25 @@ os = shim
 ?"""
 
 
+def ensure_output_directory(parameters):
+    """Creates the output directory if it has been specified and is absent.
+
+    Several writers put files in this directory, and the log is written before
+    the rest, so creating it must not be left to whichever writer happens to
+    run first.
+
+    Args:
+        parameters (binana._cli_params.get_params.CommandLineParameters): An
+            object containing the user-specified parameters.
+    """
+
+    if parameters.params["output_dir"] == "":
+        return
+
+    if not os.path.exists(parameters.params["output_dir"]):
+        os.mkdir(parameters.params["output_dir"])
+
+
 def make_directory_output(
     parameters,
     closest,
@@ -35,9 +54,7 @@ def make_directory_output(
     receptor,
 ):
 
-    # if an output directory is specified, and it doesn't exist, create it
-    if not os.path.exists(parameters.params["output_dir"]):
-        os.mkdir(parameters.params["output_dir"])
+    ensure_output_directory(parameters)
 
     # Save pdb files to the directory
     binana.output._directory.pdbs.output_dir_pdbs(

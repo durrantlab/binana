@@ -72,6 +72,15 @@ PDBQT. Five things are then verified.
   exclude an interacting atom, so every interaction must be unchanged; secondary
   structure may still be relabeled, since it depends on residues outside the
   cube, so flexibility is checked by total rather than by category.
+- **The command line and every output writer.** `test_cli_output.py` runs
+  `binana.run()` itself, so it covers argument parsing, the pruned load the CLI
+  performs, and the log, CSV, single-PDB, and directory writers, none of which
+  the dictionary-based tests touch. 1J91's log, CSV, PDB, and VMD state file are
+  compared in full after echoed paths are stripped and long decimals rounded,
+  which is how BINANA's legacy harness compared its own expected output; three
+  other complexes are checked for completeness. Each output option runs
+  separately, because writing the single-PDB output renames residues in the
+  molecules it was handed.
 - **Transpilation.** The Python library is compiled with Transcrypt into a
   temporary directory and run under Node on every fixture. Its output must
   match the Python library's. A clean compile is not enough on its own:

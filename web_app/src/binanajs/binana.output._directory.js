@@ -13,10 +13,16 @@ import * as pdbs from './binana.output._directory.pdbs.js';
 export {pdbs, shim, vmd_state};
 var __name__ = 'binana.output._directory';
 export var os = shim;
-export var make_directory_output = function (parameters, closest, close, active_site_flexibility, hydrophobics, hydrogen_bonds, halogen_bonds, pi_pi, cat_pi, salt_bridges, metal_coordinations, ligand, receptor) {
+export var ensure_output_directory = function (parameters) {
+	if (parameters.params ['output_dir'] == '') {
+		return ;
+	}
 	if (!(os.path.exists (parameters.params ['output_dir']))) {
 		os.mkdir (parameters.params ['output_dir']);
 	}
+};
+export var make_directory_output = function (parameters, closest, close, active_site_flexibility, hydrophobics, hydrogen_bonds, halogen_bonds, pi_pi, cat_pi, salt_bridges, metal_coordinations, ligand, receptor) {
+	ensure_output_directory (parameters);
 	binana.output._directory.pdbs.output_dir_pdbs (closest ['mol'], parameters, close ['mol'], active_site_flexibility ['mols'] ['alpha_helix'], active_site_flexibility ['mols'] ['beta_sheet'], active_site_flexibility ['mols'] ['other_2nd_structure'], active_site_flexibility ['mols'] ['back_bone'], active_site_flexibility ['mols'] ['side_chain'], hydrophobics ['mol'], hydrogen_bonds ['mol'], halogen_bonds ['mol'], pi_pi ['mols'] ['pi_stacking'], pi_pi ['mols'] ['T_stacking'], cat_pi ['mol'], salt_bridges ['mol'], metal_coordinations ['mol'], ligand, receptor);
 	binana.output._directory.vmd_state.vmd_state_file (parameters);
 };

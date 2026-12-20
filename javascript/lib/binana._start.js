@@ -29,7 +29,7 @@ export var _get_all_interactions = function (parameters) {
 				__accu0__.append (i [1]);
 			}
 		}
-		return py_iter (__accu0__);
+		return __accu0__;
 	}) ()) + 15;
 	var __left0__ = from_files (parameters.params ['ligand'], parameters.params ['receptor'], max_cutoff);
 	var ligand = __left0__ [0];
