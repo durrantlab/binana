@@ -149,15 +149,12 @@ CASES: List[Case] = [
         "ligand_resname": "BEN",
         "protonate": True,
         "pdbqt": False,
-        "expect": ["hydrogenBonds"],
-        "expect_raw": ["saltBridges"],
+        "expect": ["saltBridges", "hydrogenBonds"],
+        "expect_raw": [],
         "description": (
             "Trypsin with benzamidine. Salt bridge with the cationic group on "
-            "the ligand (Asp189). Only the hydrogen-free variant detects that "
-            "salt bridge: BINANA does not assign a charge to an aryl amidinium "
-            "once hydrogens are present, because the amidine carbon's "
-            "non-terminal neighbor is an aromatic carbon rather than an sp3 "
-            "one."
+            "the ligand (Asp189), which is also the case that exposed BINANA's "
+            "failure to charge an aryl amidinium when hydrogens are present."
         ),
         "ligand_smiles": "NC(=[NH2+])c1ccccc1",
     },

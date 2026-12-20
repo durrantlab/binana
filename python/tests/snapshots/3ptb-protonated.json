@@ -5122,6 +5122,86 @@
   "ligandRotatableBonds": -1,
   "metalCoordinations": [],
   "piPiStackingInteractions": [],
-  "saltBridges": [],
+  "saltBridges": [
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 7,
+          "atomName": "C",
+          "chain": "A",
+          "resID": 1,
+          "resName": "BEN"
+        },
+        {
+          "atomIndex": 8,
+          "atomName": "N1",
+          "chain": "A",
+          "resID": 1,
+          "resName": "BEN"
+        },
+        {
+          "atomIndex": 9,
+          "atomName": "N2",
+          "chain": "A",
+          "resID": 1,
+          "resName": "BEN"
+        },
+        {
+          "atomIndex": 15,
+          "atomName": "H14",
+          "chain": "A",
+          "resID": 1,
+          "resName": "BEN"
+        },
+        {
+          "atomIndex": 16,
+          "atomName": "H15",
+          "chain": "A",
+          "resID": 1,
+          "resName": "BEN"
+        },
+        {
+          "atomIndex": 17,
+          "atomName": "H16",
+          "chain": "A",
+          "resID": 1,
+          "resName": "BEN"
+        },
+        {
+          "atomIndex": 18,
+          "atomName": "H17",
+          "chain": "A",
+          "resID": 1,
+          "resName": "BEN"
+        }
+      ],
+      "metrics": {
+        "distance": 2.8942777164605316
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 2470,
+          "atomName": "CG",
+          "chain": "A",
+          "resID": 189,
+          "resName": "ASP"
+        },
+        {
+          "atomIndex": 2471,
+          "atomName": "OD1",
+          "chain": "A",
+          "resID": 189,
+          "resName": "ASP"
+        },
+        {
+          "atomIndex": 2472,
+          "atomName": "OD2",
+          "chain": "A",
+          "resID": 189,
+          "resName": "ASP"
+        }
+      ]
+    }
+  ],
   "tStackingInteractions": []
 }

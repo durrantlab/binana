@@ -1421,7 +1421,8 @@ def _print_summary(reports: Sequence[BuildReport]) -> None:
     else:
         _log(
             "No case showed a cation-pi interaction with the cation on the "
-            "receptor, so the manifest's open slot still needs a complex."
+            "receptor. That is a known gap in the manifest rather than a "
+            "problem with this run; see the README."
         )
 
     failures = [report for report in reports if report["status"] != "ok"]

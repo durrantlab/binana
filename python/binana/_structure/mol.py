@@ -817,6 +817,45 @@ class Mol:
             chrg = self.Charged(atom.coordinates, [atom_index], True)
             self.charges.append(chrg)
 
+    def atom_in_aromatic_ring(self, atom_index):
+        # Ring indices are numbers while dictionary keys arrive as strings
+        # under Transcrypt, so the index is normalized before comparing.
+        index = int(atom_index)
+        for ring in self.aromatic_rings:
+            if index in ring.indices:
+                return True
+        return False
+
+    def nitrogen_in_amide_like_group(self, atom_index):
+        # A nitrogen bonded to a carbon that also carries a terminal oxygen is
+        # an amide, ureido, or carbamate nitrogen. Its lone pair is delocalized
+        # into the carbonyl, so it is not protonated at any physiological pH,
+        # however sp3 its geometry may look without hydrogens present.
+        for neighbor_index in self.connected_heavy_atoms(atom_index):
+            if self.all_atoms[neighbor_index].element != "C":
+                continue
+            for oxygen_index in self.connected_atoms_of_element(neighbor_index, "O"):
+                if len(self.connected_heavy_atoms(oxygen_index)) == 1:
+                    return True
+        return False
+
+    def nitrogen_in_amidine_like_group(self, atom_index):
+        # A terminal nitrogen on a carbon bearing two of them belongs to an
+        # amidine or guanidine group, which charges_arginine_like already
+        # assigns a single charge to. Charging the nitrogen separately would
+        # count one physical interaction once per nitrogen as well.
+        for neighbor_index in self.connected_heavy_atoms(atom_index):
+            neighbor = self.all_atoms[neighbor_index]
+            if neighbor.element != "C" or neighbor.number_of_neighbors() != 3:
+                continue
+            terminal_nitrogens = 0
+            for nitrogen_index in self.connected_atoms_of_element(neighbor_index, "N"):
+                if len(self.connected_heavy_atoms(nitrogen_index)) == 1:
+                    terminal_nitrogens = terminal_nitrogens + 1
+            if terminal_nitrogens >= 2:
+                return True
+        return False
+
     def charges_arginine_like(self, atom_index, atom):
         # e.g., arginine-like, but note that charges on protein residues are
         # determined based on residue and atom names. The works regardless of
@@ -858,10 +897,19 @@ class Mol:
                 # exception if not self.has_hydrogens. Not sure if that would
                 # lead to better or worse accuracy. It's hard without the
                 # hydrogens added.
+                # An aromatic carbon has three neighbors, so requiring four
+                # would reject every aryl amidine and aryl guanidine, including
+                # benzamidine. What makes NC(N)=C and NC(N)=O neutral is the
+                # double bond from the central carbon, which an aromatic ring
+                # does not form, so ring membership is accepted here.
                 if not self.has_hydrogens or (
                     (no_term_elem == "C" and no_term_neigh == 4)
                     or (no_term_elem == "O" and no_term_neigh == 2)
                     or no_term_elem in ["N", "S", "P"]
+                    or (
+                        no_term_elem == "C"
+                        and self.atom_in_aromatic_ring(no_term_nitro_idx)
+                    )
                 ):
                     pt = self.all_atoms[nitros_to_use[0]].coordinates.copy_of()
 
@@ -935,11 +983,15 @@ class Mol:
             # Discover if nitrogen atom is in aromatic ring. If so, assume not
             # charged (though there are some that could be charged).
 
-            is_in_aromatic_ring = any(
-                int(atom_index) in ring.indices for ring in self.aromatic_rings
-            )
-
-            if not is_in_aromatic_ring:
+            # Amide and amidine nitrogens are excluded for the same reason:
+            # without hydrogens, a nitrogen bonded to a single heavy atom looks
+            # the same whether it is a basic amine or an amide, and treating
+            # them alike charges groups that are never protonated.
+            if (
+                not self.atom_in_aromatic_ring(atom_index)
+                and not self.nitrogen_in_amide_like_group(atom_index)
+                and not self.nitrogen_in_amidine_like_group(atom_index)
+            ):
                 #  It's not in an aromatic ring, so assume it's a charged
                 #  SP3-hybridized amine.
                 chrg = self.Charged(atom.coordinates, [atom_index], True)
