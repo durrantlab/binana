@@ -1,0 +1,178 @@
+# This file is part of BINANA, released under the Apache 2.0 License. See
+# LICENSE.md or go to https://opensource.org/licenses/Apache-2.0 for full
+# details. Copyright 2021 Jacob D. Durrant.
+
+"""Regression tests for how BINANA decides a non-protein group is charged.
+
+These pin specific answers rather than asserting that a category is merely
+non-empty, because two of them were once wrong in ways that looked plausible:
+amide nitrogens were charged when no hydrogens were present, producing salt
+bridges that do not exist, and aryl amidinium groups were not charged when
+hydrogens were present, hiding salt bridges that do. Snapshots alone would not
+protect against either, since re-recording them would quietly bless whatever
+the code currently does.
+
+The two complexes here are the ones that exposed the problem, and each
+assertion states the chemistry it rests on.
+"""
+
+from typing import List
+
+import pytest
+from conftest import ResultCache
+
+from _cases import PROTONATED_VARIANT, RAW_VARIANT, get_case
+from _util import JSONValue
+
+# Biotin's N1 and N2 flank a carbonyl in the ureido ring, so they are amide
+# nitrogens. They are not protonated at any physiological pH and cannot form a
+# salt bridge, but a nitrogen with one heavy neighbor looks the same as a basic
+# amine once hydrogens are stripped.
+_BIOTIN_UREIDO_NITROGENS = ["N1", "N2"]
+
+# Benzamidine's amidinium carries its charge across the whole group: the
+# central carbon and both nitrogens share it, so BINANA reports one interaction
+# per group rather than one per nitrogen.
+_BENZAMIDINE_AMIDINIUM = ["C", "N1", "N2"]
+
+
+def _heavy_atom_names(entry: JSONValue, side: str) -> List[str]:
+    """Lists the non-hydrogen atom names on one side of an interaction.
+
+    Hydrogens are dropped so that the same assertion covers a complex with and
+    without them, which is the comparison these tests exist to make.
+
+    Args:
+        entry: One detected interaction.
+        side: Either "ligandAtoms" or "receptorAtoms".
+
+    Returns:
+        The heavy-atom names, in the order BINANA reported them.
+    """
+
+    assert isinstance(entry, dict)
+    atoms = entry[side]
+    assert isinstance(atoms, list)
+
+    names = []
+    for atom in atoms:
+        assert isinstance(atom, dict)
+        name = str(atom["atomName"]).strip()
+        if not name.startswith("H"):
+            names.append(name)
+    return names
+
+
+@pytest.mark.parametrize("variant", [RAW_VARIANT, PROTONATED_VARIANT])
+def test_amide_nitrogens_form_no_salt_bridges(
+    variant: str, results: ResultCache
+) -> None:
+    """Asserts that biotin's ureido nitrogens are not treated as cations.
+
+    BINANA once reported two salt bridges here, one for each of those
+    nitrogens against Asp128, in the hydrogen-free structure only. Both were
+    artifacts of charging any nitrogen with a single heavy neighbor.
+
+    Args:
+        variant: The structure variant under test.
+        results: The session-wide analysis cache.
+    """
+
+    data = results.get(get_case("1STP"), variant)
+    bridges = data["saltBridges"]
+    assert isinstance(bridges, list)
+
+    offending = [
+        _heavy_atom_names(bridge, "ligandAtoms")
+        for bridge in bridges
+        if _heavy_atom_names(bridge, "ligandAtoms")
+        and all(
+            name in _BIOTIN_UREIDO_NITROGENS
+            for name in _heavy_atom_names(bridge, "ligandAtoms")
+        )
+    ]
+
+    assert not offending, (
+        "1STP ("
+        + variant
+        + ") reports a salt bridge from biotin's ureido nitrogens "
+        + str(offending)
+        + ", which are amide nitrogens and carry no charge"
+    )
+
+
+@pytest.mark.parametrize("variant", [RAW_VARIANT, PROTONATED_VARIANT])
+def test_aryl_amidinium_forms_one_salt_bridge(
+    variant: str, results: ResultCache
+) -> None:
+    """Asserts benzamidine's amidinium is charged, once, in both structures.
+
+    This pins both halves of the fix at once. Before it, the hydrogen-free
+    structure reported three salt bridges for this one interaction, the group
+    plus each nitrogen separately, while the protonated structure reported
+    none at all, because the test for an sp3 attachment rejected the aromatic
+    carbon the amidine hangs from.
+
+    Args:
+        variant: The structure variant under test.
+        results: The session-wide analysis cache.
+    """
+
+    data = results.get(get_case("3PTB"), variant)
+    bridges = data["saltBridges"]
+    assert isinstance(bridges, list)
+
+    groups = [_heavy_atom_names(bridge, "ligandAtoms") for bridge in bridges]
+    assert groups == [_BENZAMIDINE_AMIDINIUM], (
+        "3PTB ("
+        + variant
+        + ") reports salt bridges from "
+        + str(groups)
+        + ", expected exactly one from the whole amidinium group "
+        + str(_BENZAMIDINE_AMIDINIUM)
+    )
+
+    receptor_residues = set()
+    for bridge in bridges:
+        assert isinstance(bridge, dict)
+        atoms = bridge["receptorAtoms"]
+        assert isinstance(atoms, list)
+        for atom in atoms:
+            assert isinstance(atom, dict)
+            receptor_residues.add(str(atom["resName"]).strip() + str(atom["resID"]))
+
+    assert receptor_residues == {"ASP189"}, (
+        "3PTB ("
+        + variant
+        + ") pairs the amidinium with "
+        + str(sorted(receptor_residues))
+        + ", expected trypsin's Asp189"
+    )
+
+
+def test_protonation_does_not_change_the_amidinium_partner(
+    results: ResultCache,
+) -> None:
+    """Asserts the two structures agree about this interaction.
+
+    The point of the fix is that adding hydrogens no longer changes whether a
+    real salt bridge is seen. Comparing the two variants states that directly,
+    rather than leaving it implied by two separate assertions.
+
+    Args:
+        results: The session-wide analysis cache.
+    """
+
+    case = get_case("3PTB")
+    raw = results.get(case, RAW_VARIANT)["saltBridges"]
+    protonated = results.get(case, PROTONATED_VARIANT)["saltBridges"]
+    assert isinstance(raw, list) and isinstance(protonated, list)
+
+    assert len(raw) == len(protonated), (
+        "3PTB reports "
+        + str(len(raw))
+        + " salt bridges without hydrogens and "
+        + str(len(protonated))
+        + " with them; adding hydrogens should not change whether this salt "
+        + "bridge is detected"
+    )

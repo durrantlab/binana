@@ -53,6 +53,18 @@ PDBQT. Five things are then verified.
   report zero energies and a count of -1. Without the PDBQT variant those two
   outputs would be present but inert, and nothing would exercise the format
   BINANA's own documentation prefers.
+- **Charge assignment.** `test_charge_assignment.py` pins specific answers for
+  the two complexes that exposed a bug in how non-protein groups are charged:
+  biotin's ureido nitrogens must form no salt bridge, and benzamidine's
+  amidinium must form exactly one, to Asp189, in both the hydrogen-free and
+  protonated structures. Snapshots alone would not protect against a regression
+  here, because re-recording them blesses whatever the code currently does.
+- **Pruned loading.** `test_max_cutoff.py` covers loading a receptor with
+  `max_cutoff`, which keeps only the atoms inside a cube extending that far
+  beyond the ligand. A cube wider than the 7.5 angstrom pi-pi cutoff cannot
+  exclude an interacting atom, so every interaction must be unchanged; secondary
+  structure may still be relabeled, since it depends on residues outside the
+  cube, so flexibility is checked by total rather than by category.
 - **Transpilation.** The Python library is compiled with Transcrypt into a
   temporary directory and run under Node on every fixture. Its output must
   match the Python library's. A clean compile is not enough on its own:

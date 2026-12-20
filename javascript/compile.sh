@@ -97,6 +97,11 @@ rm -rf ./lib/
 mv "$TARGET_DIR" ./lib
 cp ./src_aux/* ./lib/
 
+# Transcrypt's own bookkeeping file records the absolute paths of the machine
+# that built it, so committing it guarantees a conflict for anyone else who
+# rebuilds. Nothing imports it.
+rm -f ./lib/binana.project
+
 # Keep the web app's copy in step, so the two cannot drift apart. Filenames
 # match between builds, so copying over the top leaves nothing stale.
 WEB_APP_DIR="../web_app/src/binanajs"
