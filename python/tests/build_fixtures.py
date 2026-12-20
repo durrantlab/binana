@@ -284,15 +284,26 @@ def _first_model_atoms(text: str) -> List[str]:
     """
 
     atoms: List[str] = []
+    seen: Set[str] = set()
     for line in text.splitlines():
         if line.startswith("ENDMDL"):
             break
         if not _is_atom_record(line):
             continue
-        altloc = line[16]
-        if altloc not in (" ", "A"):
+
+        padded = _with_element_column(line)
+
+        # Alternate conformations repeat an atom name within one residue, so
+        # the first occurrence wins and the rest are dropped. Keying on the
+        # atom rather than filtering on the altloc label means a residue whose
+        # only conformer is labeled something other than "A" still keeps an
+        # atom, which a label filter would discard entirely.
+        key = padded[21] + padded[22:27] + padded[12:16]
+        if key in seen:
             continue
-        atoms.append(_with_element_column(line))
+        seen.add(key)
+
+        atoms.append(padded)
     return atoms
 
 

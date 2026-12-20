@@ -59,6 +59,13 @@ PDBQT. Five things are then verified.
   amidinium must form exactly one, to Asp189, in both the hydrogen-free and
   protonated structures. Snapshots alone would not protect against a regression
   here, because re-recording them blesses whatever the code currently does.
+- **The builder itself.** `test_build_fixtures.py` checks the parsing that
+  decides what reaches a fixture, against synthetic records rather than
+  committed files: the first conformer of an atom wins, a conformer labeled
+  other than "A" is still kept, atoms are not conflated across residues,
+  chains, or insertion codes, and only the first model of an NMR structure is
+  read. A mistake here would be baked into the fixtures and the snapshots taken
+  from them, so every other test would agree with it.
 - **Pruned loading.** `test_max_cutoff.py` covers loading a receptor with
   `max_cutoff`, which keeps only the atoms inside a cube extending that far
   beyond the ligand. A cube wider than the 7.5 angstrom pi-pi cutoff cannot
@@ -110,6 +117,11 @@ A few details are worth knowing if you change a case:
   on each side of every retained stretch, because BINANA assigns secondary
   structure from backbone dihedrals and runs of consecutive residues, and
   isolated pocket residues would change the active-site flexibility tallies.
+- **Only the first conformer of each atom is kept.** Alternate conformations
+  repeat an atom name within a residue, so the first occurrence wins and later
+  ones are dropped. Keying on the atom rather than filtering on the altloc
+  label means a residue whose only conformer carries a label other than "A"
+  still keeps its atoms.
 - **Waters and loose heteroresidues are dropped**, since they vary between
   depositions. Ions are kept with the receptor. If dropping a heteroresidue
   would remove something within 5 Å of the ligand, the case fails and asks you

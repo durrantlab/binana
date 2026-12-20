@@ -1,5 +1,5 @@
 {
-  "built": "2026-12-18",
+  "built": "2026-12-20",
   "ligand_chain": "A",
   "ligand_resname": "BTN",
   "ligand_resseq": "300",
@@ -20,8 +20,7 @@
       "hydrogenBonds",
       "hydrophobicContacts",
       "ligandAtomTypes",
-      "ligandRotatableBonds",
-      "saltBridges"
+      "ligandRotatableBonds"
     ]
   },
   "protonated": true,
