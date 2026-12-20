@@ -1,0 +1,6 @@
+{
+  "original_notes": "Based on 2M30. PDB files (no hydrogens). Includes metal coordination and salt bridge with metal.",
+  "pdb_id": "METAL",
+  "prebuilt": true,
+  "source": "Restored from python/binana/_test/test_data/metal/input at commit 1baee72, the last commit before that harness was removed. The files are committed as they were; nothing rebuilds them."
+}

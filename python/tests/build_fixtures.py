@@ -1181,6 +1181,14 @@ def _build_case(
         "message": "",
     }
 
+    if case["prebuilt"]:
+        # Its structure files are committed directly, with no upstream entry
+        # to rebuild from.
+        _log("  skipped: this case's structures are committed, not built")
+        report["status"] = "prebuilt"
+        report["message"] = "structures are committed rather than built"
+        return report
+
     structure_path = os.path.join(DOWNLOADS_DIR, identifier + ".pdb")
     _download(_STRUCTURE_URL.format(case["pdb_id"]), structure_path, force_download)
 
@@ -1446,7 +1454,11 @@ def _print_summary(reports: Sequence[BuildReport]) -> None:
             "problem with this run; see the README."
         )
 
-    failures = [report for report in reports if report["status"] != "ok"]
+    failures = [
+        report
+        for report in reports
+        if report["status"] != "ok" and report["status"] != "prebuilt"
+    ]
     if failures:
         _log("")
         _log(
@@ -1482,6 +1494,7 @@ def _scan_case(specification: str) -> Case:
         "ligand_resname": resname,
         "protonate": False,
         "pdbqt": False,
+        "prebuilt": False,
         "expect": [],
         "expect_raw": [],
         "description": "Screened with --scan; not in the manifest.",

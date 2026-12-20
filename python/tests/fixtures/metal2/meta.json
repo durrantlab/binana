@@ -1,0 +1,6 @@
+{
+  "original_notes": "Same as the \"metal\" test, but ligand and receptor reversed. Based on 2M30. PDB files (no hydrogens).",
+  "pdb_id": "METAL2",
+  "prebuilt": true,
+  "source": "Restored from python/binana/_test/test_data/metal2/input at commit 1baee72, the last commit before that harness was removed. The files are committed as they were; nothing rebuilds them."
+}

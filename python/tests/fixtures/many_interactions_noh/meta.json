@@ -1,0 +1,6 @@
+{
+  "original_notes": "PDB files (with no hydrogen atoms). Like the \"many_interactions\" test, but no hydrogen atoms.",
+  "pdb_id": "MANY_INTERACTIONS_NOH",
+  "prebuilt": true,
+  "source": "Restored from python/binana/_test/test_data/many_interactions_noh/input at commit 1baee72, the last commit before that harness was removed. The files are committed as they were; nothing rebuilds them."
+}

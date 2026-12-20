@@ -197,18 +197,22 @@ JavaScript tests skip rather than fail, since a missing compiler says nothing
 about the code. `BINANA_NODE` does the same for Node if several versions are
 installed.
 
+Four cases are marked `prebuilt` in the manifest: MANY_INTERACTIONS,
+MANY_INTERACTIONS_NOH, METAL, and METAL2. Their structures came from BINANA's
+original test harness rather than from a PDB entry, so there is nothing to
+rebuild them from and `build_fixtures.py` skips them. Each records its origin
+and the harness's own notes in `meta.json`. MANY_INTERACTIONS and
+MANY_INTERACTIONS_NOH are the same complex with and without hydrogens, which
+makes them the sharpest comparison in the suite for anything hydrogen-dependent.
+
 ## Adding or changing a complex
 
 `_cases.py` is the only place the set of complexes is defined; the tests and
 the fixture builder both read it. To add one, append an entry, run
 `build_fixtures.py --only <PDB ID>`, then `pytest tests --update-snapshots`.
 
-One directional gap remains. Cation-pi is covered by 2ACE, where
-acetylcholine's quaternary ammonium meets the aromatic gorge, and by 1EVE, but
-in both the cation sits on the *ligand*. No complex here shows the cation on the
-*receptor*, which needs a lysine or arginine stacked over a ligand ring: an
-uncommon geometry, and one that screening structures at random is a poor way to
-find. The
+Cation-pi is covered in both directions: 2ACE and 1EVE put the cation on the
+ligand, and MANY_INTERACTIONS has cations on both receptor and ligand. The
 builder reports both directions for every case it analyzes, and `--scan` screens
 candidates that are not in the manifest at all:
 

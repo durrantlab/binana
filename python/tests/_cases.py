@@ -56,12 +56,14 @@ COUNT_CATEGORIES: Tuple[str, ...] = (
 
 # Categories that any protein/ligand complex should produce, so they are
 # checked for every case rather than being repeated in each manifest entry.
+# "hydrophobicContacts" is deliberately absent: it needs carbon on both sides,
+# and the METAL and METAL2 cases put a lone metal ion on one of them. It is
+# listed per case instead.
 # "electrostaticEnergies" is deliberately absent: those are summed from atomic
 # partial charges, which the PDB format does not carry, so every tally is zero
 # for these fixtures. The snapshots still cover those zeros.
 UNIVERSAL_CATEGORIES: Tuple[str, ...] = (
     "closeContacts",
-    "hydrophobicContacts",
     "activeSiteFlexibility",
     "ligandAtomTypes",
 )
@@ -74,6 +76,7 @@ class Case(TypedDict):
     ligand_resname: Optional[str]
     protonate: bool
     pdbqt: bool
+    prebuilt: bool
     expect: List[str]
     expect_raw: List[str]
     description: str
@@ -89,6 +92,11 @@ class Case(TypedDict):
 # complex was chosen to demonstrate; build_fixtures.py verifies those claims
 # against real output and reports everything else it found, so the lists can be
 # tightened once the fixtures exist.
+#
+# "prebuilt" marks a case whose structure files are committed directly rather
+# than built from a PDB download. These came from BINANA's original test data
+# and have no upstream entry to rebuild from, so build_fixtures.py leaves them
+# alone. Their one variant follows their file type.
 #
 # "expect_raw" lists interactions only the hydrogen-free variant detects.
 # BINANA judges a non-protein group's charge differently depending on whether
@@ -106,7 +114,8 @@ CASES: List[Case] = [
         "ligand_resname": "MK1",
         "protonate": True,
         "pdbqt": True,
-        "expect": ["hydrogenBonds"],
+        "prebuilt": False,
+        "expect": ["hydrophobicContacts", "hydrogenBonds"],
         "expect_raw": [],
         "description": (
             "HIV-1 protease with indinavir. Hydrogen bonds to the catalytic "
@@ -122,7 +131,8 @@ CASES: List[Case] = [
         "ligand_resname": "BTN",
         "protonate": True,
         "pdbqt": False,
-        "expect": ["hydrogenBonds"],
+        "prebuilt": False,
+        "expect": ["hydrophobicContacts", "hydrogenBonds"],
         "expect_raw": [],
         "description": (
             "Streptavidin with biotin. Dense hydrogen-bond network, with "
@@ -135,7 +145,8 @@ CASES: List[Case] = [
         "ligand_resname": "EST",
         "protonate": True,
         "pdbqt": False,
-        "expect": ["hydrogenBonds"],
+        "prebuilt": False,
+        "expect": ["hydrophobicContacts", "hydrogenBonds"],
         "expect_raw": [],
         "description": (
             "Estrogen receptor alpha with estradiol. Hydrogen bonds to "
@@ -149,7 +160,8 @@ CASES: List[Case] = [
         "ligand_resname": "BEN",
         "protonate": True,
         "pdbqt": False,
-        "expect": ["saltBridges", "hydrogenBonds"],
+        "prebuilt": False,
+        "expect": ["hydrophobicContacts", "saltBridges", "hydrogenBonds"],
         "expect_raw": [],
         "description": (
             "Trypsin with benzamidine. Salt bridge with the cationic group on "
@@ -163,7 +175,8 @@ CASES: List[Case] = [
         "ligand_resname": None,
         "protonate": True,
         "pdbqt": False,
-        "expect": ["saltBridges", "hydrogenBonds"],
+        "prebuilt": False,
+        "expect": ["hydrophobicContacts", "saltBridges", "hydrogenBonds"],
         "expect_raw": [],
         "description": (
             "N1 neuraminidase with oseltamivir. Salt bridges in both "
@@ -177,7 +190,8 @@ CASES: List[Case] = [
         "ligand_resname": "MTX",
         "protonate": True,
         "pdbqt": False,
-        "expect": ["saltBridges", "hydrogenBonds"],
+        "prebuilt": False,
+        "expect": ["hydrophobicContacts", "saltBridges", "hydrogenBonds"],
         "expect_raw": [],
         "description": (
             "E. coli dihydrofolate reductase with methotrexate. Salt bridges "
@@ -192,7 +206,12 @@ CASES: List[Case] = [
         "ligand_resname": "E20",
         "protonate": True,
         "pdbqt": False,
-        "expect": ["piPiStackingInteractions", "cationPiInteractions"],
+        "prebuilt": False,
+        "expect": [
+            "hydrophobicContacts",
+            "piPiStackingInteractions",
+            "cationPiInteractions",
+        ],
         "expect_raw": [],
         "description": (
             "Acetylcholinesterase with donepezil. Ring stacking against Trp84 "
@@ -206,7 +225,8 @@ CASES: List[Case] = [
         "ligand_resname": "ACH",
         "protonate": False,
         "pdbqt": False,
-        "expect": ["cationPiInteractions"],
+        "prebuilt": False,
+        "expect": ["hydrophobicContacts", "cationPiInteractions"],
         "expect_raw": [],
         "description": (
             "Acetylcholinesterase with acetylcholine. The substrate's "
@@ -222,7 +242,8 @@ CASES: List[Case] = [
         "ligand_resname": "NVP",
         "protonate": False,
         "pdbqt": False,
-        "expect": ["tStackingInteractions"],
+        "prebuilt": False,
+        "expect": ["hydrophobicContacts", "tStackingInteractions"],
         "expect_raw": [],
         "description": (
             "HIV-1 reverse transcriptase with nevirapine. T-shaped ring "
@@ -235,7 +256,8 @@ CASES: List[Case] = [
         "ligand_resname": "TBS",
         "protonate": False,
         "pdbqt": False,
-        "expect": ["halogenBonds"],
+        "prebuilt": False,
+        "expect": ["hydrophobicContacts", "halogenBonds"],
         "expect_raw": [],
         "description": (
             "Casein kinase 2 with a tetrabromobenzotriazole inhibitor. "
@@ -248,7 +270,8 @@ CASES: List[Case] = [
         "ligand_resname": "AZM",
         "protonate": False,
         "pdbqt": False,
-        "expect": ["metalCoordinations", "hydrogenBonds"],
+        "prebuilt": False,
+        "expect": ["hydrophobicContacts", "metalCoordinations", "hydrogenBonds"],
         "expect_raw": [],
         "description": (
             "Carbonic anhydrase II with acetazolamide. Zinc coordination by "
@@ -263,7 +286,8 @@ CASES: List[Case] = [
         "ligand_resname": "RDF",
         "protonate": False,
         "pdbqt": False,
-        "expect": ["metalCoordinations"],
+        "prebuilt": False,
+        "expect": ["hydrophobicContacts", "metalCoordinations"],
         "expect_raw": [],
         "description": (
             "Thermolysin with phosphoramidon. Zinc coordination by a "
@@ -276,7 +300,8 @@ CASES: List[Case] = [
         "ligand_resname": "STI",
         "protonate": False,
         "pdbqt": False,
-        "expect": ["hydrogenBonds"],
+        "prebuilt": False,
+        "expect": ["hydrophobicContacts", "hydrogenBonds"],
         "expect_raw": [],
         "description": (
             "Abl kinase with imatinib. A large, flexible ligand with hinge "
@@ -289,7 +314,8 @@ CASES: List[Case] = [
         "ligand_resname": "AQ4",
         "protonate": False,
         "pdbqt": False,
-        "expect": ["hydrogenBonds"],
+        "prebuilt": False,
+        "expect": ["hydrophobicContacts", "hydrogenBonds"],
         "expect_raw": [],
         "description": (
             "EGFR kinase with erlotinib. A hinge hydrogen bond in an "
@@ -302,12 +328,91 @@ CASES: List[Case] = [
         "ligand_resname": "ZMA",
         "protonate": False,
         "pdbqt": False,
-        "expect": ["piPiStackingInteractions", "hydrogenBonds"],
+        "prebuilt": False,
+        "expect": ["hydrophobicContacts", "piPiStackingInteractions", "hydrogenBonds"],
         "expect_raw": [],
         "description": (
             "A2A adenosine receptor with ZM241385. Ring stacking against "
             "Phe168, and a large fusion-protein construct that exercises "
             "receptor trimming."
+        ),
+        "ligand_smiles": None,
+    },
+    {
+        "pdb_id": "MANY_INTERACTIONS",
+        "ligand_resname": None,
+        "protonate": False,
+        "pdbqt": True,
+        "prebuilt": True,
+        "expect": [
+            "hydrophobicContacts",
+            "hydrogenBonds",
+            "saltBridges",
+            "cationPiInteractions",
+            "piPiStackingInteractions",
+            "tStackingInteractions",
+        ],
+        "expect_raw": [],
+        "description": (
+            "PDBQT files with polar hydrogens, carried over from BINANA's "
+            "original test data. Three hydrogen bonds with donors and "
+            "acceptors on both sides, many salt bridges with negative groups "
+            "on both sides, cation-pi with cations on both receptor and "
+            "ligand, pi-pi stacking, and T-stacking with the crossing ring on "
+            "both sides. This is the only case covering a cation-pi whose "
+            "cation sits on the receptor."
+        ),
+        "ligand_smiles": None,
+    },
+    {
+        "pdb_id": "MANY_INTERACTIONS_NOH",
+        "ligand_resname": None,
+        "protonate": False,
+        "pdbqt": False,
+        "prebuilt": True,
+        "expect": [
+            "hydrophobicContacts",
+            "hydrogenBonds",
+            "saltBridges",
+            "cationPiInteractions",
+            "piPiStackingInteractions",
+            "tStackingInteractions",
+        ],
+        "expect_raw": [],
+        "description": (
+            "The same complex as MANY_INTERACTIONS with no hydrogens, so the "
+            "two together show what stripping hydrogens changes across every "
+            "interaction type at once."
+        ),
+        "ligand_smiles": None,
+    },
+    {
+        "pdb_id": "METAL",
+        "ligand_resname": None,
+        "protonate": False,
+        "pdbqt": False,
+        "prebuilt": True,
+        "expect": ["metalCoordinations", "saltBridges"],
+        "expect_raw": [],
+        "description": (
+            "Based on 2M30, carried over from BINANA's original test data. "
+            "Metal coordination together with a salt bridge involving the "
+            "metal, which the other metal cases do not cover."
+        ),
+        "ligand_smiles": None,
+    },
+    {
+        "pdb_id": "METAL2",
+        "ligand_resname": None,
+        "protonate": False,
+        "pdbqt": False,
+        "prebuilt": True,
+        "expect": ["metalCoordinations", "saltBridges"],
+        "expect_raw": [],
+        "description": (
+            "The METAL case with ligand and receptor exchanged, so that "
+            "interactions are detected from the opposite direction. Based on "
+            "2M30."
         ),
         "ligand_smiles": None,
     },
@@ -362,6 +467,10 @@ def case_variants(case: Case) -> List[str]:
         hydrogens added, plus the PDBQT variant if the case is kept in that
         format too.
     """
+
+    # A prebuilt case has exactly one form, the files committed for it.
+    if case["prebuilt"]:
+        return [PDBQT_VARIANT] if case["pdbqt"] else [RAW_VARIANT]
 
     variants = [RAW_VARIANT]
     if case["protonate"]:

@@ -195,10 +195,11 @@ def test_universal_interactions_detected(
 ) -> None:
     """Asserts the categories that any bound ligand should produce.
 
-    Close contacts, hydrophobic contacts, flexibility, electrostatics, and
-    atom-type tallies do not depend on the chemistry of a particular complex,
-    so an empty one points to a broken analysis rather than an unremarkable
-    structure.
+    Close contacts, flexibility, and atom-type tallies do not depend on the
+    chemistry of a particular complex, so an empty one points to a broken
+    analysis rather than an unremarkable structure. Hydrophobic contacts are
+    not among them, because they need carbon on both sides; each case claims
+    them for itself instead.
 
     Args:
         case: The complex under test.
@@ -307,7 +308,13 @@ def test_fixture_provenance_recorded(case: Case) -> None:
     with open(path) as meta_file:
         meta: Dict[str, object] = json.load(meta_file)
 
-    for key in ["pdb_id", "ligand_resname", "ligand_chain", "trim_radius", "tools"]:
+    if case["prebuilt"]:
+        # Nothing built these, so what matters is where they came from.
+        required = ["pdb_id", "source"]
+    else:
+        required = ["pdb_id", "ligand_resname", "ligand_chain", "trim_radius", "tools"]
+
+    for key in required:
         assert key in meta, case["pdb_id"] + " meta.json is missing " + key
 
 
