@@ -64,9 +64,11 @@ def _t_stacking(
             ligand_at = ligand.all_atoms[ligand_ind]
             for receptor_ind in receptor_aromatic.indices:
                 receptor_at = receptor.all_atoms[receptor_ind]
-                dist = ligand_at.coordinates.dist_to(receptor_at.coordinates)
-                if dist < min_dist:
-                    min_dist = dist
+                # A separate name from dist, which holds the distance between
+                # the two ring centers and is what gets reported.
+                atom_dist = ligand_at.coordinates.dist_to(receptor_at.coordinates)
+                if atom_dist < min_dist:
+                    min_dist = atom_dist
 
         if min_dist <= t_stacking_closest_dist_cutoff:
             # so at their closest points, the two rings come within 5 A of each

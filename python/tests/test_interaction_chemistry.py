@@ -17,7 +17,8 @@ instead, which is how the charge-assignment bug would have been caught years
 earlier had it existed.
 """
 
-from typing import Dict, List, Set
+import math
+from typing import Dict, List, Optional, Set
 
 import pytest
 from conftest import ResultCache, all_case_variants, case_variant_ids
@@ -467,4 +468,138 @@ def test_hydrogen_bonds_have_a_donor_and_an_acceptor(
                 + " side of a hydrogen bond has no nitrogen, oxygen, or "
                 + "sulfur, only "
                 + ", ".join(sorted(set(elements)))
+            )
+
+
+def _coordinates_by_atom(path: str) -> Dict[str, List[float]]:
+    """Reads a structure file into a lookup from atom identity to coordinates.
+
+    Keyed on the same fields BINANA reports, so an interaction entry can be
+    traced back to the atoms it names without relying on serial numbers, which
+    trimming renumbers.
+
+    Args:
+        path: Path to a PDB or PDBQT file.
+
+    Returns:
+        A mapping from "chain:resID:atomName" to [x, y, z], with None where
+        more than one atom answers to the same identity.
+    """
+
+    coordinates = {}
+    with open(path) as structure_file:
+        for line in structure_file:
+            if not (line.startswith("ATOM") or line.startswith("HETATM")):
+                continue
+            key = (
+                line[21].strip() + ":" + line[22:26].strip() + ":" + line[12:16].strip()
+            )
+            if key in coordinates:
+                # Two atoms answering to the same identity, which happens in
+                # structures that reuse residue numbering across chains with no
+                # chain identifier. Neither can be looked up unambiguously, so
+                # the entry is marked rather than silently resolved to one.
+                coordinates[key] = None
+                continue
+            coordinates[key] = [
+                float(line[30:38]),
+                float(line[38:46]),
+                float(line[46:54]),
+            ]
+    return coordinates
+
+
+def _center(
+    entry: JSONValue, side: str, coordinates: Dict[str, List[float]]
+) -> Optional[List[float]]:
+    """Returns the mean position of the atoms on one side of an interaction.
+
+    Args:
+        entry: One detected interaction.
+        side: Either "ligandAtoms" or "receptorAtoms".
+        coordinates: The lookup from _coordinates_by_atom.
+
+    Returns:
+        The mean x, y, and z, or None if any atom could not be found or could
+        not be identified unambiguously.
+    """
+
+    assert isinstance(entry, dict)
+    atoms = entry[side]
+    assert isinstance(atoms, list)
+
+    totals = [0.0, 0.0, 0.0]
+    count = 0
+    for atom in atoms:
+        assert isinstance(atom, dict)
+        key = (
+            str(atom["chain"]).strip()
+            + ":"
+            + str(atom["resID"]).strip()
+            + ":"
+            + str(atom["atomName"]).strip()
+        )
+        if coordinates.get(key) is None:
+            return None
+        for i in range(3):
+            totals[i] = totals[i] + coordinates[key][i]
+        count = count + 1
+
+    if count == 0:
+        return None
+    return [total / count for total in totals]
+
+
+@pytest.mark.parametrize("case,variant", all_case_variants(), ids=case_variant_ids())
+def test_ring_interaction_distance_is_between_the_ring_centers(
+    case: Case, variant: str, results: ResultCache
+) -> None:
+    """Asserts a ring interaction reports the distance between the two centers.
+
+    BINANA finds these by the distance between ring centers, so that is what
+    the reported distance should be. T-stacking once reported something else
+    entirely, because the variable holding the center distance was reused
+    inside the loop that measures the closest atoms, leaving whichever pair
+    that loop happened to measure last.
+
+    Args:
+        case: The complex under test.
+        variant: The variant under test.
+        results: The session-wide analysis cache.
+    """
+
+    from _cases import fixture_paths
+
+    data = results.get(case, variant)
+    paths = fixture_paths(case, variant)
+
+    # Each side gets its own lookup. A ligand and a receptor can share a chain
+    # and residue numbering, in which case one merged table would silently
+    # answer with the wrong molecule's coordinates.
+    ligand_coordinates = _coordinates_by_atom(paths["ligand"])
+    receptor_coordinates = _coordinates_by_atom(paths["receptor"])
+
+    for category in ["piPiStackingInteractions", "tStackingInteractions"]:
+        for entry in _entries(data, category):
+            ligand_center = _center(entry, "ligandAtoms", ligand_coordinates)
+            receptor_center = _center(entry, "receptorAtoms", receptor_coordinates)
+            if ligand_center is None or receptor_center is None:
+                continue
+
+            separation = math.sqrt(
+                sum((ligand_center[i] - receptor_center[i]) ** 2 for i in range(3))
+            )
+            reported = _distance(entry)
+
+            assert abs(reported - separation) < 0.01, (
+                case["pdb_id"]
+                + " ("
+                + variant
+                + "): a "
+                + category
+                + " entry reports "
+                + "%.3f" % reported
+                + " angstroms, but its ring centers are "
+                + "%.3f" % separation
+                + " apart"
             )

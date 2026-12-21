@@ -22,9 +22,9 @@ export var _t_stacking = function (ligand, receptor, ligand_aromatic, receptor_a
 			var ligand_at = ligand.all_atoms [ligand_ind];
 			for (var receptor_ind of receptor_aromatic.indices) {
 				var receptor_at = receptor.all_atoms [receptor_ind];
-				var dist = ligand_at.coordinates.dist_to (receptor_at.coordinates);
-				if (dist < min_dist) {
-					var min_dist = dist;
+				var atom_dist = ligand_at.coordinates.dist_to (receptor_at.coordinates);
+				if (atom_dist < min_dist) {
+					var min_dist = atom_dist;
 				}
 			}
 		}

@@ -6572,7 +6572,7 @@
       ],
       "metrics": {
         "angle": 89.37454084362474,
-        "distance": 6.32071783898
+        "distance": 4.592242472426251
       },
       "receptorAtoms": [
         {
@@ -6659,7 +6659,7 @@
       ],
       "metrics": {
         "angle": 78.27859758856768,
-        "distance": 4.496722584282913
+        "distance": 5.127736572797008
       },
       "receptorAtoms": [
         {
@@ -6739,7 +6739,7 @@
       ],
       "metrics": {
         "angle": 78.66902972009667,
-        "distance": 3.2176272313616425
+        "distance": 3.243081183243971
       },
       "receptorAtoms": [
         {
