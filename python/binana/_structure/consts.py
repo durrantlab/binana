@@ -137,6 +137,11 @@ two_leter_atom_names = [
     "ZR",
     "BR",
     "CL",
+    # Silicon, so that it is not read as sulfur. mol.py carries bond lengths
+    # for it, which were unreachable while this was missing. No protein atom is
+    # named SI, and the check that uses this list already excludes protein
+    # residues.
+    "SI",
     "BI",
     "AS",
     "LI",

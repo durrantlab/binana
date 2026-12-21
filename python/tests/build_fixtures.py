@@ -423,8 +423,75 @@ def _min_distance_to_ligand(
     return math.sqrt(shortest_squared)
 
 
+# Two atoms this close are covalently bonded, which is how a residue is
+# recognized as part of the ligand rather than as something beside it.
+_BONDED_DISTANCE = 2.2
+
+
+def _linked_residue_keys(
+    atoms: Sequence[str],
+    start: Tuple[str, str],
+    resnames: Sequence[str],
+) -> List[Tuple[str, str]]:
+    """Collects the residues bonded to a ligand, directly or through another.
+
+    An inhibitor is sometimes deposited as several residues joined by covalent
+    bonds, so the ligand is grown outward from the chosen residue rather than
+    being a single one. Only the residue names the manifest names are
+    considered, so a bonded protein residue cannot pull the whole chain in.
+
+    Args:
+        atoms: Atom records from the structure.
+        start: The residue the ligand was identified by.
+        resnames: The other residue names belonging to the same molecule.
+
+    Returns:
+        The residue keys making up the ligand, starting with the chosen one.
+    """
+
+    wanted = set(name.upper() for name in resnames)
+    collected = [start]
+    coordinates = [_coordinates(line) for line in atoms if _residue_key(line) == start]
+
+    added = True
+    while added:
+        added = False
+        for key in _ordered_residue_keys(atoms):
+            if key in collected or _resname_of_key(atoms, key) not in wanted:
+                continue
+            lines = [line for line in atoms if _residue_key(line) == key]
+            if any(
+                _min_distance_to_ligand(line, coordinates) <= _BONDED_DISTANCE
+                for line in lines
+            ):
+                collected.append(key)
+                coordinates.extend(_coordinates(line) for line in lines)
+                added = True
+
+    return collected
+
+
+def _resname_of_key(atoms: Sequence[str], key: Tuple[str, str]) -> str:
+    """Returns the residue name of a residue identified by its key.
+
+    Args:
+        atoms: Atom records from the structure.
+        key: The residue key to look up.
+
+    Returns:
+        The uppercase residue name, or an empty string if the key is absent.
+    """
+
+    for line in atoms:
+        if _residue_key(line) == key:
+            return _resname(line)
+    return ""
+
+
 def _split_receptor_ligand(
-    atoms: Sequence[str], resname: Optional[str]
+    atoms: Sequence[str],
+    resname: Optional[str],
+    extra_resnames: Sequence[str] = (),
 ) -> Tuple[List[str], List[str], Dict[str, str]]:
     """Separates a structure into receptor and ligand.
 
@@ -447,14 +514,15 @@ def _split_receptor_ligand(
 
     ligand_key, ligand_resname = _choose_ligand(atoms, resname)
 
-    ligand_lines = [line for line in atoms if _residue_key(line) == ligand_key]
+    ligand_keys = _linked_residue_keys(atoms, ligand_key, extra_resnames)
+    ligand_lines = [line for line in atoms if _residue_key(line) in ligand_keys]
     ligand_coordinates = [_coordinates(line) for line in ligand_lines]
 
     receptor_lines: List[str] = []
     dropped: Dict[Tuple[str, str], str] = {}
     for line in atoms:
         key = _residue_key(line)
-        if key == ligand_key:
+        if key in ligand_keys:
             continue
 
         name = _resname(line)
@@ -489,6 +557,10 @@ def _split_receptor_ligand(
         "resname": ligand_resname,
         "chain": ligand_key[0].strip(),
         "resseq": ligand_key[1].strip(),
+        "residues": " ".join(
+            _resname_of_key(atoms, key) + key[0].strip() + key[1].strip()
+            for key in ligand_keys
+        ),
     }
     return receptor_lines, ligand_lines, details
 
@@ -1196,7 +1268,7 @@ def _build_case(
         atoms = _first_model_atoms(structure_file.read())
 
     receptor_lines, ligand_lines, ligand_details = _split_receptor_ligand(
-        atoms, case["ligand_resname"]
+        atoms, case["ligand_resname"], case["extra_ligand_resnames"]
     )
     report["ligand_resname"] = ligand_details["resname"]
     report["ligand_chain"] = ligand_details["chain"]
@@ -1368,6 +1440,7 @@ def _build_case(
         "ligand_resname": ligand_details["resname"],
         "ligand_chain": ligand_details["chain"],
         "ligand_resseq": ligand_details["resseq"],
+        "ligand_residues": ligand_details["residues"],
         "trim_radius": radius_used[RAW_VARIANT],
         "trim_radius_protonated": radius_used.get(PROTONATED_VARIANT),
         "trim_flank_residues": flank,
@@ -1477,9 +1550,11 @@ def _scan_case(specification: str) -> Case:
 
     Args:
         specification: A PDB ID, optionally followed by a colon and the ligand
-            residue name. Naming the ligand matters whenever a structure holds
-            something larger than the ligand of interest, such as a heme or a
-            cofactor, since auto-detection takes the largest heteroresidue.
+            residue name, and further residue names joined by "+" when the
+            ligand is deposited as several linked residues (for example
+            "1Y3G:AMM+3PL+LEU"). Naming the ligand matters whenever a structure
+            holds something larger than the ligand of interest, such as a heme,
+            since auto-detection takes the largest heteroresidue.
 
     Returns:
         A case with no expectations and no protonation, suitable for a
@@ -1487,11 +1562,17 @@ def _scan_case(specification: str) -> Case:
     """
 
     parts = specification.split(":")
-    resname = parts[1].strip().upper() if len(parts) > 1 and parts[1].strip() else None
+    names = (
+        [name.strip().upper() for name in parts[1].split("+")] if len(parts) > 1 else []
+    )
+    names = [name for name in names if name]
+    resname = names[0] if names else None
+    extra = names[1:]
 
     return {
         "pdb_id": parts[0].strip().upper(),
         "ligand_resname": resname,
+        "extra_ligand_resnames": extra,
         "protonate": False,
         "pdbqt": False,
         "prebuilt": False,

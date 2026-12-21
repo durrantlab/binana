@@ -74,6 +74,7 @@ class Case(TypedDict):
 
     pdb_id: str
     ligand_resname: Optional[str]
+    extra_ligand_resnames: List[str]
     protonate: bool
     pdbqt: bool
     prebuilt: bool
@@ -103,6 +104,11 @@ class Case(TypedDict):
 # hydrogens are present, so the two variants of one complex can legitimately
 # disagree; see the README.
 #
+# "extra_ligand_resnames" names further residues belonging to the same
+# molecule. Some inhibitors are deposited as several linked residues, and
+# treating one of them as the whole ligand would leave the rest to be dropped
+# as unrelated.
+#
 # "ligand_resname" of None means build_fixtures.py picks the largest
 # non-solvent, non-ion heteroresidue and records what it chose in meta.json.
 # "ligand_smiles" is an escape hatch for ligands whose Chemical Component
@@ -112,6 +118,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "1HSG",
         "ligand_resname": "MK1",
+        "extra_ligand_resnames": [],
         "protonate": True,
         "pdbqt": True,
         "prebuilt": False,
@@ -129,6 +136,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "1STP",
         "ligand_resname": "BTN",
+        "extra_ligand_resnames": [],
         "protonate": True,
         "pdbqt": False,
         "prebuilt": False,
@@ -143,6 +151,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "1ERE",
         "ligand_resname": "EST",
+        "extra_ligand_resnames": [],
         "protonate": True,
         "pdbqt": False,
         "prebuilt": False,
@@ -158,6 +167,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "3PTB",
         "ligand_resname": "BEN",
+        "extra_ligand_resnames": [],
         "protonate": True,
         "pdbqt": False,
         "prebuilt": False,
@@ -173,6 +183,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "2HU4",
         "ligand_resname": None,
+        "extra_ligand_resnames": [],
         "protonate": True,
         "pdbqt": False,
         "prebuilt": False,
@@ -188,6 +199,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "4DFR",
         "ligand_resname": "MTX",
+        "extra_ligand_resnames": [],
         "protonate": True,
         "pdbqt": False,
         "prebuilt": False,
@@ -204,6 +216,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "1EVE",
         "ligand_resname": "E20",
+        "extra_ligand_resnames": [],
         "protonate": True,
         "pdbqt": False,
         "prebuilt": False,
@@ -223,6 +236,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "2ACE",
         "ligand_resname": "ACH",
+        "extra_ligand_resnames": [],
         "protonate": False,
         "pdbqt": False,
         "prebuilt": False,
@@ -240,6 +254,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "1VRT",
         "ligand_resname": "NVP",
+        "extra_ligand_resnames": [],
         "protonate": False,
         "pdbqt": False,
         "prebuilt": False,
@@ -254,6 +269,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "1J91",
         "ligand_resname": "TBS",
+        "extra_ligand_resnames": [],
         "protonate": False,
         "pdbqt": False,
         "prebuilt": False,
@@ -268,6 +284,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "3HS4",
         "ligand_resname": "AZM",
+        "extra_ligand_resnames": [],
         "protonate": False,
         "pdbqt": False,
         "prebuilt": False,
@@ -284,6 +301,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "1TLP",
         "ligand_resname": "RDF",
+        "extra_ligand_resnames": [],
         "protonate": False,
         "pdbqt": False,
         "prebuilt": False,
@@ -296,8 +314,28 @@ CASES: List[Case] = [
         "ligand_smiles": None,
     },
     {
+        "pdb_id": "1Y3G",
+        "ligand_resname": "AMM",
+        "extra_ligand_resnames": ["3PL", "LEU"],
+        "protonate": False,
+        "pdbqt": False,
+        "prebuilt": False,
+        "expect": ["hydrophobicContacts", "metalCoordinations", "hydrogenBonds"],
+        "expect_raw": [],
+        "description": (
+            "Thermolysin with a silanediol inhibitor, the first crystal "
+            "structure of an organosilane in a protease active site. The only "
+            "case containing silicon, which is read from the element column "
+            "and was once mistaken for sulfur. The inhibitor is deposited as "
+            "three covalently linked residues, so it also exercises joining "
+            "them into one ligand."
+        ),
+        "ligand_smiles": None,
+    },
+    {
         "pdb_id": "1IEP",
         "ligand_resname": "STI",
+        "extra_ligand_resnames": [],
         "protonate": False,
         "pdbqt": False,
         "prebuilt": False,
@@ -312,6 +350,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "1M17",
         "ligand_resname": "AQ4",
+        "extra_ligand_resnames": [],
         "protonate": False,
         "pdbqt": False,
         "prebuilt": False,
@@ -326,6 +365,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "3EML",
         "ligand_resname": "ZMA",
+        "extra_ligand_resnames": [],
         "protonate": False,
         "pdbqt": False,
         "prebuilt": False,
@@ -341,6 +381,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "MANY_INTERACTIONS",
         "ligand_resname": None,
+        "extra_ligand_resnames": [],
         "protonate": False,
         "pdbqt": True,
         "prebuilt": True,
@@ -367,6 +408,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "MANY_INTERACTIONS_NOH",
         "ligand_resname": None,
+        "extra_ligand_resnames": [],
         "protonate": False,
         "pdbqt": False,
         "prebuilt": True,
@@ -389,6 +431,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "METAL",
         "ligand_resname": None,
+        "extra_ligand_resnames": [],
         "protonate": False,
         "pdbqt": False,
         "prebuilt": True,
@@ -404,6 +447,7 @@ CASES: List[Case] = [
     {
         "pdb_id": "METAL2",
         "ligand_resname": None,
+        "extra_ligand_resnames": [],
         "protonate": False,
         "pdbqt": False,
         "prebuilt": True,

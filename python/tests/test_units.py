@@ -1,0 +1,349 @@
+# This file is part of BINANA, released under the Apache 2.0 License. See
+# LICENSE.md or go to https://opensource.org/licenses/Apache-2.0 for full
+# details. Copyright 2021 Jacob D. Durrant.
+
+"""Unit tests for the pieces the fixture-driven tests never reach.
+
+Analyzing a complex exercises most of BINANA, but a few things sit off that
+path: parts of the Point primitive, and the branches of argument parsing that
+handle a mistake. Both are small enough to test against exact expected values,
+which makes these assertions about what is correct rather than records of what
+happened.
+
+The Transcrypt shims in binana/_utils/shim.py and binana/fs are deliberately
+left out. They exist so the library can reach a browser's in-memory file
+system, are unreachable under CPython, and the transpile tests cover the
+compiled form that does use them.
+"""
+
+import math
+
+import pytest
+
+
+def test_point_copy_is_independent() -> None:
+    """Asserts a copied point does not share state with its original.
+
+    Several interaction routines copy a point and then move the copy to compute
+    a midpoint, so a shared reference would corrupt the original's coordinates.
+    """
+
+    from binana._structure.point import Point
+
+    original = Point(1.0, 2.0, 3.0)
+    duplicate = original.copy_of()
+    duplicate.x = 99.0
+
+    assert original.x == 1.0, "Modifying a copy changed the original"
+    assert (duplicate.y, duplicate.z) == (2.0, 3.0)
+
+
+def test_point_distance_and_magnitude() -> None:
+    """Asserts distances and magnitudes against a known triangle."""
+
+    from binana._structure.point import Point
+
+    origin = Point(0.0, 0.0, 0.0)
+    target = Point(3.0, 4.0, 0.0)
+
+    assert abs(origin.dist_to(target) - 5.0) < 1e-9
+    assert abs(target.dist_to(origin) - 5.0) < 1e-9, "Distance is not symmetric"
+    assert abs(target.magnitude() - 5.0) < 1e-9
+    assert origin.dist_to(origin) == 0.0
+
+    diagonal = Point(1.0, 1.0, 1.0)
+    assert abs(diagonal.magnitude() - math.sqrt(3.0)) < 1e-9
+
+
+def test_point_snaps_to_a_grid() -> None:
+    """Asserts snapping rounds each coordinate to the nearest grid multiple.
+
+    Negative coordinates are included because rounding them is where a sign
+    mistake would show.
+    """
+
+    from binana._structure.point import Point
+
+    point = Point(1.26, 1.24, -1.26)
+    point.snap(0.5)
+
+    assert (point.x, point.y, point.z) == (1.5, 1.0, -1.5)
+
+
+def test_point_describes_itself() -> None:
+    """Asserts the description is the three coordinates, space separated."""
+
+    from binana._structure.point import Point
+
+    assert Point(1.5, -2.0, 0.0).description() == "1.5 -2.0 0.0"
+
+
+def test_point_writes_a_pdb_line() -> None:
+    """Asserts a point renders as a PDB record with its coordinates in place.
+
+    Coordinates are written to three decimals, and the columns matter because
+    anything reading the file back expects them where the format says they are.
+    """
+
+    from binana._structure.point import Point
+
+    line = Point(1.23456, -2.5, 0.0).create_pdb_line(7)
+
+    assert line.startswith("ATOM"), "The record does not begin with ATOM"
+    assert "7" in line[:11], "The atom serial is not in its columns"
+    assert "1.235" in line, "The x coordinate was not rounded to three decimals"
+    assert "-2.500" in line, "The y coordinate is missing or unpadded"
+    assert "0.000" in line, "The z coordinate is missing or unpadded"
+
+
+def test_unrecognized_parameters_are_reported() -> None:
+    """Asserts an unknown argument is collected rather than ignored.
+
+    BINANA keeps running after one, warning instead of stopping, so the warning
+    is the only thing standing between a user and a silently misspelled
+    parameter.
+    """
+
+    from binana._cli_params._get_params import CommandLineParameters
+
+    parameters = CommandLineParameters(
+        [
+            "run_binana.py",
+            "-receptor",
+            "receptor.pdb",
+            "-ligand",
+            "ligand.pdb",
+            "-bogus_flag",
+            "3",
+        ]
+    )
+
+    assert (
+        "-bogus_flag" in parameters.error
+    ), "An unrecognized parameter was not reported: " + repr(parameters.error)
+    assert (
+        parameters.params["receptor"] == "receptor.pdb"
+    ), "A valid parameter was lost alongside the unrecognized one"
+
+
+def test_recognized_parameters_leave_no_error() -> None:
+    """Asserts a correct command line reports nothing."""
+
+    from binana._cli_params._get_params import CommandLineParameters
+
+    parameters = CommandLineParameters(
+        ["run_binana.py", "-receptor", "receptor.pdb", "-ligand", "ligand.pdb"]
+    )
+
+    assert parameters.error.strip() == "", "A valid command line reported " + repr(
+        parameters.error
+    )
+
+
+def test_output_directory_gains_a_trailing_separator() -> None:
+    """Asserts the output directory ends in a separator.
+
+    Several writers build paths by concatenation rather than by joining, so a
+    missing separator would put files beside the directory instead of in it.
+    """
+
+    import os
+
+    from binana._cli_params._get_params import CommandLineParameters
+
+    parameters = CommandLineParameters(
+        [
+            "run_binana.py",
+            "-receptor",
+            "receptor.pdb",
+            "-ligand",
+            "ligand.pdb",
+            "-output_dir",
+            "out",
+        ]
+    )
+
+    assert parameters.params["output_dir"].endswith(
+        os.sep
+    ), "The output directory has no trailing separator: " + repr(
+        parameters.params["output_dir"]
+    )
+
+
+def test_numeric_parameters_are_numbers() -> None:
+    """Asserts cutoffs are parsed from strings into numbers.
+
+    They arrive as text from the command line and are compared against
+    distances, so a cutoff left as a string would compare wrongly rather than
+    fail outright.
+    """
+
+    from binana._cli_params._get_params import CommandLineParameters
+
+    parameters = CommandLineParameters(
+        [
+            "run_binana.py",
+            "-receptor",
+            "receptor.pdb",
+            "-ligand",
+            "ligand.pdb",
+            "-hydrogen_bond_dist_cutoff",
+            "3.0",
+        ]
+    )
+
+    cutoff = parameters.params["hydrogen_bond_dist_cutoff"]
+    assert isinstance(cutoff, float), "A cutoff was left as " + type(cutoff).__name__
+    assert abs(cutoff - 3.0) < 1e-9
+
+
+def test_missing_structures_are_refused() -> None:
+    """Asserts BINANA declines to proceed without both structures.
+
+    Without this it would analyze nothing and report an empty result, which
+    looks like a complex with no interactions.
+    """
+
+    from binana._cli_params._get_params import CommandLineParameters
+
+    assert not CommandLineParameters(["run_binana.py"]).okay_to_proceed()
+    assert not CommandLineParameters(
+        ["run_binana.py", "-receptor", "receptor.pdb"]
+    ).okay_to_proceed(), "A missing ligand was accepted"
+    assert not CommandLineParameters(
+        ["run_binana.py", "-ligand", "ligand.pdb"]
+    ).okay_to_proceed(), "A missing receptor was accepted"
+    assert CommandLineParameters(
+        ["run_binana.py", "-receptor", "receptor.pdb", "-ligand", "ligand.pdb"]
+    ).okay_to_proceed()
+
+
+def test_run_exits_without_structures(capsys: pytest.CaptureFixture) -> None:
+    """Asserts the entry point stops, with an explanation, given no structures.
+
+    Args:
+        capsys: pytest's captured output.
+    """
+
+    import binana
+
+    with pytest.raises(SystemExit):
+        binana.run(["run_binana.py"])
+
+    output = capsys.readouterr().out
+    assert (
+        "-receptor" in output and "-ligand" in output
+    ), "The error does not say which arguments are needed"
+
+
+def _hetatm(serial: int, name: str, x: float, element: str) -> str:
+    """Builds one HETATM record on the x axis, for bond-inference tests.
+
+    Args:
+        serial: The atom serial number.
+        name: The atom name.
+        x: The x coordinate, which sets the distance between atoms.
+        element: The element symbol, written into columns 77 and 78.
+
+    Returns:
+        An 80-column HETATM record.
+    """
+
+    return (
+        "HETATM"
+        + "%5d" % serial
+        + " "
+        + name.ljust(4)[:4]
+        + " LIG A 301    "
+        + "%8.3f%8.3f%8.3f" % (x, 0.0, 0.0)
+        + "  1.00  0.00"
+        + " " * 10
+        + element.rjust(2)
+    ).ljust(80)
+
+
+def _bonded_names(text: str) -> dict:
+    """Loads a structure and reports what each atom ended up bonded to.
+
+    Args:
+        text: The contents of a PDB file.
+
+    Returns:
+        A mapping from atom name to the names of its bonded neighbors, and to
+        the element the atom was read as.
+    """
+
+    import contextlib
+    import io
+
+    from binana._structure.mol import Mol
+
+    molecule = Mol()
+    with contextlib.redirect_stdout(io.StringIO()):
+        molecule.load_pdb_from_text(text)
+
+    result = {}
+    for index in molecule.all_atoms.keys():
+        atom = molecule.all_atoms[index]
+        result[atom.atom_name.strip()] = {
+            "element": atom.element,
+            "bonded": sorted(
+                molecule.all_atoms[other].atom_name.strip()
+                for other in atom.indecies_of_atoms_connecting
+            ),
+        }
+    return result
+
+
+def test_silicon_is_not_read_as_sulfur() -> None:
+    """Asserts a silicon atom is recognized as silicon.
+
+    Elements are read from the PDB element column, but a two-letter symbol is
+    only accepted if it appears in a known list. Silicon was once missing from
+    that list and so was read as sulfur, which also left mol.py's silicon bond
+    lengths unreachable.
+    """
+
+    atoms = _bonded_names(
+        "\n".join([_hetatm(1, "SI1", 0.0, "SI"), _hetatm(2, "CL1", 2.0, "CL")])
+        + "\nEND\n"
+    )
+
+    assert atoms["SI1"]["element"] == "SI", (
+        "Silicon was read as " + atoms["SI1"]["element"]
+    )
+    assert atoms["SI1"]["bonded"] == [
+        "CL1"
+    ], "A silicon-chlorine bond at 2.0 angstroms was not inferred"
+
+
+def test_phosphorus_bonds_are_inferred() -> None:
+    """Asserts phosphorus bonds come from its own tabulated lengths.
+
+    The element checks run in order, so the phosphorus entries are only
+    consulted for partners no earlier branch claims, which in practice means
+    the halogens.
+    """
+
+    atoms = _bonded_names(
+        "\n".join([_hetatm(1, "P1", 0.0, "P"), _hetatm(2, "F1", 1.40, "F")]) + "\nEND\n"
+    )
+
+    assert atoms["P1"]["element"] == "P"
+    assert atoms["P1"]["bonded"] == [
+        "F1"
+    ], "A phosphorus-fluorine bond at 1.40 angstroms was not inferred"
+
+
+def test_atoms_beyond_their_bond_length_are_not_bonded() -> None:
+    """Asserts the bond-length table is an upper bound, not a suggestion.
+
+    Without this the test above would pass even if every pair of atoms were
+    bonded to every other.
+    """
+
+    atoms = _bonded_names(
+        "\n".join([_hetatm(1, "P1", 0.0, "P"), _hetatm(2, "F1", 4.00, "F")]) + "\nEND\n"
+    )
+
+    assert atoms["P1"]["bonded"] == [], "Atoms 4 angstroms apart were treated as bonded"

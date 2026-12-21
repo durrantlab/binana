@@ -57,6 +57,12 @@ PDBQT. Five things are then verified.
   report zero energies and a count of -1. Without the PDBQT variant those two
   outputs would be present but inert, and nothing would exercise the format
   BINANA's own documentation prefers.
+- **The pieces off the analysis path.** `test_units.py` covers the Point
+  primitive and the argument-parsing branches that handle a mistake, against
+  exact expected values. The Transcrypt shims in `binana/_utils/shim.py` and
+  `binana/fs` are deliberately left out: they exist to reach a browser's
+  in-memory file system, are unreachable under CPython, and the transpile tests
+  cover the compiled form that uses them.
 - **Chemical plausibility.** `test_interaction_chemistry.py` asserts what
   BINANA is allowed to report, for every fixture and variant: a halogen bond
   needs a halogen, a metal coordination needs a metal and a donor atom, ring
@@ -204,6 +210,15 @@ rebuild them from and `build_fixtures.py` skips them. Each records its origin
 and the harness's own notes in `meta.json`. MANY_INTERACTIONS and
 MANY_INTERACTIONS_NOH are the same complex with and without hydrogens, which
 makes them the sharpest comparison in the suite for anything hydrogen-dependent.
+
+## Coverage
+
+`pytest tests --cov=binana --cov-report=term-missing:skip-covered` reports the
+Python library at about 93 percent. What remains uncovered is mostly either
+Transcrypt-only (the `__pragma__` blocks and the shims, which CPython never
+reaches) or `planrity` in `binana/_utils/_math_functions.py`, which nothing
+calls in either language. Coverage also understates the picture, since the
+transpile tests run compiled JavaScript that `coverage` cannot see.
 
 ## Adding or changing a complex
 

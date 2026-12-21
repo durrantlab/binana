@@ -1,0 +1,29 @@
+{
+  "ligand_chain": "E",
+  "ligand_residues": "AMME804 3PLE803 LEUE805",
+  "ligand_resname": "AMM",
+  "ligand_resseq": "804",
+  "pdb_id": "1Y3G",
+  "populated_categories": {
+    "raw": [
+      "activeSiteFlexibility",
+      "closeContacts",
+      "closestContacts",
+      "hydrogenBonds",
+      "hydrophobicContacts",
+      "ligandAtomTypes",
+      "ligandRotatableBonds",
+      "metalCoordinations"
+    ]
+  },
+  "protonated": false,
+  "source_url": "https://files.rcsb.org/download/1Y3G.pdb",
+  "tools": {
+    "dimorphite_dl": "1.2.5",
+    "python": "3.13.1",
+    "rdkit": "2024.09.2"
+  },
+  "trim_flank_residues": 5,
+  "trim_radius": 10.0,
+  "trim_radius_protonated": null
+}
