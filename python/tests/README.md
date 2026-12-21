@@ -67,6 +67,11 @@ PDBQT. Five things are then verified.
   `binana/fs` are deliberately left out: they exist to reach a browser's
   in-memory file system, are unreachable under CPython, and the transpile tests
   cover the compiled form that uses them.
+- **Reported problems.** `test_reported_problems.py` rebuilds the arrangement
+  behind each user report rather than relying on a fixture that happens to
+  contain it, so the coverage cannot drift if the set of complexes changes. It
+  covers the crash on duplicated atoms (issue 2) and the T-stacking distance,
+  the latter by placing two perpendicular rings a known distance apart.
 - **Chemical plausibility.** `test_interaction_chemistry.py` asserts what
   BINANA is allowed to report, for every fixture and variant: a halogen bond
   needs a halogen, a metal coordination needs a metal and a donor atom, ring
