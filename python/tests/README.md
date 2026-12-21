@@ -58,8 +58,12 @@ PDBQT. Five things are then verified.
   outputs would be present but inert, and nothing would exercise the format
   BINANA's own documentation prefers.
 - **The pieces off the analysis path.** `test_units.py` covers the Point
-  primitive and the argument-parsing branches that handle a mistake, against
-  exact expected values. The Transcrypt shims in `binana/_utils/shim.py` and
+  primitive, the geometry helpers, bond inference for phosphorus and silicon,
+  and the argument-parsing branches that handle a mistake, all against exact
+  expected values. The cross product and dihedral helpers were marked "never
+  tested" in the source; they are the basis of every plane normal and of
+  aromatic-ring perception, so they are checked against arrangements whose
+  answers are known by hand. The Transcrypt shims in `binana/_utils/shim.py` and
   `binana/fs` are deliberately left out: they exist to reach a browser's
   in-memory file system, are unreachable under CPython, and the transpile tests
   cover the compiled form that uses them.
@@ -214,10 +218,9 @@ makes them the sharpest comparison in the suite for anything hydrogen-dependent.
 ## Coverage
 
 `pytest tests --cov=binana --cov-report=term-missing:skip-covered` reports the
-Python library at about 93 percent. What remains uncovered is mostly either
-Transcrypt-only (the `__pragma__` blocks and the shims, which CPython never
-reaches) or `planrity` in `binana/_utils/_math_functions.py`, which nothing
-calls in either language. Coverage also understates the picture, since the
+Python library at about 93 percent. What remains uncovered is mostly
+Transcrypt-only: the `__pragma__` blocks and the shims, which CPython never
+reaches. Coverage also understates the picture, since the
 transpile tests run compiled JavaScript that `coverage` cannot see.
 
 ## Adding or changing a complex

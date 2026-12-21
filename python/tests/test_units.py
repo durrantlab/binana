@@ -347,3 +347,130 @@ def test_atoms_beyond_their_bond_length_are_not_bonded() -> None:
     )
 
     assert atoms["P1"]["bonded"] == [], "Atoms 4 angstroms apart were treated as bonded"
+
+
+def test_cross_product_follows_the_right_hand_rule() -> None:
+    """Asserts the cross product's direction, not just its magnitude.
+
+    The source marks this function as never tested. It underlies every plane
+    normal BINANA computes, so a sign error would tilt ring interactions
+    without obviously breaking anything.
+    """
+
+    from binana._structure.point import Point
+    from binana._utils import _math_functions as math_functions
+
+    result = math_functions.cross_product(Point(1.0, 0.0, 0.0), Point(0.0, 1.0, 0.0))
+
+    assert (result.x, result.y, result.z) == (
+        0.0,
+        0.0,
+        1.0,
+    ), "x cross y should point along positive z"
+
+    reversed_result = math_functions.cross_product(
+        Point(0.0, 1.0, 0.0), Point(1.0, 0.0, 0.0)
+    )
+    assert (reversed_result.x, reversed_result.y, reversed_result.z) == (
+        0.0,
+        0.0,
+        -1.0,
+    ), "Reversing the operands should reverse the result"
+
+
+def test_dihedral_angles_of_known_arrangements() -> None:
+    """Asserts dihedral angles against arrangements with known answers.
+
+    Also marked never tested in the source. Dihedrals decide whether a ring is
+    treated as planar, so this is the function the aromatic-ring perception
+    rests on.
+    """
+
+    import math as math_module
+
+    from binana._structure.point import Point
+    from binana._utils import _math_functions as math_functions
+
+    trans = math_functions.dihedral(
+        Point(1.0, 1.0, 0.0),
+        Point(0.0, 1.0, 0.0),
+        Point(0.0, 0.0, 0.0),
+        Point(-1.0, 0.0, 0.0),
+    )
+    assert (
+        abs(abs(math_module.degrees(trans)) - 180.0) < 1e-6
+    ), "A trans arrangement should measure 180 degrees"
+
+    perpendicular = math_functions.dihedral(
+        Point(1.0, 1.0, 0.0),
+        Point(0.0, 1.0, 0.0),
+        Point(0.0, 0.0, 0.0),
+        Point(0.0, 0.0, -1.0),
+    )
+    assert (
+        abs(abs(math_module.degrees(perpendicular)) - 90.0) < 1e-6
+    ), "A quarter turn should measure 90 degrees"
+
+
+def test_angles_between_points_and_through_a_vertex() -> None:
+    """Asserts both angle helpers on a right angle.
+
+    One takes two vectors from the origin and the other three connected atoms,
+    and confusing them would be easy and quiet.
+    """
+
+    import math as math_module
+
+    from binana._structure.point import Point
+    from binana._utils import _math_functions as math_functions
+
+    between = math_functions.angle_between_points(
+        Point(1.0, 0.0, 0.0), Point(0.0, 1.0, 0.0)
+    )
+    assert abs(math_module.degrees(between) - 90.0) < 1e-6
+
+    through = math_functions.angle_between_three_points(
+        Point(1.0, 0.0, 0.0), Point(0.0, 0.0, 0.0), Point(0.0, 1.0, 0.0)
+    )
+    assert (
+        abs(math_module.degrees(through) - 90.0) < 1e-6
+    ), "Three atoms meeting at a right angle should measure 90 degrees"
+
+    straight = math_functions.angle_between_three_points(
+        Point(1.0, 0.0, 0.0), Point(0.0, 0.0, 0.0), Point(-1.0, 0.0, 0.0)
+    )
+    assert abs(math_module.degrees(straight) - 180.0) < 1e-6
+
+
+def test_vector_helpers() -> None:
+    """Asserts subtraction, scaling, normalizing, and projection onto a plane."""
+
+    from binana._structure.point import Point
+    from binana._utils import _math_functions as math_functions
+
+    difference = math_functions.vector_subtraction(
+        Point(3.0, 5.0, 7.0), Point(1.0, 2.0, 3.0)
+    )
+    assert (difference.x, difference.y, difference.z) == (2.0, 3.0, 4.0)
+
+    scaled = math_functions.vector_scalar_multiply(Point(1.0, -2.0, 3.0), 2.0)
+    assert (scaled.x, scaled.y, scaled.z) == (2.0, -4.0, 6.0)
+
+    assert (
+        math_functions.dot_product(Point(1.0, 2.0, 3.0), Point(4.0, 5.0, 6.0)) == 32.0
+    )
+
+    normalized = math_functions.return_normalized_vector(Point(3.0, 4.0, 0.0))
+    assert (
+        abs(normalized.magnitude() - 1.0) < 1e-9
+    ), "A normalized vector should have unit length"
+
+    # The plane z = 0, given as its coefficients.
+    projected = math_functions.project_point_onto_plane(
+        Point(2.0, -3.0, 5.0), [0.0, 0.0, 1.0, 0.0]
+    )
+    assert (projected.x, projected.y, projected.z) == (
+        2.0,
+        -3.0,
+        0.0,
+    ), "Projection onto z = 0 should drop only the z coordinate"
