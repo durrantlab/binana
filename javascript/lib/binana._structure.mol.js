@@ -347,6 +347,11 @@ export var Mol =  __class__ ('Mol', [object], {
 	});},
 	get create_bond_by_distance_between_two_atoms () {return __get__ (this, function (self, atom1, atom2) {
 		var dist = distance (atom1.coordinates, atom2.coordinates);
+		if (dist < 0.1) {
+			self.printout (((('WARNING: Atoms "' + atom1.string_id ()) + '" and "') + atom2.string_id ()) + '" occupy the same position. Not bonding them to each other.');
+			print ('');
+			return ;
+		}
 		if (dist < self.bond_length (atom1.element, atom2.element) * 1.2) {
 			atom1.add_neighbor_atom_index (atom2.all_atoms_index);
 			atom2.add_neighbor_atom_index (atom1.all_atoms_index);

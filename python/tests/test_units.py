@@ -474,3 +474,36 @@ def test_vector_helpers() -> None:
         -3.0,
         0.0,
     ), "Projection onto z = 0 should drop only the z coordinate"
+
+
+def test_coincident_atoms_do_not_crash_the_loader() -> None:
+    """Asserts a structure with two atoms in the same place still loads.
+
+    Reported as issue 2: loading such a file raised ZeroDivisionError from deep
+    inside the geometry helpers, because the two atoms were bonded at zero
+    distance and the angle measured through them normalized a zero-length
+    vector. Duplicated atoms appear in biological-assembly files and in hand
+    edited inputs, so refusing to bond them is better than crashing.
+    """
+
+    atoms = _bonded_names(
+        "\n".join(
+            [
+                _hetatm(1, "N1", 0.0, "N"),
+                _hetatm(2, "C1", 0.0, "C"),
+                _hetatm(3, "C2", 1.47, "C"),
+            ]
+        )
+        + "\nEND\n"
+    )
+
+    assert atoms["N1"]["bonded"] == ["C2"], (
+        "The nitrogen should bond only to the atom that is not on top of it, "
+        "but bonded to " + str(atoms["N1"]["bonded"])
+    )
+    # The duplicate is a genuine 1.47 angstroms from C2, so that bond stands;
+    # only the zero-length one between the coincident pair is refused.
+    assert atoms["C1"]["bonded"] == ["C2"], (
+        "The duplicated atom should keep its real bond but not gain one to the "
+        "atom it sits on, yet bonded to " + str(atoms["C1"]["bonded"])
+    )

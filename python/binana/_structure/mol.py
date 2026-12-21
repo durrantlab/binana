@@ -514,6 +514,22 @@ class Mol:
 
     def create_bond_by_distance_between_two_atoms(self, atom1, atom2):
         dist = distance(atom1.coordinates, atom2.coordinates)
+
+        if dist < 0.1:
+            # Two atoms this close occupy the same position, so one is a
+            # duplicate or a modeling error rather than a bonded partner.
+            # Bonding them would leave a zero-length vector for any angle
+            # measured through them, which cannot be normalized.
+            self.printout(
+                'WARNING: Atoms "'
+                + atom1.string_id()
+                + '" and "'
+                + atom2.string_id()
+                + '" occupy the same position. Not bonding them to each other.'
+            )
+            print("")
+            return
+
         if dist < self.bond_length(atom1.element, atom2.element) * 1.2:
             # atom1.add_neighbor_atom_index(atom_index2)
             # atom2.add_neighbor_atom_index(atom_index1)
