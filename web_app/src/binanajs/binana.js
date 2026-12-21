@@ -31,6 +31,7 @@ export var run = function (args) {
 	}
 	var cmd_params = _get_params.CommandLineParameters (args);
 	if (cmd_params.params ['test']) {
+		print ('The -test option has been removed. Run the test suite with:\n    cd python && pytest tests\nSee python/tests/README.md for details.\n');
 		return ;
 	}
 	else if (cmd_params.okay_to_proceed () == false) {
