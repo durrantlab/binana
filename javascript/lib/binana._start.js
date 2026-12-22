@@ -193,6 +193,7 @@ export var _get_all_interactions = function (parameters) {
     parameters.params["salt_bridge_dist_cutoff"],
     parameters.params["metal_coordination_dist_cutoff"],
     pi_padding,
+    parameters.params["hydrogens_optimized"],
   );
   _write_main(
     parameters,

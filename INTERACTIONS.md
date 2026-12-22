@@ -101,20 +101,38 @@ within `hydrogen_bond_dist_cutoff` angstroms of the hydrogen-bond acceptor, and
 the angle formed between the donor, the hydrogen atom, and the acceptor is no
 greater than `hydrogen_halogen_bond_angle_cutoff` degrees.
 
-The description above assumes both input files carry hydrogen atoms. When
-either one does not, BINANA cannot measure that angle, so it infers donors and
-acceptors from heavy atoms alone and reports no angle at all. Oxygen, nitrogen,
-and sulfur remain acceptors. Protein donors are recognized by residue and atom
-name. For other residues, an oxygen or sulfur bound to a single sp3 carbon is
-treated as a hydroxyl or thiol donor, an isolated oxygen as a water, and a
-nitrogen as a donor unless it is a quaternary amine or an sp2 nitrogen already
-bound to three heavy atoms. Because that inference is liberal, the candidate
-bonds are then pruned: each donor keeps only as many as it has room for
-hydrogens, favoring the ones whose donor-acceptor directions sit nearest the
-angles its hybridization implies. The two modes therefore need not report the
-same bonds for the same complex, and adding hydrogens to both files gives the
-more reliable answer. A file pair in which only one molecule has hydrogens is
-handled by this hydrogen-free path for both.
+That angle is only meaningful where something fixes the hydrogen's direction.
+An amide or ring NH is held in place by the heavy atoms around it, but a
+hydroxyl, thiol, ammonium, or water hydrogen turns about a single bond, and a
+tool that adds hydrogens to an isolated molecule picks one of those
+orientations arbitrarily. By default, BINANA therefore applies the angle cutoff
+only to the donors whose hydrogens the heavy atoms fix. The others it judges on
+heavy-atom geometry alone, by the route described below, while still requiring
+a hydrogen to be present before treating the group as a donor. Set
+`hydrogens_optimized` to `true` if the hydrogens were optimized in the context
+of the complex, by minimization or a hydrogen-bond network optimizer: every
+donor is then held to the measured angle. The angle appears in the output
+either way, since it is a real measurement of where the hydrogen was placed, so
+a bond from a rotatable donor can exceed the cutoff. Setting
+`hydrogens_optimized` on structures without any hydrogen atoms is an error
+rather than a no-op.
+
+When a molecule carries no hydrogens at all, BINANA cannot measure the angle
+for any of its donors, so it infers donors and acceptors from heavy atoms alone
+and reports no angle. Oxygen, nitrogen, and sulfur remain acceptors. Protein
+donors are recognized by residue and atom name. For other residues, an oxygen
+or sulfur bound to a single sp3 carbon is treated as a hydroxyl or thiol donor,
+an isolated oxygen as a water, and a nitrogen as a donor unless it is a
+quaternary amine or an sp2 nitrogen already bound to three heavy atoms. Because
+that inference is liberal, the candidate bonds are then pruned: each donor
+keeps only as many as it can carry hydrogens, favoring the ones whose
+donor-acceptor directions sit nearest the angles its hybridization implies.
+This is also the pruning that a rotatable donor goes through when hydrogens are
+present, the difference being that the number of hydrogens is then known rather
+than inferred. The two routes need not report the same bonds for the same
+complex, and adding hydrogens to both files gives the more reliable answer.
+Each molecule of a pair in which only one carries hydrogens is judged on its
+own terms.
 
 BINANA tallies the number of hydrogen bonds according to the secondary structure
 of the receptor atom, the side-chain/backbone status of the receptor atom, and
@@ -269,6 +287,7 @@ AutoDockTools scripts used to generate the input PDBQT files.
 | hydrophobic_dist_cutoff             | 4.0 Å  | Carbon-carbon distance cutoff for hydrophobics interactions.
 | hydrogen_bond_dist_cutoff           | 4.0 Å  | Donor/acceptor distance cutoff for hydrogen bonds.
 | hydrogen_halogen_bond_angle_cutoff  | 40.0°  | Donor-hydrogen-acceptor or donor-halogen-acceptor angle cutoff, in degrees, for hydrogen and halogen bonds.
+| hydrogens_optimized                 | false  | Whether the hydrogen atoms were optimized in the context of the complex. When false, donors whose hydrogen direction turns about a single bond, such as hydroxyls, are judged on heavy-atom geometry rather than on the measured angle.
 | halogen_bond_dist_cutoff            | 5.5 Å  | Donor/acceptor distance cutoff for halogen bonds.
 | salt_bridge_dist_cutoff             | 5.5 Å  | Charged-moiety/charged-moiety distance cutoff for salt-bridge interactions.
 | pi_padding_dist                     | 0.75 Å | Aromatic-ring padding. For the purpose of detecting interactions, this value is added to a given atomatic ring's actual radius.

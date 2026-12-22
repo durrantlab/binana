@@ -27,6 +27,15 @@ HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF = 40.0
 """float: Donor-hydrogen-acceptor or donor-halogen-acceptor angle cutoff, in
 degrees, for hydrogen and halogen bonds."""
 
+HYDROGENS_OPTIMIZED = False
+"""boolean: Whether the hydrogen atoms of the input structures were optimized
+in the context of the complex, by minimization or a hydrogen-bond network
+optimizer. When they were not, the orientation a tool gave a rotatable donor
+such as a hydroxyl is arbitrary, so BINANA does not require its hydrogen to
+point at the acceptor and judges that donor on heavy-atom geometry instead.
+Donors whose hydrogens the heavy atoms fix, such as a backbone amide, always
+require the measured angle."""
+
 HALOGEN_BOND_DIST_CUTOFF = 5.5
 """float: Donor/acceptor distance cutoff for halogen bonds."""
 

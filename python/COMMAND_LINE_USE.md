@@ -99,12 +99,25 @@ also be specified: `-close_contacts_dist1_cutoff` `-close_contacts_dist2_cutoff`
 `-pi_stacking_angle_tolerance` `-T_stacking_angle_tolerance`
 `-T_stacking_closest_dist_cutoff` `-cation_pi_dist_cutoff`
 `-salt_bridge_dist_cutoff` `-metal_coordination_dist_cutoff`
+`-hydrogens_optimized`
 
 For example, if you want to tell BINANA to detect only hydrogen bonds where the
 donor and acceptor are less than 3.0 angstroms distant, run:
 
 ```bash
 python3 run_binana.py -receptor /path/to/receptor.pdbqt -ligand /path/to/ligand.pdbqt -hydrogen_bond_dist_cutoff 3.0
+```
+
+The `-hydrogens_optimized` tag takes `true` or `false` rather than a number. By
+default BINANA requires a hydrogen bond's donor-hydrogen-acceptor angle to meet
+`-hydrogen_halogen_bond_angle_cutoff` only for donors whose hydrogens the
+surrounding heavy atoms hold in place, because the orientation a hydroxyl or
+similar rotatable group received from a tool that protonated the molecule in
+isolation says nothing about the complex. If you optimized the hydrogens in the
+complex, say so, and every donor will be held to the measured angle:
+
+```bash
+python3 run_binana.py -receptor /path/to/receptor.pdbqt -ligand /path/to/ligand.pdbqt -hydrogens_optimized true
 ```
 
 What follows is a detailed description of the BINANA algorithm and a further

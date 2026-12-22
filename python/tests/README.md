@@ -108,6 +108,25 @@ PDBQT. Five things are then verified.
   the sp2 ideal angle rather than discarded. The rings are built by hand, with
   the angle each assertion needs, since the measured angle is what matters
   rather than any particular ligand.
+- **Hydrogen direction.** `test_hydrogen_bond_direction.py` covers which
+  hydrogen-bond donors have to point their hydrogen at the acceptor. A donor
+  whose hydrogens the surrounding heavy atoms hold in place, such as an amide or
+  ring NH, always does; a hydroxyl, thiol, ammonium, or water hydrogen turns
+  about a single bond, so it is judged on heavy-atom geometry unless
+  `hydrogens_optimized` says the orientations were optimized in the complex.
+  These pin the verdict for each kind of protein donor, by name, and for a
+  ligand hydroxyl, amide nitrogen, aromatic nitrogen, and water, by
+  connectivity. A serine and an asparagine placed against a bare carbonyl
+  acceptor then pin the behavior that follows: the serine keeps its bond either
+  way its hydroxyl points and loses it under `hydrogens_optimized`, the
+  asparagine loses its bond whichever option is set, and the measured angle is
+  reported even where it did not decide the bond. A lysine with three hydrogens
+  checks that the one nearest linear is the one reported. Two further cases pin
+  how a measured angle still ranks where it does not decide: of the two
+  directions a pair of mutual donors offers, the one whose hydrogen is fixed and
+  whose angle passed is credited, and a hydroxyl with two acceptors and one
+  hydrogen keeps the acceptor its hydrogen points at rather than the one its
+  heavy-atom frame scores better.
 - **Ring perception.** `test_ring_perception.py` checks which rings of a
   non-protein molecule are perceived as aromatic, on fused and bridged systems.
   Hand-built naphthalene, indole, tetralin, and norbornane, all without

@@ -167,6 +167,13 @@ export var _protein_hydro_bond_donors = [
   [["TRP"], ["NE1"]],
   [["CYS"], ["SG"]],
 ];
+export var _protein_rotatable_hydro_bond_donors = [
+  [_alternate_protein_resname["LYS"], ["NZ"]],
+  [["SER"], ["OG"]],
+  [["THR"], ["OG1"]],
+  [["TYR"], ["OH"]],
+  [["CYS"], ["SG"]],
+];
 export var protein_resnames = [
   "ALA",
   "ARG",

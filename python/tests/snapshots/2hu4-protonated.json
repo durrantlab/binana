@@ -9833,6 +9833,37 @@
     {
       "ligandAtoms": [
         {
+          "atomIndex": 3,
+          "atomName": "O1B",
+          "chain": "A",
+          "resID": 800,
+          "resName": "G39"
+        }
+      ],
+      "metrics": {
+        "angle": 158.07279332461172,
+        "distance": 3.8424186393468434
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 4762,
+          "atomName": "OH",
+          "chain": "A",
+          "resID": 406,
+          "resName": "TYR"
+        },
+        {
+          "atomIndex": 4771,
+          "atomName": "HH",
+          "chain": "A",
+          "resID": 406,
+          "resName": "TYR"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
           "atomIndex": 20,
           "atomName": "N4",
           "chain": "A",

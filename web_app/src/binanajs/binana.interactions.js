@@ -160,6 +160,7 @@ import {
   CLOSE_CONTACTS_DIST2_CUTOFF,
   ELECTROSTATIC_DIST_CUTOFF,
   HALOGEN_BOND_DIST_CUTOFF,
+  HYDROGENS_OPTIMIZED,
   HYDROGEN_BOND_DIST_CUTOFF,
   HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
   HYDROPHOBIC_DIST_CUTOFF,
@@ -179,6 +180,7 @@ export {
   CLOSE_CONTACTS_DIST2_CUTOFF,
   ELECTROSTATIC_DIST_CUTOFF,
   HALOGEN_BOND_DIST_CUTOFF,
+  HYDROGENS_OPTIMIZED,
   HYDROGEN_BOND_DIST_CUTOFF,
   HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
   HYDROPHOBIC_DIST_CUTOFF,
@@ -309,6 +311,7 @@ export var get_hydrogen_bonds = function (
   receptor,
   dist_cutoff,
   angle_cutoff,
+  hydrogens_optimized,
 ) {
   if (
     typeof dist_cutoff == "undefined" ||
@@ -322,16 +325,28 @@ export var get_hydrogen_bonds = function (
   ) {
     var angle_cutoff = null;
   }
+  if (
+    typeof hydrogens_optimized == "undefined" ||
+    (hydrogens_optimized != null &&
+      hydrogens_optimized.hasOwnProperty("__kwargtrans__"))
+  ) {
+    var hydrogens_optimized = null;
+  }
   var dist_cutoff = _set_default(dist_cutoff, HYDROGEN_BOND_DIST_CUTOFF);
   var angle_cutoff = _set_default(
     angle_cutoff,
     HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
+  );
+  var hydrogens_optimized = _set_default(
+    hydrogens_optimized,
+    HYDROGENS_OPTIMIZED,
   );
   return _hydrogen_halogen_bonds.get_hydrogen_bonds(
     ligand,
     receptor,
     dist_cutoff,
     angle_cutoff,
+    hydrogens_optimized,
   );
 };
 export var get_halogen_bonds = function (
@@ -447,6 +462,7 @@ export var get_all_interactions = function (
   salt_bridge_dist_cutoff,
   metal_coordination_dist_cutoff,
   pi_padding,
+  hydrogens_optimized,
 ) {
   if (
     typeof closest_dist_cutoff == "undefined" ||
@@ -559,6 +575,13 @@ export var get_all_interactions = function (
   ) {
     var pi_padding = null;
   }
+  if (
+    typeof hydrogens_optimized == "undefined" ||
+    (hydrogens_optimized != null &&
+      hydrogens_optimized.hasOwnProperty("__kwargtrans__"))
+  ) {
+    var hydrogens_optimized = null;
+  }
   var closest_dist_cutoff = _set_default(
     closest_dist_cutoff,
     CLOSE_CONTACTS_DIST1_CUTOFF,
@@ -616,6 +639,10 @@ export var get_all_interactions = function (
     SALT_BRIDGE_DIST_CUTOFF,
   );
   var pi_padding = _set_default(pi_padding, PI_PADDING_DIST);
+  var hydrogens_optimized = _set_default(
+    hydrogens_optimized,
+    HYDROGENS_OPTIMIZED,
+  );
   var closest = get_closest(ligand, receptor, closest_dist_cutoff);
   var close = get_close(ligand, receptor, close_dist_cutoff);
   var electrostatic_energies = get_electrostatic_energies(
@@ -638,6 +665,7 @@ export var get_all_interactions = function (
     receptor,
     hydrogen_bond_dist_cutoff,
     hydrogen_halogen_bond_angle_cutoff,
+    hydrogens_optimized,
   );
   var halogen_bonds = get_halogen_bonds(
     ligand,

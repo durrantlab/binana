@@ -39,6 +39,20 @@ _protein_hydro_bond_donors = [
     [["CYS"], ["SG"]],
 ]
 
+# The subset of the donors above whose hydrogen direction is set by a
+# rotatable bond rather than by the heavy atoms around it. A hydroxyl or thiol
+# hydrogen turns about its single bond, and a lysine ammonium about CE-NZ, so
+# where such a hydrogen was placed carries no information unless it was
+# optimized in the context of the complex. Every other protein donor is planar
+# or has two heavy neighbors, which fixes its hydrogens.
+_protein_rotatable_hydro_bond_donors = [
+    [_alternate_protein_resname["LYS"], ["NZ"]],
+    [["SER"], ["OG"]],
+    [["THR"], ["OG1"]],
+    [["TYR"], ["OH"]],
+    [["CYS"], ["SG"]],
+]
+
 protein_resnames = [
     "ALA",
     "ARG",

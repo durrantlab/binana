@@ -19,6 +19,7 @@ from binana._structure.consts import (
     _max_donor_X_dist,
     _alternate_protein_resname,
     _protein_hydro_bond_donors,
+    _protein_rotatable_hydro_bond_donors,
     protein_resnames,
     _required_protein_atom_names,
 )
@@ -859,6 +860,59 @@ class Mol:
         else:
             # Hydrogen bond and hydrogens not specified (so guess).
             return self._categorize_hydro_bond_donor_accep_no_hydros(atom)
+
+    def donor_direction_is_rotatable(self, atom):
+        """Reports whether a donor's hydrogen direction turns about a single
+        bond rather than being fixed by the heavy atoms around it.
+
+        Hydrogen-bond detection normally requires the donor-hydrogen-acceptor
+        angle to be near linear, which treats the hydrogen's position as
+        evidence. For a hydroxyl, thiol, ammonium, or water hydrogen it is
+        not: the hydrogen turns freely, and tools that add hydrogens to an
+        isolated molecule pick an orientation arbitrarily. Such donors are
+        better judged on heavy-atom geometry alone, unless the caller says the
+        hydrogens were optimized in the context of the complex.
+
+        Args:
+            atom (binana._structure.atom.Atom): The donor heavy atom, not its
+                hydrogen.
+
+        Returns:
+            boolean: True if the hydrogen's direction turns about a single
+            bond, False if the heavy atoms determine it.
+        """
+
+        resname = atom.residue.strip()
+        if resname in protein_resnames:
+            # Bonds are never built for protein atoms, so these are identified
+            # by name rather than by connectivity.
+            atom_name = atom.atom_name.strip()
+            return any(
+                resname in resnames and atom_name in atom_names
+                for resnames, atom_names in _protein_rotatable_hydro_bond_donors
+            )
+
+        if atom.number_of_neighbors() == 0:
+            self.create_bond_by_distance(atom)
+
+        heavy_neighbors = self.connected_heavy_atoms(atom.all_atoms_index)
+        if len(heavy_neighbors) > 1:
+            # Two heavy neighbors leave the hydrogen no bond to turn about.
+            # Water, with none, turns in every direction.
+            return False
+
+        if atom.element == "O" or atom.element == "S":
+            return True
+
+        if atom.element == "N":
+            # An amide or aromatic nitrogen is planar, so its hydrogens are
+            # fixed even with a single heavy neighbor. has_sp3_geometry already
+            # treats a ring atom as sp2, and the amide test covers the rest.
+            if not atom.has_sp3_geometry(self):
+                return False
+            return not self.nitrogen_in_amide_like_group(atom.all_atoms_index)
+
+        return False
 
     # Functions to identify charged groups
     # ====================================

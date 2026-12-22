@@ -7,6 +7,7 @@ from binana.interactions.default_params import (
     HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
     HYDROGEN_BOND_DIST_CUTOFF,
     HALOGEN_BOND_DIST_CUTOFF,
+    HYDROGENS_OPTIMIZED,
 )
 import binana
 from binana.load_ligand_receptor import _get_ligand_receptor_dists
@@ -175,10 +176,16 @@ def _select_acceptor(lig, recep, lig_donor_or_accept):
 
 
 def _remove_extra_noh_hydrogen_bonds(
-    ligand, receptor, acceptor_donor_atoms, bonds_organized_by_donor
+    ligand,
+    receptor,
+    acceptor_donor_atoms,
+    bonds_organized_by_donor,
+    donor_keys,
+    angle_cutoff,
 ):
-    # This only used if no hydrogens specified.
-    for donor_key in bonds_organized_by_donor.keys():
+    # Used for the donors whose hydrogen direction is undetermined: every donor
+    # when hydrogens are absent, and the rotatable ones otherwise.
+    for donor_key in donor_keys.keys():
         bond_infos = bonds_organized_by_donor[donor_key]
         donor_atom = acceptor_donor_atoms[donor_key]
         donor_coor = donor_atom.coordinates
@@ -190,15 +197,15 @@ def _remove_extra_noh_hydrogen_bonds(
             donor_mol.create_bond_by_distance(donor_atom)
 
         # Everything below reasons about the donor's heavy-atom frame: how many
-        # hydrogens could still fit on it, and where an acceptor would have to
-        # sit relative to its heavy neighbors. Hydrogens must therefore be left
-        # out of the neighbor count and the neighbor coordinates. This matters
-        # when only one of the two input molecules carries hydrogens, since
-        # then the angle check is skipped for both and this pruning runs over
-        # donors that do have their hydrogens: counting those hydrogens as
-        # heavy neighbors drove the budget to zero and put the hydrogen itself
-        # in the list of directions the acceptor had to avoid, so essentially
-        # every bond donated by the protonated molecule was discarded.
+        # hydrogens it can carry, and where an acceptor would have to sit
+        # relative to its heavy neighbors. Hydrogens must therefore be left out
+        # of the neighbor count and the neighbor coordinates. This matters
+        # whenever the donor molecule carries hydrogens, which happens for a
+        # rotatable donor and for either molecule of a mixed pair: counting
+        # those hydrogens as heavy neighbors drove the budget to zero and put
+        # the hydrogen itself in the list of directions the acceptor had to
+        # avoid, so essentially every bond donated by the protonated molecule
+        # was discarded.
         heavy_neighbor_indices = donor_mol.connected_heavy_atoms(
             donor_atom.all_atoms_index
         )
@@ -221,12 +228,20 @@ def _remove_extra_noh_hydrogen_bonds(
             donor_mol.all_atoms[i].coordinates for i in heavy_neighbor_indices
         ]
 
-        max_hydrogen_atoms = 0
-        if donor_atom.element in ["O", "S"]:
-            max_hydrogen_atoms = 2 - num_neighbors
-        if donor_atom.element == "N":
-            # Note using 3 here, not 4 (neutral).
-            max_hydrogen_atoms = 3 - num_neighbors
+        if donor_mol.has_hydrogens:
+            # The hydrogens are present and only their direction is in doubt,
+            # so how many of them there are is known exactly rather than
+            # inferred from the element's valence.
+            max_hydrogen_atoms = len(
+                donor_mol.connected_atoms_of_element(donor_atom.all_atoms_index, "H")
+            )
+        else:
+            max_hydrogen_atoms = 0
+            if donor_atom.element in ["O", "S"]:
+                max_hydrogen_atoms = 2 - num_neighbors
+            if donor_atom.element == "N":
+                # Note using 3 here, not 4 (neutral).
+                max_hydrogen_atoms = 3 - num_neighbors
 
         if max_hydrogen_atoms < 0:
             # An over-bonded donor (more heavy neighbors than the element can
@@ -329,15 +344,42 @@ def _remove_extra_noh_hydrogen_bonds(
             sbinf for sbinf in scores_and_bond_infs if sbinf[0] < 10000
         ]
 
-        scores_and_bond_infs = sorted(scores_and_bond_infs, key=lambda i: i[0])
-        scores_and_bond_infs = scores_and_bond_infs[:max_hydrogen_atoms]
+        # Where a donor has fewer hydrogens than candidate bonds, the ones its
+        # hydrogens are actually pointing at are kept first. The direction is
+        # not trusted enough to reject a bond here, which is the whole reason
+        # this donor is being judged on its heavy-atom frame, but it is still
+        # the only evidence available about which of several acceptors the
+        # hydrogen is turned toward, and the frame score cannot tell them
+        # apart. Without this, a donor could drop a bond at 2.5 angstroms and
+        # 25 degrees in favor of one at 3.5 angstroms and 55 degrees.
+        pointed_at = []
+        rest = []
+        for sbinf in scores_and_bond_infs:
+            angle = sbinf[1][6]
+            if angle is not None and angle <= angle_cutoff:
+                pointed_at.append(sbinf)
+            else:
+                rest.append(sbinf)
+
+        # Appended rather than concatenated with +, which Transcrypt renders as
+        # JavaScript's + on two arrays, giving a string.
+        ranked = sorted(pointed_at, key=lambda i: i[0])
+        for sbinf in sorted(rest, key=lambda i: i[0]):
+            ranked.append(sbinf)
+
+        scores_and_bond_infs = ranked[:max_hydrogen_atoms]
 
         # Update, but remove score
         bonds_organized_by_donor[donor_key] = [s[1] for s in scores_and_bond_infs]
 
 
 def _get_hydrogen_or_halogen_bonds(
-    ligand, receptor, dist_cutoff=None, angle_cutoff=None, hydrogen_bond=True
+    ligand,
+    receptor,
+    dist_cutoff=None,
+    angle_cutoff=None,
+    hydrogen_bond=True,
+    hydrogens_optimized=None,
 ):
     """Identifies and counts the number of hydrogen or halogen bonds between
     the protein and ligand. Output is formatted like this::
@@ -364,11 +406,19 @@ def _get_hydrogen_or_halogen_bonds(
             HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF.
         hydrogen_bond (boolean, optional): If True, calculates hydrogen bonds.
             Otherwise, calculates halogen bonds. Defaults to True.
+        hydrogens_optimized (boolean, optional): Whether the hydrogen atoms
+            were optimized in the context of the complex, so that the
+            orientation of a rotatable donor such as a hydroxyl is meaningful.
+            Defaults to HYDROGENS_OPTIMIZED. Ignored for halogen bonds.
 
     Returns:
         dict: Contains the atom tallies ("counts"), a binana._structure.mol.Mol
         object with the participating atoms ("mol"), and the labels to use in
         the log file ("labels").
+
+    Raises:
+        Exception: If hydrogens_optimized is True but neither molecule has
+            hydrogen atoms, so there is nothing for it to act on.
     """
 
     hbonds = {}
@@ -380,9 +430,20 @@ def _get_hydrogen_or_halogen_bonds(
         HYDROGEN_BOND_DIST_CUTOFF if hydrogen_bond else HALOGEN_BOND_DIST_CUTOFF,
     )
     angle_cutoff = _set_default(angle_cutoff, HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF)
+    hydrogens_optimized = _set_default(hydrogens_optimized, HYDROGENS_OPTIMIZED)
 
-    # Check if hydrogen atoms added.
-    lig_and_recep_have_hydrogens = ligand.has_hydrogens and receptor.has_hydrogens
+    if (
+        hydrogen_bond
+        and hydrogens_optimized
+        and not ligand.has_hydrogens
+        and not receptor.has_hydrogens
+    ):
+        raise Exception(
+            "The hydrogens_optimized option says the hydrogen atoms were "
+            + "optimized in the context of the complex, but neither the "
+            + "ligand nor the receptor has any hydrogen atoms. Add hydrogen "
+            + "atoms, or leave the option off."
+        )
 
     # Get all donor-acceptor pairs that are near each other.
     close_donors_acceptors = _get_potential_donors_acceptors(
@@ -391,6 +452,11 @@ def _get_hydrogen_or_halogen_bonds(
 
     acceptor_donor_atoms = {}
     bonds_organized_by_donor = {}
+
+    # The donors whose hydrogen direction is undetermined, so that heavy-atom
+    # geometry decides their bonds below. Used as a set; Transcrypt's set is
+    # avoided elsewhere in the library for the same reason.
+    frame_check_donor_keys = {}
     idx = 0
 
     # Go through those pairs and find ones with complementary receptor/ligand
@@ -403,6 +469,13 @@ def _get_hydrogen_or_halogen_bonds(
         )
 
         combos = _product(lig_atm_hbond_infs, recep_atm_hbond_infs)
+
+        # One pair of heavy atoms yields at most one bond, but it can yield
+        # several candidates: one per hydrogen on the donor, and one per
+        # direction when both atoms can donate and accept. They are gathered
+        # first so that an unenforced candidate can be reported with the
+        # hydrogen closest to linear rather than whichever came first.
+        candidates = []
         for lig_atm_hbond_inf, recep_atm_hbond_inf in combos:
             lig_donor_or_accept, lig_center_atom = lig_atm_hbond_inf
             recep_donor_or_accept, accept_center_atom = recep_atm_hbond_inf
@@ -416,16 +489,29 @@ def _get_hydrogen_or_halogen_bonds(
                 if lig_donor_or_accept == "DONOR"
                 else accept_center_atom
             )
-            # center_atom_key = center_atom.string_id()
 
-            # print(hydrogen_bond, center_atom.element)
+            donor_atom = (
+                receptor_atom if lig_donor_or_accept == "ACCEPTOR" else ligand_atom
+            )
+            donor_mol = receptor if lig_donor_or_accept == "ACCEPTOR" else ligand
 
-            # Now that you've got the atoms, check the angles if appropriate.
+            # The center atom is a hydrogen only if the donor's own molecule
+            # carries hydrogens; otherwise it is the donor heavy atom itself,
+            # and no angle through it means anything. Asking the donor's
+            # molecule rather than both of them is what lets a mixed pair, one
+            # molecule protonated and the other not, be judged correctly on
+            # each side.
+            center_atom_is_hydrogen = donor_mol.has_hydrogens or not hydrogen_bond
+
+            # Whether that hydrogen's measured direction decides the bond. A
+            # halogen bond always turns on it, since the halogen's position is
+            # fixed by the structure.
+            enforce_angle = center_atom_is_hydrogen
+            if enforce_angle and hydrogen_bond and not hydrogens_optimized:
+                enforce_angle = not donor_mol.donor_direction_is_rotatable(donor_atom)
+
             angle = None
-            if lig_and_recep_have_hydrogens or not hydrogen_bond:
-                # Hydrogens present and you're detecting hydrogen bonds, or
-                # you're detecting halogen bonds (so hydrogens don't matter).
-
+            if center_atom_is_hydrogen:
                 angle = fabs(
                     180
                     - angle_between_three_points(
@@ -436,15 +522,65 @@ def _get_hydrogen_or_halogen_bonds(
                     * to_deg
                 )
 
-                if angle > angle_cutoff:
+                if enforce_angle and angle > angle_cutoff:
                     # Angle is too big.
                     continue
 
-            donor_atom = (
-                receptor_atom if lig_donor_or_accept == "ACCEPTOR" else ligand_atom
+            candidates.append(
+                [lig_donor_or_accept, center_atom, angle, enforce_angle, donor_atom]
             )
+
+        chosen = None
+        for candidate in candidates:
+            if chosen is None:
+                chosen = candidate
+                continue
+
+            # A candidate holds the direction, center atom, angle, whether that
+            # angle was enforced, and the donor, in that order. Its parts are
+            # indexed rather than unpacked, which keeps to what the rest of this
+            # module does with its bond tuples.
+            chosen_direction = chosen[0]
+            chosen_angle = chosen[2]
+            chosen_enforced = chosen[3]
+            candidate_direction = candidate[0]
+            candidate_angle = candidate[2]
+            candidate_enforced = candidate[3]
+
+            if chosen_enforced:
+                # An enforced candidate has already satisfied the angle cutoff,
+                # so the first such candidate stands, as it always has.
+                continue
+
+            if candidate_enforced:
+                # A donor whose hydrogen the heavy atoms fix, and whose angle
+                # passed, is better evidence than one whose direction had to be
+                # taken on trust. It also keeps the bond out of the pruning
+                # below, which judges a donor on its heavy-atom frame alone and
+                # could discard the pair outright.
+                chosen = candidate
+                continue
+
+            # Both are unenforced. For a fixed pair of heavy atoms the
+            # direction identifies the donor, so a matching direction means the
+            # two differ only in which of that donor's hydrogens they name.
+            if candidate_direction != chosen_direction:
+                continue
+            if candidate_angle is None:
+                continue
+            if chosen_angle is None or candidate_angle < chosen_angle:
+                chosen = candidate
+
+        if chosen is not None:
+            lig_donor_or_accept = chosen[0]
+            center_atom = chosen[1]
+            angle = chosen[2]
+            donor_atom = chosen[4]
+
             donor_key = donor_atom.string_id()
             acceptor_donor_atoms[donor_key] = donor_atom
+            if not chosen[3]:
+                frame_check_donor_keys[donor_key] = True
 
             if donor_key not in bonds_organized_by_donor:
                 bonds_organized_by_donor[donor_key] = []
@@ -461,17 +597,18 @@ def _get_hydrogen_or_halogen_bonds(
             )
             idx += 1
 
-            # If you get here, it's identified a hydrogen bond. No need to keep
-            # checking for a hydrogen bond between these two atoms.
-            break
-
-    if not lig_and_recep_have_hydrogens and hydrogen_bond:
-        # If no hydrogens and trying to predict hydrogen bonds, further process
-        # the detected bonds to account for additional angles. I found that
-        # without this additional step, too many hydrogen bond donors are
-        # detected.
+    if hydrogen_bond:
+        # Where the hydrogen's direction did not decide the bond, the donor's
+        # heavy-atom frame has to: without this additional step, too many
+        # hydrogen bond donors are detected. This covers every donor when no
+        # hydrogens are present, and the rotatable ones when they are.
         _remove_extra_noh_hydrogen_bonds(
-            ligand, receptor, acceptor_donor_atoms, bonds_organized_by_donor
+            ligand,
+            receptor,
+            acceptor_donor_atoms,
+            bonds_organized_by_donor,
+            frame_check_donor_keys,
+            angle_cutoff,
         )
 
     _collect_bonds(bonds_organized_by_donor, pdb_hbonds, hbonds, hbonds_labels)
@@ -483,7 +620,9 @@ def _get_hydrogen_or_halogen_bonds(
     }
 
 
-def get_hydrogen_bonds(ligand, receptor, dist_cutoff=None, angle_cutoff=None):
+def get_hydrogen_bonds(
+    ligand, receptor, dist_cutoff=None, angle_cutoff=None, hydrogens_optimized=None
+):
     """Identifies and counts the number of hydrogen bonds between the protein
     and ligand. Output is formatted like this::
 
@@ -507,16 +646,26 @@ def get_hydrogen_bonds(ligand, receptor, dist_cutoff=None, angle_cutoff=None):
             HYDROGEN_BOND_DIST_CUTOFF.
         angle_cutoff (float, optional): The angle cutoff. Defaults to
             HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF.
+        hydrogens_optimized (boolean, optional): Whether the hydrogen atoms
+            were optimized in the context of the complex. If True, the measured
+            donor-hydrogen-acceptor angle must satisfy angle_cutoff for every
+            donor. If False, donors whose hydrogen direction turns about a
+            single bond, such as hydroxyls, are judged on heavy-atom geometry
+            instead. Defaults to HYDROGENS_OPTIMIZED.
 
     Returns:
         dict: Contains the atom tallies ("counts"), a binana._structure.mol.Mol
         object with the participating atoms ("mol"), and the labels to use in
         the log file ("labels").
+
+    Raises:
+        Exception: If hydrogens_optimized is True but neither molecule has
+            hydrogen atoms.
     """
 
     # True means hydrogen bonds instead of halogen bonds.
     return _get_hydrogen_or_halogen_bonds(
-        ligand, receptor, dist_cutoff, angle_cutoff, True
+        ligand, receptor, dist_cutoff, angle_cutoff, True, hydrogens_optimized
     )
 
 

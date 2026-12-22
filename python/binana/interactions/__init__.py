@@ -18,6 +18,7 @@ from binana.interactions.default_params import (
     HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
     HYDROGEN_BOND_DIST_CUTOFF,
     HALOGEN_BOND_DIST_CUTOFF,
+    HYDROGENS_OPTIMIZED,
     HYDROPHOBIC_DIST_CUTOFF,
     PI_PADDING_DIST,
     PI_PI_INTERACTING_DIST_CUTOFF,
@@ -251,7 +252,9 @@ def get_ligand_atom_types(ligand):
     return _ligand_atom_types.get_ligand_atom_types(ligand)
 
 
-def get_hydrogen_bonds(ligand, receptor, dist_cutoff=None, angle_cutoff=None):
+def get_hydrogen_bonds(
+    ligand, receptor, dist_cutoff=None, angle_cutoff=None, hydrogens_optimized=None
+):
     """Identifies and counts the number of hydrogen bonds between the protein
     and ligand. Output is formatted like this::
 
@@ -275,18 +278,29 @@ def get_hydrogen_bonds(ligand, receptor, dist_cutoff=None, angle_cutoff=None):
             HYDROGEN_BOND_DIST_CUTOFF.
         angle_cutoff (float, optional): The angle cutoff. Defaults to
             HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF.
+        hydrogens_optimized (boolean, optional): Whether the hydrogen atoms
+            were optimized in the context of the complex. If True, the measured
+            donor-hydrogen-acceptor angle must satisfy angle_cutoff for every
+            donor. If False, donors whose hydrogen direction turns about a
+            single bond, such as hydroxyls, are judged on heavy-atom geometry
+            instead. Defaults to HYDROGENS_OPTIMIZED.
 
     Returns:
         dict: Contains the atom tallies ("counts"), a binana._structure.mol.Mol
         object with the participating atoms ("mol"), and the labels to use in
         the log file ("labels").
+
+    Raises:
+        Exception: If hydrogens_optimized is True but neither molecule has
+            hydrogen atoms.
     """
 
     dist_cutoff = _set_default(dist_cutoff, HYDROGEN_BOND_DIST_CUTOFF)
     angle_cutoff = _set_default(angle_cutoff, HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF)
+    hydrogens_optimized = _set_default(hydrogens_optimized, HYDROGENS_OPTIMIZED)
 
     return _hydrogen_halogen_bonds.get_hydrogen_bonds(
-        ligand, receptor, dist_cutoff, angle_cutoff
+        ligand, receptor, dist_cutoff, angle_cutoff, hydrogens_optimized
     )
 
 
@@ -592,6 +606,7 @@ def get_all_interactions(
     salt_bridge_dist_cutoff=None,
     metal_coordination_dist_cutoff=None,
     pi_padding=None,
+    hydrogens_optimized=None,
 ):
     """A single function to identify and characterize all BINANA-supported
     protein/ligand interactions. Output is formatted like this::
@@ -656,11 +671,21 @@ def get_all_interactions(
         pi_padding (float, optional): The amount by which the radius of each pi
             ring should be artificially expanded, to be sure to catch the
             interactions. Defaults to PI_PADDING_DIST.
+        hydrogens_optimized (boolean, optional): Whether the hydrogen atoms
+            were optimized in the context of the complex. If True, the measured
+            donor-hydrogen-acceptor angle must satisfy the angle cutoff for
+            every hydrogen-bond donor. If False, donors whose hydrogen
+            direction turns about a single bond, such as hydroxyls, are judged
+            on heavy-atom geometry instead. Defaults to HYDROGENS_OPTIMIZED.
 
     Returns:
         dict: Contains the atom tallies ("counts"), binana._structure.mol.Mol
         objects with the participating atoms ("mol"), and labels to use in the
         log file ("labels"), for every BINANA interaction type.
+
+    Raises:
+        Exception: If hydrogens_optimized is True but neither molecule has
+            hydrogen atoms.
     """
 
     closest_dist_cutoff = _set_default(closest_dist_cutoff, CLOSE_CONTACTS_DIST1_CUTOFF)
@@ -700,6 +725,7 @@ def get_all_interactions(
         salt_bridge_dist_cutoff, SALT_BRIDGE_DIST_CUTOFF
     )
     pi_padding = _set_default(pi_padding, PI_PADDING_DIST)
+    hydrogens_optimized = _set_default(hydrogens_optimized, HYDROGENS_OPTIMIZED)
 
     # Get distance measurements between protein and ligand atom types, as
     # well as some other measurements
@@ -714,7 +740,11 @@ def get_all_interactions(
     hydrophobics = get_hydrophobics(ligand, receptor, hydrophobic_dist_cutoff)
 
     hydrogen_bonds = get_hydrogen_bonds(
-        ligand, receptor, hydrogen_bond_dist_cutoff, hydrogen_halogen_bond_angle_cutoff
+        ligand,
+        receptor,
+        hydrogen_bond_dist_cutoff,
+        hydrogen_halogen_bond_angle_cutoff,
+        hydrogens_optimized,
     )
 
     halogen_bonds = get_halogen_bonds(

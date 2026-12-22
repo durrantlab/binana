@@ -147,6 +147,7 @@ import {
   _alternate_protein_resname,
   _max_donor_X_dist,
   _protein_hydro_bond_donors,
+  _protein_rotatable_hydro_bond_donors,
   _required_protein_atom_names,
   protein_resnames,
 } from "./binana._structure.consts.js";
@@ -1057,6 +1058,45 @@ export var Mol = __class__("Mol", [object], {
       } else {
         return self._categorize_hydro_bond_donor_accep_no_hydros(atom);
       }
+    });
+  },
+  get donor_direction_is_rotatable() {
+    return __get__(this, function (self, atom) {
+      var resname = atom.residue.strip();
+      if (__in__(resname, protein_resnames)) {
+        var atom_name = atom.atom_name.strip();
+        return any(
+          (function () {
+            var __accu0__ = [];
+            for (var [
+              resnames,
+              atom_names,
+            ] of _protein_rotatable_hydro_bond_donors) {
+              __accu0__.append(
+                __in__(resname, resnames) && __in__(atom_name, atom_names),
+              );
+            }
+            return py_iter(__accu0__);
+          })(),
+        );
+      }
+      if (atom.number_of_neighbors() == 0) {
+        self.create_bond_by_distance(atom);
+      }
+      var heavy_neighbors = self.connected_heavy_atoms(atom.all_atoms_index);
+      if (len(heavy_neighbors) > 1) {
+        return false;
+      }
+      if (atom.element == "O" || atom.element == "S") {
+        return true;
+      }
+      if (atom.element == "N") {
+        if (!atom.has_sp3_geometry(self)) {
+          return false;
+        }
+        return !self.nitrogen_in_amide_like_group(atom.all_atoms_index);
+      }
+      return false;
     });
   },
   get charges_metals() {

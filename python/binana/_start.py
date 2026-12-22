@@ -81,6 +81,7 @@ def _get_all_interactions(parameters):
         parameters.params["salt_bridge_dist_cutoff"],
         parameters.params["metal_coordination_dist_cutoff"],
         pi_padding,
+        parameters.params["hydrogens_optimized"],
     )
 
     # The original implementation merged all pi-related interactions into one

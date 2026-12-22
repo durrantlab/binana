@@ -14,6 +14,7 @@ from binana.interactions.default_params import (
     HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
     HYDROGEN_BOND_DIST_CUTOFF,
     HALOGEN_BOND_DIST_CUTOFF,
+    HYDROGENS_OPTIMIZED,
     HYDROPHOBIC_DIST_CUTOFF,
     LIGAND,
     OUTPUT_DIR,
@@ -55,6 +56,38 @@ class CommandLineParameters:
         except ValueError:
             return num
 
+    def _as_boolean(self, key, value):
+        """Interprets a command-line value that names a true/false option.
+
+        Every parameter is read as a name followed by a value, so a boolean
+        option arrives as the string "true" or "false". Any other value is a
+        mistake worth reporting rather than silently treating as true, which is
+        what testing the string for truthiness would do.
+
+        Args:
+            key (str): The parameter name, for the error message.
+            value: The value as the parser read it.
+
+        Returns:
+            boolean: What the value says.
+
+        Raises:
+            Exception: If the value names neither true nor false.
+        """
+
+        text = str(value).strip().lower()
+        if text == "true":
+            return True
+        if text == "false":
+            return False
+        raise Exception(
+            "The -"
+            + key
+            + ' parameter accepts only "true" or "false", but received "'
+            + str(value)
+            + '".'
+        )
+
     def __init__(self, parameters):
 
         # Each instance gets its own dict. As a class attribute it was shared,
@@ -74,6 +107,7 @@ class CommandLineParameters:
             HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF
         )
         self.params["halogen_bond_dist_cutoff"] = HALOGEN_BOND_DIST_CUTOFF
+        self.params["hydrogens_optimized"] = HYDROGENS_OPTIMIZED
         self.params["pi_padding_dist"] = PI_PADDING_DIST
         self.params["pi_pi_interacting_dist_cutoff"] = PI_PI_INTERACTING_DIST_CUTOFF
         self.params["pi_stacking_angle_tolerance"] = PI_STACKING_ANGLE_TOLERANCE
@@ -113,6 +147,10 @@ class CommandLineParameters:
                     self.params[key] = value
                     parameters[index] = ""
                     parameters[index + 1] = ""
+
+        self.params["hydrogens_optimized"] = self._as_boolean(
+            "hydrogens_optimized", self.params["hydrogens_optimized"]
+        )
 
         # make a list of all the command-line parameters not used
         self.error = ""

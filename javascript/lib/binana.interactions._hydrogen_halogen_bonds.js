@@ -153,6 +153,7 @@ import * as __module_binana__ from "./binana.js";
 __nest__(binana, "", __module_binana__);
 import {
   HALOGEN_BOND_DIST_CUTOFF,
+  HYDROGENS_OPTIMIZED,
   HYDROGEN_BOND_DIST_CUTOFF,
   HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
 } from "./binana.interactions.default_params.js";
@@ -299,8 +300,9 @@ export var _remove_extra_noh_hydrogen_bonds = function (
   receptor,
   acceptor_donor_atoms,
   bonds_organized_by_donor,
+  donor_keys,
 ) {
-  for (var donor_key of bonds_organized_by_donor.py_keys()) {
+  for (var donor_key of donor_keys.py_keys()) {
     var bond_infos = bonds_organized_by_donor[donor_key];
     var donor_atom = acceptor_donor_atoms[donor_key];
     var donor_coor = donor_atom.coordinates;
@@ -326,12 +328,18 @@ export var _remove_extra_noh_hydrogen_bonds = function (
       }
       return __accu0__;
     })();
-    var max_hydrogen_atoms = 0;
-    if (__in__(donor_atom.element, ["O", "S"])) {
-      var max_hydrogen_atoms = 2 - num_neighbors;
-    }
-    if (donor_atom.element == "N") {
-      var max_hydrogen_atoms = 3 - num_neighbors;
+    if (donor_mol.has_hydrogens) {
+      var max_hydrogen_atoms = len(
+        donor_mol.connected_atoms_of_element(donor_atom.all_atoms_index, "H"),
+      );
+    } else {
+      var max_hydrogen_atoms = 0;
+      if (__in__(donor_atom.element, ["O", "S"])) {
+        var max_hydrogen_atoms = 2 - num_neighbors;
+      }
+      if (donor_atom.element == "N") {
+        var max_hydrogen_atoms = 3 - num_neighbors;
+      }
     }
     if (max_hydrogen_atoms < 0) {
       var max_hydrogen_atoms = 0;
@@ -474,6 +482,7 @@ export var _get_hydrogen_or_halogen_bonds = function (
   dist_cutoff,
   angle_cutoff,
   hydrogen_bond,
+  hydrogens_optimized,
 ) {
   if (
     typeof dist_cutoff == "undefined" ||
@@ -493,6 +502,13 @@ export var _get_hydrogen_or_halogen_bonds = function (
   ) {
     var hydrogen_bond = true;
   }
+  if (
+    typeof hydrogens_optimized == "undefined" ||
+    (hydrogens_optimized != null &&
+      hydrogens_optimized.hasOwnProperty("__kwargtrans__"))
+  ) {
+    var hydrogens_optimized = null;
+  }
   var hbonds = dict({});
   var pdb_hbonds = Mol();
   var hbonds_labels = [];
@@ -504,8 +520,25 @@ export var _get_hydrogen_or_halogen_bonds = function (
     angle_cutoff,
     HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
   );
-  var lig_and_recep_have_hydrogens =
-    ligand.has_hydrogens && receptor.has_hydrogens;
+  var hydrogens_optimized = _set_default(
+    hydrogens_optimized,
+    HYDROGENS_OPTIMIZED,
+  );
+  if (
+    hydrogen_bond &&
+    hydrogens_optimized &&
+    !ligand.has_hydrogens &&
+    !receptor.has_hydrogens
+  ) {
+    var __except0__ = Exception(
+      "The hydrogens_optimized option says the hydrogen atoms were " +
+        "optimized in the context of the complex, but neither the " +
+        "ligand nor the receptor has any hydrogen atoms. Add hydrogen " +
+        "atoms, or leave the option off.",
+    );
+    __except0__.__cause__ = null;
+    throw __except0__;
+  }
   var close_donors_acceptors = _get_potential_donors_acceptors(
     ligand,
     receptor,
@@ -514,6 +547,7 @@ export var _get_hydrogen_or_halogen_bonds = function (
   );
   var acceptor_donor_atoms = dict({});
   var bonds_organized_by_donor = dict({});
+  var frame_check_donor_keys = dict({});
   var idx = 0;
   for (var [ligand_atom, receptor_atom, dist] of close_donors_acceptors) {
     var lig_atm_hbond_infs = ligand.is_hbond_donor_acceptor(
@@ -525,6 +559,7 @@ export var _get_hydrogen_or_halogen_bonds = function (
       hydrogen_bond,
     );
     var combos = _product(lig_atm_hbond_infs, recep_atm_hbond_infs);
+    var candidates = [];
     for (var [lig_atm_hbond_inf, recep_atm_hbond_inf] of combos) {
       var __left0__ = lig_atm_hbond_inf;
       var lig_donor_or_accept = __left0__[0];
@@ -537,8 +572,16 @@ export var _get_hydrogen_or_halogen_bonds = function (
       }
       var center_atom =
         lig_donor_or_accept == "DONOR" ? lig_center_atom : accept_center_atom;
+      var donor_atom =
+        lig_donor_or_accept == "ACCEPTOR" ? receptor_atom : ligand_atom;
+      var donor_mol = lig_donor_or_accept == "ACCEPTOR" ? receptor : ligand;
+      var center_atom_is_hydrogen = donor_mol.has_hydrogens || !hydrogen_bond;
+      var enforce_angle = center_atom_is_hydrogen;
+      if (enforce_angle && hydrogen_bond && !hydrogens_optimized) {
+        var enforce_angle = !donor_mol.donor_direction_is_rotatable(donor_atom);
+      }
       var angle = null;
-      if (lig_and_recep_have_hydrogens || !hydrogen_bond) {
+      if (center_atom_is_hydrogen) {
         var angle = fabs(
           180 -
             angle_between_three_points(
@@ -548,14 +591,58 @@ export var _get_hydrogen_or_halogen_bonds = function (
             ) *
               to_deg,
         );
-        if (angle > angle_cutoff) {
+        if (enforce_angle && angle > angle_cutoff) {
           continue;
         }
       }
-      var donor_atom =
-        lig_donor_or_accept == "ACCEPTOR" ? receptor_atom : ligand_atom;
+      candidates.append([
+        lig_donor_or_accept,
+        center_atom,
+        angle,
+        enforce_angle,
+        donor_atom,
+      ]);
+    }
+    var chosen = null;
+    for (var candidate of candidates) {
+      if (chosen === null) {
+        var chosen = candidate;
+        continue;
+      }
+      var __left0__ = chosen;
+      var chosen_direction = __left0__[0];
+      var _ = __left0__[1];
+      var chosen_angle = __left0__[2];
+      var chosen_enforced = __left0__[3];
+      var _ = __left0__[4];
+      var __left0__ = candidate;
+      var candidate_direction = __left0__[0];
+      var _ = __left0__[1];
+      var candidate_angle = __left0__[2];
+      var _ = __left0__[3];
+      var _ = __left0__[4];
+      if (chosen_enforced || candidate_direction != chosen_direction) {
+        continue;
+      }
+      if (candidate_angle === null) {
+        continue;
+      }
+      if (chosen_angle === null || candidate_angle < chosen_angle) {
+        var chosen = candidate;
+      }
+    }
+    if (chosen !== null) {
+      var __left0__ = chosen;
+      var lig_donor_or_accept = __left0__[0];
+      var center_atom = __left0__[1];
+      var angle = __left0__[2];
+      var angle_enforced = __left0__[3];
+      var donor_atom = __left0__[4];
       var donor_key = donor_atom.string_id();
       acceptor_donor_atoms[donor_key] = donor_atom;
+      if (!angle_enforced) {
+        frame_check_donor_keys[donor_key] = true;
+      }
       if (!__in__(donor_key, bonds_organized_by_donor)) {
         bonds_organized_by_donor[donor_key] = [];
       }
@@ -571,15 +658,15 @@ export var _get_hydrogen_or_halogen_bonds = function (
         ]),
       );
       idx++;
-      break;
     }
   }
-  if (!lig_and_recep_have_hydrogens && hydrogen_bond) {
+  if (hydrogen_bond) {
     _remove_extra_noh_hydrogen_bonds(
       ligand,
       receptor,
       acceptor_donor_atoms,
       bonds_organized_by_donor,
+      frame_check_donor_keys,
     );
   }
   _collect_bonds(bonds_organized_by_donor, pdb_hbonds, hbonds, hbonds_labels);
@@ -590,6 +677,7 @@ export var get_hydrogen_bonds = function (
   receptor,
   dist_cutoff,
   angle_cutoff,
+  hydrogens_optimized,
 ) {
   if (
     typeof dist_cutoff == "undefined" ||
@@ -603,12 +691,20 @@ export var get_hydrogen_bonds = function (
   ) {
     var angle_cutoff = null;
   }
+  if (
+    typeof hydrogens_optimized == "undefined" ||
+    (hydrogens_optimized != null &&
+      hydrogens_optimized.hasOwnProperty("__kwargtrans__"))
+  ) {
+    var hydrogens_optimized = null;
+  }
   return _get_hydrogen_or_halogen_bonds(
     ligand,
     receptor,
     dist_cutoff,
     angle_cutoff,
     true,
+    hydrogens_optimized,
   );
 };
 export var get_halogen_bonds = function (

@@ -8083,6 +8083,37 @@
     {
       "ligandAtoms": [
         {
+          "atomIndex": 2,
+          "atomName": "O11",
+          "chain": "A",
+          "resID": 300,
+          "resName": "BTN"
+        }
+      ],
+      "metrics": {
+        "angle": 114.24186181005598,
+        "distance": 2.687022515722561
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1068,
+          "atomName": "OG",
+          "chain": "A",
+          "resID": 88,
+          "resName": "SER"
+        },
+        {
+          "atomIndex": 1073,
+          "atomName": "HG",
+          "chain": "A",
+          "resID": 88,
+          "resName": "SER"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
           "atomIndex": 3,
           "atomName": "O12",
           "chain": "A",
@@ -8108,6 +8139,37 @@
           "chain": "A",
           "resID": 49,
           "resName": "ASN"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 9,
+          "atomName": "S1",
+          "chain": "A",
+          "resID": 300,
+          "resName": "BTN"
+        }
+      ],
+      "metrics": {
+        "angle": 133.88253163583065,
+        "distance": 3.4395326717448116
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1089,
+          "atomName": "OG1",
+          "chain": "A",
+          "resID": 90,
+          "resName": "THR"
+        },
+        {
+          "atomIndex": 1097,
+          "atomName": "HG1",
+          "chain": "A",
+          "resID": 90,
+          "resName": "THR"
         }
       ]
     },
@@ -8170,6 +8232,68 @@
           "chain": "A",
           "resID": 23,
           "resName": "ASN"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 14,
+          "atomName": "O3",
+          "chain": "A",
+          "resID": 300,
+          "resName": "BTN"
+        }
+      ],
+      "metrics": {
+        "angle": 118.36914742801252,
+        "distance": 2.771046192325203
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 206,
+          "atomName": "OG",
+          "chain": "A",
+          "resID": 27,
+          "resName": "SER"
+        },
+        {
+          "atomIndex": 211,
+          "atomName": "HG",
+          "chain": "A",
+          "resID": 27,
+          "resName": "SER"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 14,
+          "atomName": "O3",
+          "chain": "A",
+          "resID": 300,
+          "resName": "BTN"
+        }
+      ],
+      "metrics": {
+        "angle": 55.27286262179601,
+        "distance": 2.58491044332294
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 416,
+          "atomName": "OH",
+          "chain": "A",
+          "resID": 43,
+          "resName": "TYR"
+        },
+        {
+          "atomIndex": 425,
+          "atomName": "HH",
+          "chain": "A",
+          "resID": 43,
+          "resName": "TYR"
         }
       ]
     },

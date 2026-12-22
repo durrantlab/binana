@@ -9492,6 +9492,37 @@
     {
       "ligandAtoms": [
         {
+          "atomIndex": 3,
+          "atomName": "NA2",
+          "chain": "A",
+          "resID": 161,
+          "resName": "MTX"
+        }
+      ],
+      "metrics": {
+        "angle": 59.39278217372559,
+        "distance": 3.684796466563653
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1775,
+          "atomName": "OG1",
+          "chain": "A",
+          "resID": 113,
+          "resName": "THR"
+        },
+        {
+          "atomIndex": 1783,
+          "atomName": "HG1",
+          "chain": "A",
+          "resID": 113,
+          "resName": "THR"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
           "atomIndex": 6,
           "atomName": "NA4",
           "chain": "A",

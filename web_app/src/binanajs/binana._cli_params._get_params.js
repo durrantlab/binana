@@ -146,6 +146,7 @@ import {
   CLOSE_CONTACTS_DIST2_CUTOFF,
   ELECTROSTATIC_DIST_CUTOFF,
   HALOGEN_BOND_DIST_CUTOFF,
+  HYDROGENS_OPTIMIZED,
   HYDROGEN_BOND_DIST_CUTOFF,
   HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
   HYDROPHOBIC_DIST_CUTOFF,
@@ -184,6 +185,26 @@ export var CommandLineParameters = __class__(
         }
       });
     },
+    get _as_boolean() {
+      return __get__(this, function (self, key, value) {
+        var text = str(value).strip().lower();
+        if (text == "true") {
+          return true;
+        }
+        if (text == "false") {
+          return false;
+        }
+        var __except0__ = Exception(
+          "The -" +
+            key +
+            ' parameter accepts only "true" or "false", but received "' +
+            str(value) +
+            '".',
+        );
+        __except0__.__cause__ = null;
+        throw __except0__;
+      });
+    },
     get __init__() {
       return __get__(this, function (self, parameters) {
         self.params = dict({});
@@ -199,6 +220,7 @@ export var CommandLineParameters = __class__(
         self.params["hydrogen_halogen_bond_angle_cutoff"] =
           HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF;
         self.params["halogen_bond_dist_cutoff"] = HALOGEN_BOND_DIST_CUTOFF;
+        self.params["hydrogens_optimized"] = HYDROGENS_OPTIMIZED;
         self.params["pi_padding_dist"] = PI_PADDING_DIST;
         self.params["pi_pi_interacting_dist_cutoff"] =
           PI_PI_INTERACTING_DIST_CUTOFF;
@@ -236,6 +258,10 @@ export var CommandLineParameters = __class__(
             }
           }
         }
+        self.params["hydrogens_optimized"] = self._as_boolean(
+          "hydrogens_optimized",
+          self.params["hydrogens_optimized"],
+        );
         self.error = "";
         for (var index = 1; index < len(parameters); index++) {
           var item = parameters[index];

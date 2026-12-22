@@ -35,7 +35,23 @@
    - The beta-sheet criterion now accepts a neighboring strand in another
      chain. Within a chain, residues [i - 2, i + 2] are still excluded.
    - Hydrogen bonds donated by a molecule that carries hydrogens are no longer
-     discarded when the other molecule does not.
+     discarded when the other molecule does not. Each molecule of such a pair is
+     now judged on its own terms, rather than both being treated as though
+     neither had hydrogens.
+   - The donor-hydrogen-acceptor angle is now required only of donors whose
+     hydrogens the surrounding heavy atoms hold in place, such as amide and ring
+     NH groups. A hydroxyl, thiol, ammonium, or water hydrogen turns about a
+     single bond, and a tool that protonates a molecule in isolation orients it
+     arbitrarily, so such a donor is judged on heavy-atom geometry instead, as
+     it already was in structures without hydrogens. The measured angle still
+     appears in the output, so a bond from one of these donors can exceed the
+     angle cutoff. The new `hydrogens_optimized` parameter requires the measured
+     angle of every donor, for structures whose hydrogens were optimized in the
+     context of the complex. Where a hydrogen's direction does not decide a
+     bond, it still ranks: of the two directions a pair of mutual donors offers,
+     the one whose hydrogen is fixed and satisfies the cutoff is credited, and a
+     donor with more candidate bonds than hydrogens keeps the acceptors its
+     hydrogens point at before those its heavy-atom geometry favors.
    - `max_cutoff` now prunes by residue rather than by atom, so it is less
      likely to interfere with secondary-structure assignment.
    - Two aromatic rings that are nearly parallel but not stacked are now also
