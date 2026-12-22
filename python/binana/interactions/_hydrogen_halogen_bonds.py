@@ -140,25 +140,70 @@ def _collect_bonds(bonds_organized_by_donor, pdb_hbonds, hbonds, hbonds_labels):
         )
 
 
-def _score_angle_deviation_from_sp3_sp2(angle, donor_has_sp3_geometry):
+def _max_acceptor_deviation(donor_acceptor_dist, angle_cutoff):
+    """Reports how far an acceptor may sit from where a hydrogen would be.
+
+    The scoring below puts a hypothetical hydrogen at the angle the donor's
+    hybridization implies and asks whether the acceptor sits in that direction.
+    An acceptor need not, though: a hydrogen bond counts as long as the
+    donor-hydrogen-acceptor angle is within angle_cutoff of linear, and that
+    tolerance at the hydrogen becomes a smaller tolerance at the donor, which
+    is what this works out. Without it the frame check leaves the acceptor no
+    slack at all and so rejects bonds the angle check would accept.
+
+    Args:
+        donor_acceptor_dist (float): The donor-to-acceptor distance, in
+            angstroms.
+        angle_cutoff (float): The permitted deviation from a linear
+            donor-hydrogen-acceptor angle, in degrees.
+
+    Returns:
+        float: The permitted deviation at the donor, in degrees.
+    """
+
+    # Any polar hydrogen sits near enough to one angstrom from its donor for
+    # this purpose; the result changes little with the exact length.
+    bond_length = 1.0
+
+    if donor_acceptor_dist <= bond_length:
+        # Degenerate geometry, which no slack can be worked out from.
+        return 0.0
+
+    min_donor_hydrogen_acceptor = (180.0 - angle_cutoff) / to_deg
+
+    # The law of sines in the donor-hydrogen-acceptor triangle gives the angle
+    # at the acceptor from the one at the hydrogen; the three sum to 180, which
+    # leaves the angle at the donor.
+    angle_at_acceptor = math.asin(
+        bond_length * math.sin(min_donor_hydrogen_acceptor) / donor_acceptor_dist
+    )
+
+    return 180.0 - (min_donor_hydrogen_acceptor + angle_at_acceptor) * to_deg
+
+
+def _score_angle_deviation_from_sp3_sp2(angle, donor_has_sp3_geometry, allowance=None):
     # Should be 109 if sp3, or 120 if sp2.
     # if angle < 79 or angle > 150:
     #     # catastrophically bad
     #     return 10000
     # else:
 
+    # Without an allowance the windows are the hand-picked ones this function
+    # has always used, which is what the acceptor-donor-acceptor angles below
+    # still want: those compare two acceptors with each other rather than with
+    # a hydrogen's direction.
     if donor_has_sp3_geometry is None:
         diff = min(fabs(109 - angle), fabs(120 - angle))
-        min_angle = 89
-        max_angle = 150
+        min_angle = 89 if allowance is None else 109 - allowance
+        max_angle = 150 if allowance is None else 120 + allowance
     elif donor_has_sp3_geometry == True:
         diff = fabs(109 - angle)
-        min_angle = 89
-        max_angle = 129
+        min_angle = 89 if allowance is None else 109 - allowance
+        max_angle = 129 if allowance is None else 109 + allowance
     else:
         diff = fabs(120 - angle)
-        min_angle = 100
-        max_angle = 150
+        min_angle = 100 if allowance is None else 120 - allowance
+        max_angle = 150 if allowance is None else 120 + allowance
 
     return (diff, angle < min_angle or angle > max_angle)
 
@@ -297,9 +342,13 @@ def _remove_extra_noh_hydrogen_bonds(
                 for donor_neighbor_coor in donor_neighbor_coors
             ]
 
+            # The slack depends on the donor-acceptor distance, so it is worked
+            # out per candidate rather than once for the donor.
+            allowance = _max_acceptor_deviation(bond_inf[5], angle_cutoff)
+
             bad_scores = [
                 _score_angle_deviation_from_sp3_sp2(
-                    neighbor_donor_acceptor_angle, donor_has_sp3_geometry
+                    neighbor_donor_acceptor_angle, donor_has_sp3_geometry, allowance
                 )
                 for neighbor_donor_acceptor_angle in neighbor_donor_acceptor_angles
             ]

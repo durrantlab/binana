@@ -811,6 +811,96 @@ def test_satisfied_angle_outranks_the_heavy_atom_frame() -> None:
     assert found[0][0] == "HO1"
 
 
+def _secondary_amide_ligand(acceptor_angle: float) -> Tuple[str, Coordinate]:
+    """Builds an amide nitrogen with two heavy neighbors and no hydrogens.
+
+    This is imatinib's anilino nitrogen in miniature: an sp2 donor whose
+    acceptor sits in the plane, off to one side of where a hydrogen would be.
+
+    Args:
+        acceptor_angle: The angle at the nitrogen, between its carbonyl carbon
+            and the acceptor, in degrees.
+
+    Returns:
+        The ligand structure as PDB text, and where to put the acceptor.
+    """
+
+    import math
+
+    theta = math.radians(acceptor_angle)
+    acceptor = (3.0 * math.cos(theta), -3.0 * math.sin(theta), 0.0)
+
+    records = [
+        _atom_record(1, "N1", (0.0, 0.0, 0.0), "N", "LIG", "L", 1, True),
+        _atom_record(2, "C1", (1.33, 0.0, 0.0), "C", "LIG", "L", 1, True),
+        _atom_record(3, "O1", (1.98, 1.06, 0.0), "O", "LIG", "L", 1, True),
+        _atom_record(4, "C3", (-0.725, 1.256, 0.0), "C", "LIG", "L", 1, True),
+        _atom_record(5, "C4", (-2.2, 1.3, 0.0), "C", "LIG", "L", 1, True),
+    ]
+    return "\n".join(records) + "\nEND\n", acceptor
+
+
+def test_acceptor_allowance_follows_the_angle_cutoff() -> None:
+    """The slack at the donor is derived from the one at the hydrogen.
+
+    A hydrogen bond is accepted whenever the donor-hydrogen-acceptor angle is
+    within the cutoff of linear, so an acceptor need not sit exactly where the
+    hydrogen would. Hard-coded windows gave it no slack and rejected real
+    bonds, so the slack is now worked out from the cutoff and the
+    donor-acceptor distance.
+    """
+
+    from binana.interactions._hydrogen_halogen_bonds import _max_acceptor_deviation
+
+    # Values near a typical hydrogen bond, where a 40-degree deviation at the
+    # hydrogen leaves the acceptor somewhere near 25 to 30 degrees at the
+    # donor. A longer bond leaves more room, since the hydrogen moves less of
+    # the way toward the acceptor.
+    near = _max_acceptor_deviation(2.5, 40.0)
+    far = _max_acceptor_deviation(4.0, 40.0)
+
+    assert 20.0 < near < 30.0
+    assert near < far
+    assert far < 40.0
+
+    # A tighter cutoff at the hydrogen leaves less slack at the donor.
+    assert _max_acceptor_deviation(3.0, 20.0) < _max_acceptor_deviation(3.0, 40.0)
+
+    # Degenerate geometry, where the acceptor is closer than the hydrogen.
+    assert _max_acceptor_deviation(0.5, 40.0) == 0.0
+
+
+def test_frame_check_allows_an_acceptor_off_the_hydrogen_axis() -> None:
+    """A real bond survives sitting to one side of the hydrogen's direction.
+
+    The acceptor is 96 degrees from the donor's carbonyl carbon rather than the
+    120 degrees an sp2 nitrogen implies, which the hand-picked sp2 window of
+    100 to 150 degrees called catastrophic. Imatinib's bond to Glu286 in 1IEP
+    is exactly this geometry, at 3.00 angstroms, and went undetected.
+    """
+
+    ligand_text, acceptor = _secondary_amide_ligand(96.0)
+    receptor_text = "\n".join(_backbone_acceptor(1, 10, acceptor)) + "\nEND\n"
+
+    found = _hydrogen_bonds(ligand_text, receptor_text)
+
+    assert len(found) == 1
+    assert found[0][1] is None
+
+
+def test_frame_check_still_rejects_an_impossible_acceptor() -> None:
+    """Slack is not licence: an acceptor behind the donor is still refused.
+
+    At 50 degrees from the carbonyl carbon no hydrogen on this nitrogen could
+    reach the acceptor, whatever the cutoff allows at the hydrogen.
+    """
+
+    ligand_text, acceptor = _secondary_amide_ligand(50.0)
+    receptor_text = "\n".join(_backbone_acceptor(1, 10, acceptor)) + "\nEND\n"
+
+    assert _hydrogen_bonds(ligand_text, receptor_text) == []
+
+
 def test_optimized_hydrogens_without_any_hydrogens_is_an_error() -> None:
     """Setting the option on a structure with no hydrogens is a mistake.
 

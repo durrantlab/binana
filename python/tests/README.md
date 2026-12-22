@@ -127,7 +127,12 @@ PDBQT. Five things are then verified.
   whose angle passed is credited; a hydroxyl with two acceptors and one hydrogen
   keeps the acceptor its hydrogen points at rather than the one its heavy-atom
   frame scores better; and a bond whose hydrogen points at the acceptor survives
-  a frame that calls that direction impossible.
+  a frame that calls that direction impossible. Three more cover the slack that
+  heavy-atom geometry allows an acceptor, derived from the angle cutoff and the
+  donor-acceptor distance: the derivation itself, an acceptor 96 degrees from an
+  sp2 donor's carbonyl carbon, which is imatinib's Glu286 geometry and which the
+  old hand-picked window rejected, and one at 50 degrees, which no hydrogen
+  could reach and which is still rejected.
 - **Ring perception.** `test_ring_perception.py` checks which rings of a
   non-protein molecule are perceived as aromatic, on fused and bridged systems.
   Hand-built naphthalene, indole, tetralin, and norbornane, all without

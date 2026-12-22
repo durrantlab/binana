@@ -53,6 +53,12 @@
      hydrogen points at its acceptor within the cutoff is kept without reference
      to heavy-atom geometry, which stands in only for a measurement that could
      not be made.
+   - Heavy-atom geometry no longer requires an acceptor to sit exactly where a
+     hydrogen would. How far it may deviate is derived from the hydrogen-bond
+     angle cutoff and the donor-acceptor distance, rather than being a
+     hand-picked window that left no slack at all and so rejected bonds the
+     angle cutoff would have accepted. Imatinib's amide to Glu286 in 1IEP, at
+     3.00 angstroms, is one that went undetected.
    - `max_cutoff` now prunes by residue rather than by atom, so it is less
      likely to interfere with secondary-structure assignment.
    - Two aromatic rings that are nearly parallel but not stacked are now also
