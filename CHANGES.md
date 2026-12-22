@@ -107,7 +107,9 @@
      `python/tests/README.md`.
    - `javascript/compile.sh` now checks for Transcrypt before replacing
      anything, honors `BINANA_TRANSCRYPT`, copies into the web app, and
-     produces the same output every run.
+     produces the same output every run. It also formats the compiled library
+     with a pinned version of Prettier, the layout the committed library
+     already had, so it now requires Node.js.
    - Removed an unused function (`planrity`) from
      `binana/_utils/_math_functions.py`.
    - Added `python/tests/test_pdb_records.py`, which pins how residue numbers,

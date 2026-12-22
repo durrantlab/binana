@@ -147,6 +147,7 @@ export { _Mol, _Point, _math_functions, pi, sqrt };
 var __name__ = "binana.load_ligand_receptor";
 export var _ligand_receptor_dists_cache = dict({});
 export var _ligand_receptor_aromatic_dists = null;
+export var _ligand_receptor_aromatic_dists_key = null;
 export var from_texts = function (ligand_text, receptor_text, max_cutoff) {
   if (
     typeof max_cutoff == "undefined" ||
@@ -209,6 +210,7 @@ export var from_files = function (
 export var _clear_cache = function () {
   _ligand_receptor_dists_cache = dict({});
   _ligand_receptor_aromatic_dists = null;
+  _ligand_receptor_aromatic_dists_key = null;
 };
 export var _get_coor_mol_dists = function (
   atom,
@@ -311,9 +313,18 @@ export var _get_ligand_receptor_aromatic_dists = function (
   receptor,
   pi_pi_general_dist_cutoff,
 ) {
+  var key = [ligand, receptor, pi_pi_general_dist_cutoff];
   if (_ligand_receptor_aromatic_dists !== null) {
-    return _ligand_receptor_aromatic_dists;
+    var cached = _ligand_receptor_aromatic_dists_key;
+    if (
+      cached[0] === ligand &&
+      cached[1] === receptor &&
+      cached[2] == pi_pi_general_dist_cutoff
+    ) {
+      return _ligand_receptor_aromatic_dists;
+    }
   }
+  _ligand_receptor_aromatic_dists_key = key;
   _ligand_receptor_aromatic_dists = [];
   for (var ligand_aromatic of ligand.aromatic_rings) {
     for (var receptor_aromatic of receptor.aromatic_rings) {

@@ -28,6 +28,14 @@ if ! command -v "$TRANSCRYPT" > /dev/null 2>&1; then
     exit 1
 fi
 
+# The compiled library is formatted with Prettier (see below), which runs
+# through npx. Checked now so a missing Node.js fails before the compile rather
+# than after it.
+if ! command -v npx > /dev/null 2>&1; then
+    echo "Error: npx not found. Install Node.js, which provides it." >&2
+    exit 1
+fi
+
 TARGET_DIR="../python/__target__"
 
 echo "Compiling with $TRANSCRYPT ..."
@@ -90,6 +98,30 @@ for module in "$TARGET_DIR"/binana*.js; do
     cat ./src_aux/license_info.txt "$module" > "$module.tmp"
     mv "$module.tmp" "$module"
 done
+
+# Format every module with Prettier's defaults, the layout the committed library
+# has always had, so a rebuild's diff shows only what changed in the generated
+# code. This must follow the export sorting above, which matches Transcrypt's
+# single-line export statement. The version is pinned and any local Prettier
+# config or .editorconfig is ignored, so the layout does not depend on who
+# builds. Prettier runs from inside the target directory because, given paths
+# outside its working directory, it can skip every file and still exit 0.
+PRETTIER_VERSION="3.7.4"
+echo "Formatting with Prettier $PRETTIER_VERSION ..."
+(
+    cd "$TARGET_DIR"
+    npx --yes "prettier@$PRETTIER_VERSION" --no-config --no-editorconfig \
+        --log-level warn --write '*.js'
+)
+
+# Transcrypt indents the modules it generates with tabs, and Prettier's defaults
+# never do, so a tab-indented line means a module went unformatted.
+unformatted=$(grep -l $'^\t' "$TARGET_DIR"/*.js || true)
+if [ -n "$unformatted" ]; then
+    echo "Error: Prettier left these modules unformatted:" >&2
+    echo "$unformatted" >&2
+    exit 1
+fi
 
 # Only now replace the committed library.
 echo "Installing into ./lib/ ..."

@@ -173,6 +173,7 @@ export var Atom = __class__("Atom", [object], {
       self.indecies_of_atoms_connecting = [];
       self.charge = 0;
       self.resid = 0;
+      self.insertion_code = "";
       self.chain = "";
       self.structure = "";
       self.comment = "";
@@ -192,11 +193,17 @@ export var Atom = __class__("Atom", [object], {
         self.indecies_of_atoms_connecting.__getslice__(null, null, 1);
       theatom.charge = self.charge;
       theatom.resid = self.resid;
+      theatom.insertion_code = self.insertion_code;
       theatom.chain = self.chain;
       theatom.structure = self.structure;
       theatom.comment = self.comment;
       theatom.all_atoms_index = self.all_atoms_index;
       return theatom;
+    });
+  },
+  get resid_label() {
+    return __get__(this, function (self) {
+      return str(self.resid) + self.insertion_code;
     });
   },
   get string_id() {
@@ -209,7 +216,7 @@ export var Atom = __class__("Atom", [object], {
         to_return +
         self.residue.strip() +
         "(" +
-        str(self.resid) +
+        self.resid_label() +
         "):" +
         self.atom_name.strip() +
         "(" +
@@ -228,7 +235,12 @@ export var Atom = __class__("Atom", [object], {
         r_just(self.residue, 4) +
         r_just(self.chain, 2) +
         r_just(str(self.resid), 4);
-      output += r_just(round_to_thousandths_to_str(self.coordinates.x), 12);
+      if (self.insertion_code == "") {
+        output += " ";
+      } else {
+        output += self.insertion_code;
+      }
+      output += r_just(round_to_thousandths_to_str(self.coordinates.x), 11);
       output += r_just(round_to_thousandths_to_str(self.coordinates.y), 8);
       output += r_just(round_to_thousandths_to_str(self.coordinates.z), 8);
       output += r_just(self.element, 24);
@@ -312,10 +324,11 @@ export var Atom = __class__("Atom", [object], {
       }
       self.pdb_index = line.__getslice__(6, 12, 1).strip();
       try {
-        self.resid = int(line.__getslice__(23, 26, 1));
+        self.resid = int(line.__getslice__(22, 26, 1));
       } catch (__except0__) {
         // pass;
       }
+      self.insertion_code = line.__getslice__(26, 27, 1).strip();
       self.chain = line.__getslice__(21, 22, 1);
       if (self.chain == " ") {
         self.chain = "X";
@@ -384,6 +397,9 @@ export var Atom = __class__("Atom", [object], {
       var resname = self.residue.__getslice__(-3, null, 1);
       if (__in__(resname, protein_resnames)) {
         return self._has_sp3_geometry_if_protein(resname);
+      }
+      if (parent_mol.atom_in_aromatic_ring(self.all_atoms_index)) {
+        return false;
       }
       var ncrs = (function () {
         var __accu0__ = [];

@@ -253,7 +253,7 @@ export var Mol = __class__("Mol", [object], {
         var autoindex = 1;
         self.__init__();
         self.filename = filename_to_use;
-        var atom_already_loaded = [];
+        var atom_already_loaded = dict({});
         var box_given =
           min_x > -9999.99 ||
           max_x < 9999.99 ||
@@ -300,7 +300,7 @@ export var Mol = __class__("Mol", [object], {
               var pre_key =
                 pre_line.__getslice__(17, 20, 1).strip() +
                 "_" +
-                pre_line.__getslice__(22, 26, 1).strip() +
+                pre_line.__getslice__(22, 27, 1).strip() +
                 "_" +
                 pre_line.__getslice__(21, 22, 1).strip();
               residues_in_box[pre_key] = true;
@@ -361,7 +361,7 @@ export var Mol = __class__("Mol", [object], {
               var residue_key =
                 line.__getslice__(17, 20, 1).strip() +
                 "_" +
-                line.__getslice__(22, 26, 1).strip() +
+                line.__getslice__(22, 27, 1).strip() +
                 "_" +
                 line.__getslice__(21, 22, 1).strip();
               var atom_in_region = __in__(residue_key, residues_in_box);
@@ -385,27 +385,39 @@ export var Mol = __class__("Mol", [object], {
               var key =
                 temp_atom.atom_name.strip() +
                 "_" +
-                str(temp_atom.resid) +
+                temp_atom.resid_label() +
                 "_" +
                 temp_residue +
                 "_" +
                 temp_atom.chain.strip();
-              if (
-                __in__(key, atom_already_loaded) &&
-                __in__(temp_residue, protein_resnames)
-              ) {
-                self.printout(
-                  'WARNING: Duplicate protein atom detected: "' +
-                    temp_atom.line.strip() +
-                    '". Not loading this duplicate.',
-                );
-                print("");
+              var alt_loc = line.__getslice__(16, 17, 1).strip();
+              var is_duplicate = false;
+              if (__in__(key, atom_already_loaded)) {
+                if (__in__(temp_residue, protein_resnames)) {
+                  var is_duplicate = true;
+                  self.printout(
+                    'WARNING: Duplicate protein atom detected: "' +
+                      temp_atom.line.strip() +
+                      '". Not loading this duplicate.',
+                  );
+                  print("");
+                } else if (
+                  alt_loc != "" &&
+                  atom_already_loaded[key] != alt_loc
+                ) {
+                  var is_duplicate = true;
+                  self.printout(
+                    'WARNING: Alternate location of a non-protein atom detected: "' +
+                      temp_atom.line.strip() +
+                      '". Not loading this alternate location.',
+                  );
+                  print("");
+                }
               }
-              if (
-                !__in__(key, atom_already_loaded) ||
-                !__in__(temp_residue, protein_resnames)
-              ) {
-                atom_already_loaded.append(key);
+              if (!is_duplicate) {
+                if (!__in__(key, atom_already_loaded)) {
+                  atom_already_loaded[key] = alt_loc;
+                }
                 temp_atom.all_atoms_index = autoindex;
                 self.all_atoms[autoindex] = temp_atom;
                 if (
@@ -599,7 +611,7 @@ export var Mol = __class__("Mol", [object], {
       var last_key = "";
       for (var atom_index of self.all_atoms.py_keys()) {
         var atom = self.all_atoms[atom_index];
-        var key = atom.residue + "_" + str(atom.resid) + "_" + atom.chain;
+        var key = atom.residue + "_" + atom.resid_label() + "_" + atom.chain;
         if (first) {
           var curr_res = key;
           var first = false;
@@ -1109,6 +1121,28 @@ export var Mol = __class__("Mol", [object], {
       return false;
     });
   },
+  get nitrogen_in_sulfonamide_like_group() {
+    return __get__(this, function (self, atom_index) {
+      for (var neighbor_index of self.connected_heavy_atoms(atom_index)) {
+        if (self.all_atoms[neighbor_index].element != "S") {
+          continue;
+        }
+        var terminal_oxygens = 0;
+        for (var oxygen_index of self.connected_atoms_of_element(
+          neighbor_index,
+          "O",
+        )) {
+          if (len(self.connected_heavy_atoms(oxygen_index)) == 1) {
+            var terminal_oxygens = terminal_oxygens + 1;
+          }
+        }
+        if (terminal_oxygens >= 2) {
+          return true;
+        }
+      }
+      return false;
+    });
+  },
   get charges_arginine_like() {
     return __get__(this, function (self, atom_index, atom) {
       if (atom.element != "C" || atom.number_of_neighbors() != 3) {
@@ -1184,11 +1218,15 @@ export var Mol = __class__("Mol", [object], {
           var chrg = self.Charged(atom.coordinates, indexes, true);
           self.charges.append(chrg);
         }
-      } else if (num_neighors == 1 || atom.has_sp3_geometry(self)) {
+      } else if (
+        num_neighors < 4 &&
+        (num_neighors == 1 || atom.has_sp3_geometry(self))
+      ) {
         if (
           !self.atom_in_aromatic_ring(atom_index) &&
           !self.nitrogen_in_amide_like_group(atom_index) &&
-          !self.nitrogen_in_amidine_like_group(atom_index)
+          !self.nitrogen_in_amidine_like_group(atom_index) &&
+          !self.nitrogen_in_sulfonamide_like_group(atom_index)
         ) {
           var chrg = self.Charged(atom.coordinates, [atom_index], true);
           self.charges.append(chrg);
@@ -1297,7 +1335,7 @@ export var Mol = __class__("Mol", [object], {
       var last_key = "";
       for (var atom_index of self.all_atoms.py_keys()) {
         var atom = self.all_atoms[atom_index];
-        var key = atom.residue + "_" + str(atom.resid) + "_" + atom.chain;
+        var key = atom.residue + "_" + atom.resid_label() + "_" + atom.chain;
         if (first) {
           var curr_res = key;
           var first = false;
@@ -1628,7 +1666,7 @@ export var Mol = __class__("Mol", [object], {
       var last_key = "";
       for (var atom_index of self.all_atoms.py_keys()) {
         var atom = self.all_atoms[atom_index];
-        var key = atom.residue + "_" + str(atom.resid) + "_" + atom.chain;
+        var key = atom.residue + "_" + atom.resid_label() + "_" + atom.chain;
         if (first) {
           var curr_res = key;
           var first = false;
@@ -1896,7 +1934,7 @@ export var Mol = __class__("Mol", [object], {
       var last_key = "-99999_Z";
       for (var atom_index of self.all_atoms.py_keys()) {
         var atom = self.all_atoms[atom_index];
-        var key = str(atom.resid) + "_" + atom.chain;
+        var key = atom.resid_label() + "_" + atom.chain;
         if (key != last_key) {
           var last_key = key;
           resids.append(last_key);
@@ -1920,7 +1958,7 @@ export var Mol = __class__("Mol", [object], {
         if (atom_name != "N" && atom_name != "CA" && atom_name != "C") {
           continue;
         }
-        var key = str(atom.resid) + "_" + atom.chain;
+        var key = atom.resid_label() + "_" + atom.chain;
         if (!__in__(key, residue_backbone)) {
           residue_backbone[key] = dict({});
           residue_keys.append(key);
@@ -1976,7 +2014,7 @@ export var Mol = __class__("Mol", [object], {
           ) *
             180.0) /
           math.pi;
-        var key = str(current_n.resid) + "_" + current_n.chain;
+        var key = current_n.resid_label() + "_" + current_n.chain;
         if (phi > -145 && phi < -35 && psi > -70 && psi < 50) {
           structure[key] = "ALPHA";
         }
@@ -1989,7 +2027,7 @@ export var Mol = __class__("Mol", [object], {
       }
       for (var atom_index of self.all_atoms.py_keys()) {
         var atom = self.all_atoms[atom_index];
-        var key = str(atom.resid) + "_" + atom.chain;
+        var key = atom.resid_label() + "_" + atom.chain;
         atom.structure = structure[key];
       }
       var ca_list = [];
@@ -2013,6 +2051,7 @@ export var Mol = __class__("Mol", [object], {
               var other_CA_atom = self.all_atoms[other_CA_atom_index];
               if (
                 other_CA_atom.structure == "ALPHA" &&
+                other_CA_atom.chain == CA_atom.chain &&
                 (other_CA_atom.resid - 3 == CA_atom.resid ||
                   other_CA_atom.resid + 3 == CA_atom.resid) &&
                 other_CA_atom.coordinates.dist_to(CA_atom.coordinates) < 6.0
@@ -2164,10 +2203,12 @@ export var Mol = __class__("Mol", [object], {
             for (var other_CA_atom_index of ca_list) {
               if (other_CA_atom_index != CA_atom_index) {
                 var other_CA_atom = self.all_atoms[other_CA_atom_index];
+                var on_another_strand =
+                  other_CA_atom.chain != CA_atom.chain ||
+                  fabs(other_CA_atom.resid - CA_atom.resid) > 2;
                 if (
                   other_CA_atom.structure == "BETA" &&
-                  other_CA_atom.chain == CA_atom.chain &&
-                  fabs(other_CA_atom.resid - CA_atom.resid) > 2 &&
+                  on_another_strand &&
                   CA_atom.coordinates.dist_to(other_CA_atom.coordinates) < 6.0
                 ) {
                   var another_beta_is_close = true;

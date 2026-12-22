@@ -194,10 +194,6 @@ export var _get_all_interactions = function (parameters) {
     parameters.params["metal_coordination_dist_cutoff"],
     pi_padding,
   );
-  for (var key of all_interacts["cat_pi"]["counts"].py_keys()) {
-    all_interacts["pi_pi"]["counts"][key] =
-      all_interacts["cat_pi"]["counts"][key];
-  }
   _write_main(
     parameters,
     ligand,

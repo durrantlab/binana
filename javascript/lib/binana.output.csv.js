@@ -144,8 +144,8 @@ export var _recurse = function (pre_commas, data, csv) {
   var py_keys = list(data.py_keys());
   py_keys.py_sort();
   for (var key of py_keys) {
-    var key = _sanitize(key);
     var val = data[key];
+    var key = _sanitize(key);
     csv += pre_commas + key;
     var single_types = [int, float, str];
     if (__in__(py_typeof(val), single_types)) {

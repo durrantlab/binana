@@ -279,12 +279,17 @@ export var _get_ligand_atom_types = function (
       value > 0
         ? str(value).__getslice__(null, 13, 1)
         : str(value).__getslice__(null, 14, 1);
-    var num_decimals = len(value2.py_split(".")[1]);
-    var value3 = round(value, num_decimals);
-    var value4 =
-      value3 > 0
-        ? str(value3).__getslice__(null, 13, 1)
-        : str(value3).__getslice__(null, 14, 1);
+    var value_parts = value2.py_split(".");
+    if (len(value_parts) < 2) {
+      var value4 = value2;
+    } else {
+      var num_decimals = len(value_parts[1]);
+      var value3 = round(value, num_decimals);
+      var value4 =
+        value3 > 0
+          ? str(value3).__getslice__(null, 13, 1)
+          : str(value3).__getslice__(null, 14, 1);
+    }
     var output =
       output +
       preface +
@@ -488,10 +493,10 @@ export var _get_t_stacking = function (pi_pi, output) {
   }
   return output;
 };
-export var _get_pi_cation = function (pi_pi, cat_pi, output) {
+export var _get_pi_cation = function (cat_pi, output) {
   var pi_cation = [];
-  for (var key of sorted(pi_pi["counts"].py_keys())) {
-    var value = pi_pi["counts"][key];
+  for (var key of sorted(cat_pi["counts"].py_keys())) {
+    var value = cat_pi["counts"][key];
     var together = key + "_" + str(value);
     if (__in__("CATION", together)) {
       pi_cation.append(together);
@@ -597,7 +602,7 @@ export var collect = function (
   var output = _get_hydrophobics(hydrophobics, output);
   var output = _get_pi_stacking(pi_pi, output);
   var output = _get_t_stacking(pi_pi, output);
-  var output = _get_pi_cation(pi_pi, cat_pi, output);
+  var output = _get_pi_cation(cat_pi, output);
   var output = _get_salt_bridges(salt_bridges, output);
   var output = _get_metal_coordinations(metal_coordinations, output);
   var output = output + preface + "\n";

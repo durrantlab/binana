@@ -306,11 +306,13 @@ export var _remove_extra_noh_hydrogen_bonds = function (
     var donor_coor = donor_atom.coordinates;
     var lig_donor_or_accept = bond_infos[0][1];
     var donor_mol = lig_donor_or_accept == "DONOR" ? ligand : receptor;
-    var num_neighbors = donor_atom.number_of_neighbors();
-    if (num_neighbors == 0) {
+    if (donor_atom.number_of_neighbors() == 0) {
       donor_mol.create_bond_by_distance(donor_atom);
-      var num_neighbors = donor_atom.number_of_neighbors();
     }
+    var heavy_neighbor_indices = donor_mol.connected_heavy_atoms(
+      donor_atom.all_atoms_index,
+    );
+    var num_neighbors = len(heavy_neighbor_indices);
     if (donor_atom.belongs_to_protein()) {
       var donor_has_sp3_geometry = donor_atom.has_sp3_geometry(donor_mol);
     } else {
@@ -319,7 +321,7 @@ export var _remove_extra_noh_hydrogen_bonds = function (
     }
     var donor_neighbor_coors = (function () {
       var __accu0__ = [];
-      for (var i of donor_atom.indecies_of_atoms_connecting) {
+      for (var i of heavy_neighbor_indices) {
         __accu0__.append(donor_mol.all_atoms[i].coordinates);
       }
       return __accu0__;
@@ -330,6 +332,9 @@ export var _remove_extra_noh_hydrogen_bonds = function (
     }
     if (donor_atom.element == "N") {
       var max_hydrogen_atoms = 3 - num_neighbors;
+    }
+    if (max_hydrogen_atoms < 0) {
+      var max_hydrogen_atoms = 0;
     }
     var scores_and_bond_infs = [];
     for (var bond_inf of bond_infos) {

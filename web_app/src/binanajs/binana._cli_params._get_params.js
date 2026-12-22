@@ -171,7 +171,6 @@ export var CommandLineParameters = __class__(
   [object],
   {
     __module__: __name__,
-    params: dict({}),
     get is_num() {
       return __get__(this, function (self, num) {
         try {
@@ -187,6 +186,7 @@ export var CommandLineParameters = __class__(
     },
     get __init__() {
       return __get__(this, function (self, parameters) {
+        self.params = dict({});
         self.params["close_contacts_dist1_cutoff"] =
           CLOSE_CONTACTS_DIST1_CUTOFF;
         self.params["close_contacts_dist2_cutoff"] =
@@ -221,7 +221,13 @@ export var CommandLineParameters = __class__(
         for (var index = 0; index < len(parameters); index++) {
           var item = parameters[index];
           if (len(item) > 0 && item[0] == "-") {
-            var key = item.py_replace("-", "");
+            var key = item;
+            while (len(key) > 0 && key[0] == "-") {
+              var key = key.__getslice__(1, null, 1);
+            }
+            if (index + 1 >= len(parameters)) {
+              continue;
+            }
             var value = self.is_num(parameters[index + 1]);
             if (__in__(key, list(self.params.py_keys()))) {
               self.params[key] = value;

@@ -150,13 +150,24 @@ __nest__(re, "", __module_re__);
 var __name__ = "binana.output.dictionary";
 export var _openFile = OpenFile;
 export var _atom_details_to_dict = function (details) {
-  return dict({
+  var res_id = details[2];
+  var insertion_code = "";
+  var last_char = res_id.__getslice__(len(res_id) - 1, null, 1);
+  if (!__in__(last_char, "-0123456789")) {
+    var insertion_code = last_char;
+    var res_id = res_id.__getslice__(null, len(res_id) - 1, 1);
+  }
+  var atom_dict = dict({
     chain: details[0].strip(),
-    resID: int(details[2]),
+    resID: int(res_id),
     resName: details[1],
     atomName: details[3],
     atomIndex: int(details[4]),
   });
+  if (insertion_code != "") {
+    atom_dict["insertionCode"] = insertion_code;
+  }
+  return atom_dict;
 };
 export var _get_close_atom_list = function (interaction_labels) {
   var interaction_list = [];
