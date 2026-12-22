@@ -2807,50 +2807,6 @@
     {
       "ligandAtoms": [
         {
-          "atomIndex": 2445,
-          "atomName": "P",
-          "chain": "E",
-          "resID": 317,
-          "resName": "RDF"
-        },
-        {
-          "atomIndex": 2435,
-          "atomName": "O1",
-          "chain": "E",
-          "resID": 317,
-          "resName": "RDF"
-        },
-        {
-          "atomIndex": 2446,
-          "atomName": "O1P",
-          "chain": "E",
-          "resID": 317,
-          "resName": "RDF"
-        },
-        {
-          "atomIndex": 2447,
-          "atomName": "O2P",
-          "chain": "E",
-          "resID": 317,
-          "resName": "RDF"
-        }
-      ],
-      "metrics": {
-        "distance": 3.1234485748928287
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 2475,
-          "atomName": "ZN",
-          "chain": "E",
-          "resID": 322,
-          "resName": "ZN"
-        }
-      ]
-    },
-    {
-      "ligandAtoms": [
-        {
           "atomIndex": 2448,
           "atomName": "N",
           "chain": "E",

@@ -168,3 +168,28 @@ two_leter_atom_names = [
     # "OS", "PA", "PD", "PM", "PO", "PR", "PT", "PU",
     # "SB", "SC", "SG", "SM", "SN", "SR",
 ]
+
+# Metals that assign_charges gives a positive charge to, so that they can take
+# part in cation-pi interactions. Shared with salt-bridge detection, which
+# excludes them: a lone metal ion close to a charged group is a coordination
+# bond, which binana.interactions.get_metal_coordinations already reports with
+# the better geometry, so counting it again as a salt bridge says nothing new.
+# This list is much shorter than the one metal-coordination detection uses (see
+# binana/interactions/_metal_coordination.py), so calcium, copper, nickel and
+# cobalt get coordination bonds but never a positive charge, and so take no
+# part in cation-pi interactions either. The list is left as it is because it is
+# what INTERACTIONS.md publishes and widening it would change results for every
+# structure containing one of those ions. Arsenic is in it although it is not a
+# metal and is usually covalently bound, which is the same decision seen from
+# the other side. Whether to reconcile the two lists is a question for the
+# maintainer rather than a defect to be fixed quietly.
+charged_metal_elements = [
+    "MG",
+    "MN",
+    "RH",
+    "ZN",
+    "FE",
+    "BI",
+    "AS",
+    "AG",
+]

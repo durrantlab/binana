@@ -149,6 +149,7 @@ import {
   _protein_hydro_bond_donors,
   _protein_rotatable_hydro_bond_donors,
   _required_protein_atom_names,
+  charged_metal_elements,
   protein_resnames,
 } from "./binana._structure.consts.js";
 import { _set_default } from "./binana._utils.shim.js";
@@ -1106,9 +1107,7 @@ export var Mol = __class__("Mol", [object], {
   },
   get charges_metals() {
     return __get__(this, function (self, atom_index, atom) {
-      if (
-        __in__(atom.element, ["MG", "MN", "RH", "ZN", "FE", "BI", "AS", "AG"])
-      ) {
+      if (__in__(atom.element, charged_metal_elements)) {
         var chrg = self.Charged(atom.coordinates, [atom_index], true);
         self.charges.append(chrg);
       }

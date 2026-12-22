@@ -454,12 +454,16 @@ CASES: List[Case] = [
         "protonate": False,
         "pdbqt": False,
         "prebuilt": True,
-        "expect": ["metalCoordinations", "saltBridges"],
+        "expect": ["metalCoordinations"],
         "expect_raw": [],
         "description": (
-            "Based on 2M30, carried over from BINANA's original test data. "
-            "Metal coordination together with a salt bridge involving the "
-            "metal, which the other metal cases do not cover."
+            "Based on 2M30, carried over from BINANA's original test data. A "
+            "zinc ion coordinated by an aspartate carboxylate and three "
+            "histidines, with nothing else in range. It once demonstrated a "
+            "salt bridge involving the metal as well; that contact is the "
+            "coordination bond seen a second time, so salt-bridge detection "
+            "now leaves lone metal ions out and this case covers coordination "
+            "alone."
         ),
         "ligand_smiles": None,
     },
@@ -470,11 +474,12 @@ CASES: List[Case] = [
         "protonate": False,
         "pdbqt": False,
         "prebuilt": True,
-        "expect": ["metalCoordinations", "saltBridges"],
+        "expect": ["metalCoordinations"],
         "expect_raw": [],
         "description": (
             "The METAL case with ligand and receptor exchanged, so that "
-            "interactions are detected from the opposite direction. Based on "
+            "interactions are detected from the opposite direction, including "
+            "the exclusion of a lone metal ion from salt bridges. Based on "
             "2M30."
         ),
         "ligand_smiles": None,

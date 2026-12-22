@@ -20,6 +20,7 @@ from binana._structure.consts import (
     _alternate_protein_resname,
     _protein_hydro_bond_donors,
     _protein_rotatable_hydro_bond_donors,
+    charged_metal_elements,
     protein_resnames,
     _required_protein_atom_names,
 )
@@ -921,19 +922,10 @@ class Mol:
     # ====================================
 
     def charges_metals(self, atom_index, atom):
-        # Works regardless of added hydrogens
-        #
-        # This list is much shorter than the one metal-coordination detection
-        # uses (see binana/interactions/_metal_coordination.py), so calcium,
-        # copper, nickel and cobalt get coordination bonds but never a positive
-        # charge, and so take part in no salt bridge or cation-pi interaction.
-        # The list is left as it is because it is what INTERACTIONS.md
-        # publishes and widening it would change results for every structure
-        # containing one of those ions. Arsenic is in it although it is not a
-        # metal and is usually covalently bound, which is the same decision
-        # seen from the other side. Whether to reconcile the two lists is a
-        # question for the maintainer rather than a defect to be fixed quietly.
-        if atom.element in ["MG", "MN", "RH", "ZN", "FE", "BI", "AS", "AG"]:
+        # Works regardless of added hydrogens. The elements, and why they are
+        # the ones they are, are in binana._structure.consts; salt-bridge
+        # detection reads the same list so that it can leave these charges out.
+        if atom.element in charged_metal_elements:
             chrg = self.Charged(atom.coordinates, [atom_index], True)
             self.charges.append(chrg)
 

@@ -70,6 +70,14 @@
      than convention at 4 angstroms, and real bent bonds were discarded. The
      slack the heavy-atom scoring allows an acceptor is derived from this
      cutoff, so hydrogen-free structures report more bonds as well.
+   - A lone metal ion is no longer reported as one half of a salt bridge. Such
+     a contact is a coordination bond, which metal coordinations already report
+     from the ion to the coordinating atom rather than to the center of a
+     charged group, so the salt bridge restated it with worse geometry: 1TLP
+     gave its phosphonate to the zinc at 3.12 angstroms as a salt bridge while
+     the coordination entries gave 1.75 and 3.40 for the same atoms. These ions
+     keep their charge, so a metal over an aromatic ring is still a cation-pi
+     interaction.
    - Halogen bonds no longer share the hydrogen-bond angle cutoff. The new
      `halogen_bond_angle_cutoff` defaults to 40 degrees of deviation, which is
      140 degrees at the halogen. A halogen bond is a sigma-hole interaction

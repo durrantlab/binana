@@ -410,6 +410,43 @@ def test_salt_bridges_involve_a_chargeable_residue(
 
 
 @pytest.mark.parametrize("case,variant", all_case_variants(), ids=case_variant_ids())
+def test_salt_bridges_exclude_lone_metal_ions(
+    case: Case, variant: str, results: ResultCache
+) -> None:
+    """Asserts no salt bridge is reported against a bare metal ion.
+
+    A metal ion near a charged group is making a coordination bond, which
+    metalCoordinations reports with better geometry: ion to atom, where a salt
+    bridge measures ion to the center of the whole group. Reporting the same
+    contact under both headings inflated the tally without adding anything, so
+    these ions are left out of salt-bridge detection while keeping their charge
+    for cation-pi interactions. 1TLP reported its phosphonate to the zinc at
+    3.12 angstroms as a salt bridge while the coordination entries gave 1.75
+    and 3.40 for the same atoms.
+
+    Args:
+        case: The complex under test.
+        variant: The variant under test.
+        results: The session-wide analysis cache.
+    """
+
+    data = results.get(case, variant)
+    for entry in _entries(data, "saltBridges"):
+        for side in ["ligandAtoms", "receptorAtoms"]:
+            names = _atom_names(entry, side)
+            if len(names) != 1:
+                continue
+            assert names[0] not in _METALS, (
+                case["pdb_id"]
+                + " ("
+                + variant
+                + "): a salt bridge is reported against the lone "
+                + names[0]
+                + " ion, which metalCoordinations already covers"
+            )
+
+
+@pytest.mark.parametrize("case,variant", all_case_variants(), ids=case_variant_ids())
 def test_hydrophobic_contacts_are_between_carbons(
     case: Case, variant: str, results: ResultCache
 ) -> None:

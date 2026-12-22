@@ -11,9 +11,35 @@ from binana._utils.utils import (
     hashtable_entry_add_one,
 )  # , list_alphebetize_and_combine
 from binana._structure.mol import Mol
+from binana._structure.consts import charged_metal_elements
 
 # Be sure to update the corresponding function in
 # binana.interactions.__init__.py as well!
+
+
+def _is_lone_metal_ion(mol, charge):
+    """Reports whether a charged group is a single metal ion on its own.
+
+    A metal ion near a charged group is making a coordination bond, which
+    get_metal_coordinations already reports, and with better geometry: it
+    measures ion to atom, where a salt bridge measures ion to the center of the
+    whole group. Reporting the same contact twice inflated the tally and said
+    nothing new, so these charges are left out of salt-bridge detection. They
+    remain charges, since a metal over an aromatic ring is a cation-pi
+    interaction that no other category covers.
+
+    Args:
+        mol (binana._structure.mol.Mol): The molecule the charge belongs to.
+        charge (binana._structure.mol.Mol.Charged): The charged group.
+
+    Returns:
+        boolean: True if the group is one atom and that atom is a charged
+        metal.
+    """
+
+    if len(charge.indices) != 1:
+        return False
+    return mol.all_atoms[int(charge.indices[0])].element in charged_metal_elements
 
 
 def get_salt_bridges(ligand, receptor, cutoff=None):
@@ -51,7 +77,13 @@ def get_salt_bridges(ligand, receptor, cutoff=None):
     salt_bridge_labels = []
 
     for receptor_charge in receptor.charges:
+        if _is_lone_metal_ion(receptor, receptor_charge):
+            continue
+
         for ligand_charge in ligand.charges:
+            if _is_lone_metal_ion(ligand, ligand_charge):
+                continue
+
             dist = ligand_charge.coordinates.dist_to(receptor_charge.coordinates)
             if ligand_charge.positive != receptor_charge.positive and (dist < cutoff):
                 # so they have oppositve charges 4 is good cutoff for salt

@@ -137,6 +137,7 @@ import {
   tuple,
   zip,
 } from "./org.transcrypt.__runtime__.js";
+import { charged_metal_elements } from "./binana._structure.consts.js";
 import { Mol } from "./binana._structure.mol.js";
 import { hashtable_entry_add_one } from "./binana._utils.utils.js";
 import * as __module_binana__ from "./binana.js";
@@ -144,6 +145,15 @@ __nest__(binana, "", __module_binana__);
 import { SALT_BRIDGE_DIST_CUTOFF } from "./binana.interactions.default_params.js";
 import { _set_default } from "./binana._utils.shim.js";
 var __name__ = "binana.interactions._salt_bridges";
+export var _is_lone_metal_ion = function (mol, charge) {
+  if (len(charge.indices) != 1) {
+    return false;
+  }
+  return __in__(
+    mol.all_atoms[int(charge.indices[0])].element,
+    charged_metal_elements,
+  );
+};
 export var get_salt_bridges = function (ligand, receptor, cutoff) {
   if (
     typeof cutoff == "undefined" ||
@@ -156,7 +166,13 @@ export var get_salt_bridges = function (ligand, receptor, cutoff) {
   var pdb_salt_bridges = Mol();
   var salt_bridge_labels = [];
   for (var receptor_charge of receptor.charges) {
+    if (_is_lone_metal_ion(receptor, receptor_charge)) {
+      continue;
+    }
     for (var ligand_charge of ligand.charges) {
+      if (_is_lone_metal_ion(ligand, ligand_charge)) {
+        continue;
+      }
       var dist = ligand_charge.coordinates.dist_to(receptor_charge.coordinates);
       if (ligand_charge.positive != receptor_charge.positive && dist < cutoff) {
         var structure =

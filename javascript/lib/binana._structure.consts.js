@@ -270,5 +270,15 @@ export var two_leter_atom_names = [
   "AS",
   "LI",
 ];
+export var charged_metal_elements = [
+  "MG",
+  "MN",
+  "RH",
+  "ZN",
+  "FE",
+  "BI",
+  "AS",
+  "AG",
+];
 
 //# sourceMappingURL=binana._structure.consts.map

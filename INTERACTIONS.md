@@ -168,7 +168,10 @@ representative point to denote their location. For non-protein residues, BINANA
 searches for common functional groups or atoms that are known to be charged.
 Atoms containing the following names are assumed to be metal cations: MG, MN,
 RH, ZN, FE, BI, AS, AG. The identifying coordinate is centered on the metal
-cation itself. Sp3-hybridized amines (which could pick up a hydrogen atom) and
+cation itself. These cations take part in cation-pi interactions but not in
+salt bridges: a lone ion near a charged group is making a coordination bond,
+which BINANA reports under metal coordinations, measured from the ion to the
+coordinating atom rather than to the center of a group. Sp3-hybridized amines (which could pick up a hydrogen atom) and
 quaternary ammonium cations are also assumed to be charged; the representative
 coordinate is centered on the nitrogen atom. Imidamides where both of the
 constituent amines are primary, as in the guanidino group, are also fairly
