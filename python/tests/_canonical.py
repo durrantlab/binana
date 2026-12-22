@@ -81,8 +81,12 @@ CANONICAL: Dict[str, List[CanonicalInteraction]] = {
             "insertion_code": "",
             "ligand_atoms": [],
             "variants": _BOTH,
-            "basis": "Methotrexate's pteridine N1 to the Asp27 carboxylate, "
-            "the interaction that distinguishes it from folate.",
+            "basis": "Methotrexate's pteridine to the Asp27 carboxylate, the "
+            "interaction that distinguishes it from folate. BINANA credits the "
+            "2-amino group rather than N1, which is also a real contact: N1 "
+            "donates only because the ring is a diaminopteridinium, and a "
+            "protonated ring nitrogen is a protonation state that heavy atoms "
+            "cannot show.",
         },
         {
             "category": "saltBridges",
