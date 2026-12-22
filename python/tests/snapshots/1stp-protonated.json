@@ -8181,6 +8181,68 @@
           "chain": "A",
           "resID": 300,
           "resName": "BTN"
+        }
+      ],
+      "metrics": {
+        "angle": 48.03690417885932,
+        "distance": 3.8533536043296106
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 155,
+          "atomName": "ND2",
+          "chain": "A",
+          "resID": 23,
+          "resName": "ASN"
+        },
+        {
+          "atomIndex": 157,
+          "atomName": "HD21",
+          "chain": "A",
+          "resID": 23,
+          "resName": "ASN"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 12,
+          "atomName": "N1",
+          "chain": "A",
+          "resID": 300,
+          "resName": "BTN"
+        },
+        {
+          "atomIndex": 29,
+          "atomName": "H28",
+          "chain": "A",
+          "resID": 300,
+          "resName": "BTN"
+        }
+      ],
+      "metrics": {
+        "angle": 50.40771719960509,
+        "distance": 3.6828425163180682
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1652,
+          "atomName": "OD1",
+          "chain": "A",
+          "resID": 128,
+          "resName": "ASP"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 12,
+          "atomName": "N1",
+          "chain": "A",
+          "resID": 300,
+          "resName": "BTN"
         },
         {
           "atomIndex": 29,

@@ -9740,6 +9740,37 @@
     {
       "ligandAtoms": [
         {
+          "atomIndex": 2,
+          "atomName": "O1A",
+          "chain": "A",
+          "resID": 800,
+          "resName": "G39"
+        }
+      ],
+      "metrics": {
+        "angle": 56.16669342584696,
+        "distance": 3.6152712208076436
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 4246,
+          "atomName": "NH2",
+          "chain": "A",
+          "resID": 371,
+          "resName": "ARG"
+        },
+        {
+          "atomIndex": 4259,
+          "atomName": "HH22",
+          "chain": "A",
+          "resID": 371,
+          "resName": "ARG"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
           "atomIndex": 3,
           "atomName": "O1B",
           "chain": "A",
@@ -9810,6 +9841,37 @@
         }
       ],
       "metrics": {
+        "angle": 52.827887179122015,
+        "distance": 3.447848024492952
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 4245,
+          "atomName": "NH1",
+          "chain": "A",
+          "resID": 371,
+          "resName": "ARG"
+        },
+        {
+          "atomIndex": 4257,
+          "atomName": "HH12",
+          "chain": "A",
+          "resID": 371,
+          "resName": "ARG"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 3,
+          "atomName": "O1B",
+          "chain": "A",
+          "resID": 800,
+          "resName": "G39"
+        }
+      ],
+      "metrics": {
         "angle": 22.66545105537881,
         "distance": 2.7320347728387357
       },
@@ -9858,6 +9920,37 @@
           "chain": "A",
           "resID": 406,
           "resName": "TYR"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 10,
+          "atomName": "O10",
+          "chain": "A",
+          "resID": 800,
+          "resName": "G39"
+        }
+      ],
+      "metrics": {
+        "angle": 52.56506428259618,
+        "distance": 2.645918177117346
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1068,
+          "atomName": "NH2",
+          "chain": "A",
+          "resID": 152,
+          "resName": "ARG"
+        },
+        {
+          "atomIndex": 1080,
+          "atomName": "HH21",
+          "chain": "A",
+          "resID": 152,
+          "resName": "ARG"
         }
       ]
     },

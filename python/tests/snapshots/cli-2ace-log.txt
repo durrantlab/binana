@@ -10,7 +10,7 @@ Command-line parameters used:
          electrostatic_dist_cutoff      |             4.0            
           halogen_bond_dist_cutoff      |             5.5            
          hydrogen_bond_dist_cutoff      |             4.0            
-     hydrogen_halogen_bond_angle_cutoff |             40.0           
+     hydrogen_halogen_bond_angle_cutoff |             60.0           
             hydrogens_optimized         |            False           
           hydrophobic_dist_cutoff       |             4.0            
        metal_coordination_dist_cutoff   |             3.5            
@@ -119,9 +119,10 @@ Hydrogen bonds:
    -------------------|--------------------|---------------------|-------
          RECEPTOR     |      BACKBONE      |        ALPHA        |   1   
          RECEPTOR     |      BACKBONE      |        OTHER        |   2   
-         RECEPTOR     |      SIDECHAIN     |        OTHER        |   1   
+         RECEPTOR     |      SIDECHAIN     |        OTHER        |   2   
 
 Raw data:
+     A:ACH(998):O4(4148) - A:HIS(440):NE2(3409) - A:HIS(440):NE2(3409)
      A:ACH(998):O7(4150) - A:GLY(118):N(899) - A:GLY(118):N(899)
      A:ACH(998):O7(4150) - A:GLY(119):N(903) - A:GLY(119):N(903)
      A:ACH(998):O7(4150) - A:SER(200):OG(1533) - A:SER(200):OG(1533)
@@ -1596,6 +1597,37 @@ JSON Output:
   },
   "halogenBonds": [],
   "hydrogenBonds": [
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 4148,
+          "atomName": "O4",
+          "chain": "A",
+          "resID": 998,
+          "resName": "ACH"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 2.6010
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 3409,
+          "atomName": "NE2",
+          "chain": "A",
+          "resID": 440,
+          "resName": "HIS"
+        },
+        {
+          "atomIndex": 3409,
+          "atomName": "NE2",
+          "chain": "A",
+          "resID": 440,
+          "resName": "HIS"
+        }
+      ]
+    },
     {
       "ligandAtoms": [
         {

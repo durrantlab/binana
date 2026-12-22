@@ -70,6 +70,14 @@
      than convention at 4 angstroms, and real bent bonds were discarded. The
      slack the heavy-atom scoring allows an acceptor is derived from this
      cutoff, so hydrogen-free structures report more bonds as well.
+   - Halogen bonds no longer share the hydrogen-bond angle cutoff. The new
+     `halogen_bond_angle_cutoff` defaults to 40 degrees of deviation, which is
+     140 degrees at the halogen. A halogen bond is a sigma-hole interaction
+     directed along the extension of the carbon-halogen bond, and surveys put
+     the carbon-halogen-acceptor angle near 165 degrees, so the relaxed
+     hydrogen-bond cutoff admitted arrangements no definition accepts. The
+     older parameter keeps its name for compatibility and now applies to
+     hydrogen bonds alone.
    - A phenol is now recognized as a hydrogen-bond donor in structures without
      hydrogens. A terminal oxygen counts as a donor only if its carbon is sp3,
      which tells an alcohol from a carbonyl but left every phenol an acceptor

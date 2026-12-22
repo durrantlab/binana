@@ -99,7 +99,7 @@ also be specified: `-close_contacts_dist1_cutoff` `-close_contacts_dist2_cutoff`
 `-pi_stacking_angle_tolerance` `-T_stacking_angle_tolerance`
 `-T_stacking_closest_dist_cutoff` `-cation_pi_dist_cutoff`
 `-salt_bridge_dist_cutoff` `-metal_coordination_dist_cutoff`
-`-hydrogens_optimized`
+`-halogen_bond_angle_cutoff` `-hydrogens_optimized`
 
 For example, if you want to tell BINANA to detect only hydrogen bonds where the
 donor and acceptor are less than 3.0 angstroms distant, run:

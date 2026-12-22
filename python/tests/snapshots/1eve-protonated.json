@@ -8974,7 +8974,39 @@
     "N_O": 0.0
   },
   "halogenBonds": [],
-  "hydrogenBonds": [],
+  "hydrogenBonds": [
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 24,
+          "atomName": "O24",
+          "chain": "A",
+          "resID": 2001,
+          "resName": "E20"
+        }
+      ],
+      "metrics": {
+        "angle": 47.135115983955075,
+        "distance": 3.995321513971058
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 4402,
+          "atomName": "N",
+          "chain": "A",
+          "resID": 288,
+          "resName": "PHE"
+        },
+        {
+          "atomIndex": 4413,
+          "atomName": "H",
+          "chain": "A",
+          "resID": 288,
+          "resName": "PHE"
+        }
+      ]
+    }
+  ],
   "hydrophobicContacts": [
     {
       "ligandAtoms": [

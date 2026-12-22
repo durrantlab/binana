@@ -1266,6 +1266,70 @@
     {
       "ligandAtoms": [
         {
+          "atomIndex": 3360,
+          "atomName": "O3",
+          "chain": "H",
+          "resID": 229,
+          "resName": "STR"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.108848339819744
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 229,
+          "atomName": "NE2",
+          "chain": "L",
+          "insertionCode": "D",
+          "resID": 27,
+          "resName": "HIS"
+        },
+        {
+          "atomIndex": 229,
+          "atomName": "NE2",
+          "chain": "L",
+          "insertionCode": "D",
+          "resID": 27,
+          "resName": "HIS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 3378,
+          "atomName": "O20",
+          "chain": "H",
+          "resID": 229,
+          "resName": "STR"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.833853674829023
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1925,
+          "atomName": "N",
+          "chain": "H",
+          "resID": 33,
+          "resName": "GLY"
+        },
+        {
+          "atomIndex": 1925,
+          "atomName": "N",
+          "chain": "H",
+          "resID": 33,
+          "resName": "GLY"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
           "atomIndex": 3378,
           "atomName": "O20",
           "chain": "H",

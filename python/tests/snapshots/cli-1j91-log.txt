@@ -10,7 +10,7 @@ Command-line parameters used:
          electrostatic_dist_cutoff      |             4.0            
           halogen_bond_dist_cutoff      |             5.5            
          hydrogen_bond_dist_cutoff      |             4.0            
-     hydrogen_halogen_bond_angle_cutoff |             40.0           
+     hydrogen_halogen_bond_angle_cutoff |             60.0           
             hydrogens_optimized         |            False           
           hydrophobic_dist_cutoff       |             4.0            
        metal_coordination_dist_cutoff   |             3.5            
@@ -103,18 +103,25 @@ Active-site flexibility:
 Hydrogen bonds:
     Location of Donor | Sidechain/Backbone | Secondary Structure | Count 
    -------------------|--------------------|---------------------|-------
+          LIGAND      |      SIDECHAIN     |        OTHER        |   2   
+         RECEPTOR     |      BACKBONE      |        OTHER        |   1   
          RECEPTOR     |      SIDECHAIN     |         BETA        |   1   
 
 Raw data:
+     A:TBS(338):N5(5461) - A:ASP(175):N(1406) - A:ASP(175):N(1406)
+     A:TBS(338):N8(5464) - A:TBS(338):N8(5464) - A:ASP(175):OD2(1413)
      A:TBS(338):N9(5465) - A:LYS(68):NZ(516) - A:LYS(68):NZ(516)
+     A:TBS(338):N9(5465) - A:TBS(338):N9(5465) - A:ASP(175):OD2(1413)
 
 Halogen bonds:
     Location of Donor | Sidechain/Backbone | Secondary Structure | Count 
    -------------------|--------------------|---------------------|-------
-          LIGAND      |      SIDECHAIN     |        OTHER        |   1   
+          LIGAND      |      SIDECHAIN     |        OTHER        |   3   
 
 Raw data:
      A:TBS(338):C3(5459) - A:TBS(338):BR13(5469) - A:ARG(47):NE(346)
+     A:TBS(338):C3(5459) - A:TBS(338):BR13(5469) - A:ARG(47):NH1(348)
+     A:TBS(338):C3(5459) - A:TBS(338):BR13(5469) - A:ARG(47):NH2(349)
 
 Hydrophobic contacts (C-C):
     Sidechain/Backbone | Secondary Structure | Count 
@@ -1018,9 +1025,133 @@ JSON Output:
           "resName": "ARG"
         }
       ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 5459,
+          "atomName": "C3",
+          "chain": "A",
+          "resID": 338,
+          "resName": "TBS"
+        },
+        {
+          "atomIndex": 5469,
+          "atomName": "BR13",
+          "chain": "A",
+          "resID": 338,
+          "resName": "TBS"
+        }
+      ],
+      "metrics": {
+        "angle": 50.2630,
+        "distance": 5.3294
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 348,
+          "atomName": "NH1",
+          "chain": "A",
+          "resID": 47,
+          "resName": "ARG"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 5459,
+          "atomName": "C3",
+          "chain": "A",
+          "resID": 338,
+          "resName": "TBS"
+        },
+        {
+          "atomIndex": 5469,
+          "atomName": "BR13",
+          "chain": "A",
+          "resID": 338,
+          "resName": "TBS"
+        }
+      ],
+      "metrics": {
+        "angle": 46.5182,
+        "distance": 5.0226
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 349,
+          "atomName": "NH2",
+          "chain": "A",
+          "resID": 47,
+          "resName": "ARG"
+        }
+      ]
     }
   ],
   "hydrogenBonds": [
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 5461,
+          "atomName": "N5",
+          "chain": "A",
+          "resID": 338,
+          "resName": "TBS"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.8159
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1406,
+          "atomName": "N",
+          "chain": "A",
+          "resID": 175,
+          "resName": "ASP"
+        },
+        {
+          "atomIndex": 1406,
+          "atomName": "N",
+          "chain": "A",
+          "resID": 175,
+          "resName": "ASP"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 5464,
+          "atomName": "N8",
+          "chain": "A",
+          "resID": 338,
+          "resName": "TBS"
+        },
+        {
+          "atomIndex": 5464,
+          "atomName": "N8",
+          "chain": "A",
+          "resID": 338,
+          "resName": "TBS"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.8342
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1413,
+          "atomName": "OD2",
+          "chain": "A",
+          "resID": 175,
+          "resName": "ASP"
+        }
+      ]
+    },
     {
       "ligandAtoms": [
         {
@@ -1049,6 +1180,37 @@ JSON Output:
           "chain": "A",
           "resID": 68,
           "resName": "LYS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 5465,
+          "atomName": "N9",
+          "chain": "A",
+          "resID": 338,
+          "resName": "TBS"
+        },
+        {
+          "atomIndex": 5465,
+          "atomName": "N9",
+          "chain": "A",
+          "resID": 338,
+          "resName": "TBS"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.9483
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1413,
+          "atomName": "OD2",
+          "chain": "A",
+          "resID": 175,
+          "resName": "ASP"
         }
       ]
     }

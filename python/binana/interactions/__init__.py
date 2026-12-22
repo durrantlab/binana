@@ -18,6 +18,7 @@ from binana.interactions.default_params import (
     HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
     HYDROGEN_BOND_DIST_CUTOFF,
     HALOGEN_BOND_DIST_CUTOFF,
+    HALOGEN_BOND_ANGLE_CUTOFF,
     HYDROGENS_OPTIMIZED,
     HYDROPHOBIC_DIST_CUTOFF,
     PI_PADDING_DIST,
@@ -326,8 +327,10 @@ def get_halogen_bonds(ligand, receptor, dist_cutoff=None, angle_cutoff=None):
         receptor (binana._structure.mol.Mol): The receptor molecule to analyze.
         dist_cutoff (float, optional): The distance cutoff. Defaults to
             HALOGEN_BOND_DIST_CUTOFF.
-        angle_cutoff (float, optional): The angle cutoff. Defaults to
-            HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF.
+        angle_cutoff (float, optional): The angle cutoff, as a deviation from
+            linear. Defaults to HALOGEN_BOND_ANGLE_CUTOFF, which is stricter
+            than the hydrogen-bond cutoff because a halogen bond is far more
+            directional.
 
     Returns:
         dict: Contains the atom tallies ("counts"), a binana._structure.mol.Mol
@@ -336,7 +339,7 @@ def get_halogen_bonds(ligand, receptor, dist_cutoff=None, angle_cutoff=None):
     """
 
     dist_cutoff = _set_default(dist_cutoff, HALOGEN_BOND_DIST_CUTOFF)
-    angle_cutoff = _set_default(angle_cutoff, HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF)
+    angle_cutoff = _set_default(angle_cutoff, HALOGEN_BOND_ANGLE_CUTOFF)
 
     return _hydrogen_halogen_bonds.get_halogen_bonds(
         ligand, receptor, dist_cutoff, angle_cutoff
@@ -598,6 +601,7 @@ def get_all_interactions(
     hydrogen_bond_dist_cutoff=None,
     hydrogen_halogen_bond_angle_cutoff=None,
     halogen_bond_dist_cutoff=None,
+    halogen_bond_angle_cutoff=None,
     pi_pi_general_dist_cutoff=None,
     pi_stacking_angle_tol=None,
     t_stacking_angle_tol=None,
@@ -645,11 +649,15 @@ def get_all_interactions(
             cutoff. Defaults to HYDROPHOBIC_DIST_CUTOFF.
         hydrogen_bond_dist_cutoff (float, optional): The hydrogen-bond distance
             cutoff. Defaults to HYDROGEN_BOND_DIST_CUTOFF.
-        hydrogen_halogen_bond_angle_cutoff (float, optional): The hydrogen- and
-            halogen-bond angle cutoff. Defaults to
-            HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF.
+        hydrogen_halogen_bond_angle_cutoff (float, optional): The hydrogen-bond
+            angle cutoff, as a deviation from linear. Defaults to
+            HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF. The name is kept for
+            compatibility; halogen bonds take the parameter below.
         halogen_bond_dist_cutoff (float, optional): The halogen-bond distance
             cutoff. Defaults to HALOGEN_BOND_DIST_CUTOFF.
+        halogen_bond_angle_cutoff (float, optional): The halogen-bond angle
+            cutoff, as a deviation from linear. Defaults to
+            HALOGEN_BOND_ANGLE_CUTOFF.
         pi_pi_general_dist_cutoff (float, optional): The distance cutoff used
             for all pi-pi interactions (stacking and T-shaped). Defaults to
             PI_PI_INTERACTING_DIST_CUTOFF.
@@ -705,6 +713,9 @@ def get_all_interactions(
     hydrogen_halogen_bond_angle_cutoff = _set_default(
         hydrogen_halogen_bond_angle_cutoff, HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF
     )
+    halogen_bond_angle_cutoff = _set_default(
+        halogen_bond_angle_cutoff, HALOGEN_BOND_ANGLE_CUTOFF
+    )
     halogen_bond_dist_cutoff = _set_default(
         halogen_bond_dist_cutoff, HALOGEN_BOND_DIST_CUTOFF
     )
@@ -748,7 +759,7 @@ def get_all_interactions(
     )
 
     halogen_bonds = get_halogen_bonds(
-        ligand, receptor, halogen_bond_dist_cutoff, hydrogen_halogen_bond_angle_cutoff
+        ligand, receptor, halogen_bond_dist_cutoff, halogen_bond_angle_cutoff
     )
 
     metal_coordinations = get_metal_coordinations(

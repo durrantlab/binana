@@ -4923,6 +4923,37 @@
           "resName": "BEN"
         },
         {
+          "atomIndex": 15,
+          "atomName": "H14",
+          "chain": "A",
+          "resID": 1,
+          "resName": "BEN"
+        }
+      ],
+      "metrics": {
+        "angle": 57.64548168557434,
+        "distance": 3.7756590153243437
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 2472,
+          "atomName": "OD2",
+          "chain": "A",
+          "resID": 189,
+          "resName": "ASP"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 8,
+          "atomName": "N1",
+          "chain": "A",
+          "resID": 1,
+          "resName": "BEN"
+        },
+        {
           "atomIndex": 16,
           "atomName": "H15",
           "chain": "A",
@@ -4941,6 +4972,37 @@
           "chain": "A",
           "resID": 219,
           "resName": "GLY"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 9,
+          "atomName": "N2",
+          "chain": "A",
+          "resID": 1,
+          "resName": "BEN"
+        },
+        {
+          "atomIndex": 17,
+          "atomName": "H16",
+          "chain": "A",
+          "resID": 1,
+          "resName": "BEN"
+        }
+      ],
+      "metrics": {
+        "angle": 50.790743874816314,
+        "distance": 3.508731537179782
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 2471,
+          "atomName": "OD1",
+          "chain": "A",
+          "resID": 189,
+          "resName": "ASP"
         }
       ]
     },
@@ -4983,23 +5045,23 @@
           "chain": "A",
           "resID": 1,
           "resName": "BEN"
+        },
+        {
+          "atomIndex": 18,
+          "atomName": "H17",
+          "chain": "A",
+          "resID": 1,
+          "resName": "BEN"
         }
       ],
       "metrics": {
-        "angle": 64.3152628529586,
+        "angle": 59.815350705682576,
         "distance": 3.041720236971178
       },
       "receptorAtoms": [
         {
           "atomIndex": 2482,
           "atomName": "OG",
-          "chain": "A",
-          "resID": 190,
-          "resName": "SER"
-        },
-        {
-          "atomIndex": 2487,
-          "atomName": "HG",
           "chain": "A",
           "resID": 190,
           "resName": "SER"

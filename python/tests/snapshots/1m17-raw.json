@@ -1518,6 +1518,37 @@
     {
       "ligandAtoms": [
         {
+          "atomIndex": 2532,
+          "atomName": "O4",
+          "chain": "A",
+          "resID": 999,
+          "resName": "AQ4"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.2382926056797254
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 779,
+          "atomName": "N",
+          "chain": "A",
+          "resID": 772,
+          "resName": "GLY"
+        },
+        {
+          "atomIndex": 779,
+          "atomName": "N",
+          "chain": "A",
+          "resID": 772,
+          "resName": "GLY"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
           "atomIndex": 2536,
           "atomName": "N2",
           "chain": "A",
@@ -1540,6 +1571,37 @@
         {
           "atomIndex": 753,
           "atomName": "N",
+          "chain": "A",
+          "resID": 769,
+          "resName": "MET"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 2536,
+          "atomName": "N2",
+          "chain": "A",
+          "resID": 999,
+          "resName": "AQ4"
+        },
+        {
+          "atomIndex": 2536,
+          "atomName": "N2",
+          "chain": "A",
+          "resID": 999,
+          "resName": "AQ4"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.631984168467695
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 756,
+          "atomName": "O",
           "chain": "A",
           "resID": 769,
           "resName": "MET"

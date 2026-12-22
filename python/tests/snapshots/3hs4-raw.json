@@ -1318,6 +1318,37 @@
     {
       "ligandAtoms": [
         {
+          "atomIndex": 2099,
+          "atomName": "N1",
+          "chain": "A",
+          "resID": 701,
+          "resName": "AZM"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 2.8250516809432016
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1568,
+          "atomName": "OG1",
+          "chain": "A",
+          "resID": 199,
+          "resName": "THR"
+        },
+        {
+          "atomIndex": 1568,
+          "atomName": "OG1",
+          "chain": "A",
+          "resID": 199,
+          "resName": "THR"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
           "atomIndex": 2101,
           "atomName": "N3",
           "chain": "A",

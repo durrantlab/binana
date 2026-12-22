@@ -1401,6 +1401,37 @@
     {
       "ligandAtoms": [
         {
+          "atomIndex": 4148,
+          "atomName": "O4",
+          "chain": "A",
+          "resID": 998,
+          "resName": "ACH"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 2.6010947695153273
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 3409,
+          "atomName": "NE2",
+          "chain": "A",
+          "resID": 440,
+          "resName": "HIS"
+        },
+        {
+          "atomIndex": 3409,
+          "atomName": "NE2",
+          "chain": "A",
+          "resID": 440,
+          "resName": "HIS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
           "atomIndex": 4150,
           "atomName": "O7",
           "chain": "A",

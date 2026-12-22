@@ -24,12 +24,25 @@ HYDROGEN_BOND_DIST_CUTOFF = 4.0
 """float: Donor/acceptor distance cutoff for hydrogen bonds."""
 
 HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF = 60.0
-"""float: Donor-hydrogen-acceptor or donor-halogen-acceptor angle cutoff, in
-degrees, measured as the deviation from a linear arrangement, for hydrogen and
-halogen bonds. 60 degrees of deviation is 120 degrees at the hydrogen, which is
-the floor most tools use, and it matches the liberal 4 angstrom distance cutoff
-above: the previous 40 degrees was stricter than convention on angle while the
-distance stayed looser than convention, so real bent bonds were discarded."""
+"""float: Donor-hydrogen-acceptor angle cutoff, in degrees, measured as the
+deviation from a linear arrangement. 60 degrees of deviation is 120 degrees at
+the hydrogen, which is the floor most tools use, and it matches the liberal 4
+angstrom distance cutoff above: the previous 40 degrees was stricter than
+convention on angle while the distance stayed looser than convention, so real
+bent bonds were discarded. The name keeps its reference to halogen bonds, which
+once shared this cutoff, so that existing scripts and command lines carry on
+working; halogen bonds now use HALOGEN_BOND_ANGLE_CUTOFF instead."""
+
+HALOGEN_BOND_ANGLE_CUTOFF = 40.0
+"""float: Donor-halogen-acceptor angle cutoff, in degrees, measured as the
+deviation from a linear arrangement. A halogen bond is far more directional
+than a hydrogen bond, the sigma hole lying along the extension of the
+carbon-halogen bond, so it does not take the hydrogen-bond cutoff above.
+Surveys of biological structures put the carbon-halogen-acceptor angle near 165
+degrees (Auffinger et al., Proc Natl Acad Sci USA 2004, 101:16789-16794), and
+the favorable range is commonly given as 140 to 180 degrees with a steep
+dependence on angle. 40 degrees of deviation is the loose end of that range;
+IUPAC-following surveys use a floor of 120 degrees, which would be 60."""
 
 HYDROGENS_OPTIMIZED = False
 """boolean: Whether the hydrogen atoms of the input structures were optimized

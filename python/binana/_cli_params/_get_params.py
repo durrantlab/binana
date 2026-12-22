@@ -14,6 +14,7 @@ from binana.interactions.default_params import (
     HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
     HYDROGEN_BOND_DIST_CUTOFF,
     HALOGEN_BOND_DIST_CUTOFF,
+    HALOGEN_BOND_ANGLE_CUTOFF,
     HYDROGENS_OPTIMIZED,
     HYDROPHOBIC_DIST_CUTOFF,
     LIGAND,
@@ -107,6 +108,7 @@ class CommandLineParameters:
             HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF
         )
         self.params["halogen_bond_dist_cutoff"] = HALOGEN_BOND_DIST_CUTOFF
+        self.params["halogen_bond_angle_cutoff"] = HALOGEN_BOND_ANGLE_CUTOFF
         self.params["hydrogens_optimized"] = HYDROGENS_OPTIMIZED
         self.params["pi_padding_dist"] = PI_PADDING_DIST
         self.params["pi_pi_interacting_dist_cutoff"] = PI_PI_INTERACTING_DIST_CUTOFF

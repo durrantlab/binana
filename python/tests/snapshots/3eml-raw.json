@@ -1834,6 +1834,37 @@
           "resName": "ASN"
         }
       ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 3547,
+          "atomName": "O25",
+          "chain": "A",
+          "resID": 401,
+          "resName": "ZMA"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.3007453703671206
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 3034,
+          "atomName": "ND2",
+          "chain": "A",
+          "resID": 253,
+          "resName": "ASN"
+        },
+        {
+          "atomIndex": 3034,
+          "atomName": "ND2",
+          "chain": "A",
+          "resID": 253,
+          "resName": "ASN"
+        }
+      ]
     }
   ],
   "hydrophobicContacts": [

@@ -493,10 +493,11 @@ CANONICAL: Dict[str, List[CanonicalInteraction]] = {
             "resid": 152,
             "insertion_code": "",
             "ligand_atoms": [],
-            "variants": _RAW_ONLY,
-            "basis": "The acetamido carbonyl accepting from Arg152. Reported "
-            "for the hydrogen-free variant only: with hydrogens the measured "
-            "angle at Arg152 falls outside the cutoff.",
+            "variants": _BOTH,
+            "basis": "The acetamido carbonyl accepting from Arg152, a bent "
+            "bond at about 128 degrees at the hydrogen. The protonated variant "
+            "reported nothing until the angle cutoff was relaxed to the "
+            "conventional 120 degree floor.",
         },
     ],
     "2ace": [

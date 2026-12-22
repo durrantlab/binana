@@ -151,8 +151,14 @@ bond donors include O-X, N-X, S-X, and C-X, where X is I, Br, Cl, or F. Oxygen,
 nitrogen, and sulfur atoms can act as halogen-bond acceptors. A halogen bond is
 identified if the halogen-bond donor comes within `halogen_bond_dist_cutoff`
 angstroms of the halogen-bond acceptor, and the angle formed between the donor,
-the halogen atom, and the acceptor is no greater than
-`hydrogen_halogen_bond_angle_cutoff` degrees. 
+the halogen atom, and the acceptor departs from linear by no more than
+`halogen_bond_angle_cutoff` degrees. That cutoff is separate from the
+hydrogen-bond one, and stricter: a halogen bond is a sigma-hole interaction,
+directed along the extension of the carbon-halogen bond, and surveys of
+biological structures put the carbon-halogen-acceptor angle near 165 degrees.
+Note that the distance is measured from the carbon, the halogen-bond donor,
+rather than from the halogen itself, which is why its cutoff is larger than a
+halogen-to-acceptor distance would need to be. 
 
 # Salt bridges
 
@@ -290,7 +296,8 @@ AutoDockTools scripts used to generate the input PDBQT files.
 | hydrogen_bond_dist_cutoff           | 4.0 Å  | Donor/acceptor distance cutoff for hydrogen bonds.
 | hydrogen_halogen_bond_angle_cutoff  | 60.0°  | Donor-hydrogen-acceptor or donor-halogen-acceptor angle cutoff, in degrees, measured as the deviation from linear. 60 degrees of deviation is 120 degrees at the hydrogen, the floor most tools use.
 | hydrogens_optimized                 | false  | Whether the hydrogen atoms were optimized in the context of the complex. When false, donors whose hydrogen direction turns about a single bond, such as hydroxyls, are judged on heavy-atom geometry rather than on the measured angle.
-| halogen_bond_dist_cutoff            | 5.5 Å  | Donor/acceptor distance cutoff for halogen bonds.
+| halogen_bond_dist_cutoff            | 5.5 Å  | Donor/acceptor distance cutoff for halogen bonds, measured from the carbon rather than the halogen.
+| halogen_bond_angle_cutoff           | 40.0°  | Donor-halogen-acceptor angle cutoff, in degrees, measured as the deviation from linear. Stricter than the hydrogen-bond cutoff, a halogen bond being far more directional.
 | salt_bridge_dist_cutoff             | 5.5 Å  | Charged-moiety/charged-moiety distance cutoff for salt-bridge interactions.
 | pi_padding_dist                     | 0.75 Å | Aromatic-ring padding. For the purpose of detecting interactions, this value is added to a given atomatic ring's actual radius.
 | pi_pi_interacting_dist_cutoff       | 7.5 Å  | Ring-center distance cutoff for detecting pi-pi stacking and T-shaped interactions.

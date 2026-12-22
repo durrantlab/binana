@@ -4246,6 +4246,37 @@
     {
       "ligandAtoms": [
         {
+          "atomIndex": 16,
+          "atomName": "O1",
+          "chain": "A",
+          "resID": 1,
+          "resName": "CHT"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.0883751391306076
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 124,
+          "atomName": "NZ",
+          "chain": "A",
+          "resID": 94,
+          "resName": "LYS"
+        },
+        {
+          "atomIndex": 124,
+          "atomName": "NZ",
+          "chain": "A",
+          "resID": 94,
+          "resName": "LYS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
           "atomIndex": 20,
           "atomName": "O6",
           "chain": "A",

@@ -10,7 +10,7 @@ Command-line parameters used:
          electrostatic_dist_cutoff      |             4.0            
           halogen_bond_dist_cutoff      |             5.5            
          hydrogen_bond_dist_cutoff      |             4.0            
-     hydrogen_halogen_bond_angle_cutoff |             40.0           
+     hydrogen_halogen_bond_angle_cutoff |             60.0           
             hydrogens_optimized         |            False           
           hydrophobic_dist_cutoff       |             4.0            
        metal_coordination_dist_cutoff   |             3.5            
@@ -135,12 +135,13 @@ Hydrogen bonds:
    -------------------|--------------------|---------------------|-------
          RECEPTOR     |      BACKBONE      |        OTHER        |   1   
          RECEPTOR     |      SIDECHAIN     |         BETA        |   4   
-         RECEPTOR     |      SIDECHAIN     |        OTHER        |   1   
+         RECEPTOR     |      SIDECHAIN     |        OTHER        |   2   
 
 Raw data:
      A:AZM(701):N1(2099) - A:HIS(94):NE2(739) - A:HIS(94):NE2(739)
      A:AZM(701):N1(2099) - A:HIS(96):NE2(760) - A:HIS(96):NE2(760)
      A:AZM(701):N1(2099) - A:HIS(119):ND1(942) - A:HIS(119):ND1(942)
+     A:AZM(701):N1(2099) - A:THR(199):OG1(1568) - A:THR(199):OG1(1568)
      A:AZM(701):N3(2101) - A:THR(200):OG1(1575) - A:THR(200):OG1(1575)
      A:AZM(701):O1(2103) - A:THR(199):N(1563) - A:THR(199):N(1563)
      A:AZM(701):O3(2105) - A:GLN(92):NE2(718) - A:GLN(92):NE2(718)
@@ -1511,6 +1512,37 @@ JSON Output:
           "chain": "A",
           "resID": 119,
           "resName": "HIS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 2099,
+          "atomName": "N1",
+          "chain": "A",
+          "resID": 701,
+          "resName": "AZM"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 2.8250
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1568,
+          "atomName": "OG1",
+          "chain": "A",
+          "resID": 199,
+          "resName": "THR"
+        },
+        {
+          "atomIndex": 1568,
+          "atomName": "OG1",
+          "chain": "A",
+          "resID": 199,
+          "resName": "THR"
         }
       ]
     },
