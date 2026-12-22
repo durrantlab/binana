@@ -72,6 +72,9 @@ export var _get_coor_mol_dists = function (atom, coor, mol_all_atoms, max_dist_s
 			continue;
 		}
 		var dist = sqrt (summed);
+		if (dist < 0.1) {
+			continue;
+		}
 		var val = tuple ([atom, mol_atom, dist]);
 		dist_inf_list.append (val);
 	}

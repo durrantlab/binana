@@ -231,3 +231,42 @@ def test_t_stacking_reports_the_distance_between_ring_centers() -> None:
         "The rings are perpendicular, but the interaction reports an angle of "
         + "%.4f" % float(angle)
     )
+
+
+def test_a_receptor_still_containing_its_ligand_does_not_stop_an_analysis() -> None:
+    """Asserts a duplicated ligand in the receptor file does not crash BINANA.
+
+    Leaving the ligand in the receptor is an easy mistake, and it puts a
+    receptor atom at the same position as a ligand atom. Every such pair has a
+    separation of zero, which the electrostatic sum divides by, raising
+    ZeroDivisionError before any result is produced. Those pairs are the same
+    atom counted twice, so they are no longer reported at all.
+    """
+
+    ligand = [
+        _atom_record("HETATM", 1, "C1", "LIG", 301, 5.0, 0.0, 0.0, "C"),
+        _atom_record("HETATM", 2, "O1", "LIG", 301, 6.4, 0.0, 0.0, "O"),
+    ]
+    receptor = [
+        _atom_record("ATOM  ", 1, "CA", "ALA", 1, 2.0, 0.0, 0.0, "C"),
+        _atom_record("ATOM  ", 2, "C", "ALA", 1, 3.2, 0.0, 0.0, "C"),
+    ] + ligand
+
+    data = _analyze(ligand, receptor)
+
+    contacts = data["closeContacts"]
+    assert (
+        isinstance(contacts, list) and contacts
+    ), "The analysis found no close contacts at all"
+
+    for contact in contacts:
+        assert isinstance(contact, dict)
+        metrics = contact["metrics"]
+        assert isinstance(metrics, dict)
+        distance = metrics["distance"]
+        assert isinstance(distance, (int, float))
+        assert distance > 0.1, (
+            "A contact was reported at "
+            + "%.3f" % float(distance)
+            + " angstroms, so an atom was paired with a copy of itself"
+        )

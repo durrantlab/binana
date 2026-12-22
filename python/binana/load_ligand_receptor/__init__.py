@@ -187,6 +187,15 @@ def _get_coor_mol_dists(atom, coor, mol_all_atoms, max_dist_sqr, dist_inf_list):
 
         dist = sqrt(summed)
 
+        if dist < 0.1:
+            # A ligand atom and a receptor atom at the same position are the
+            # same atom counted twice, which happens when the receptor file
+            # still contains the ligand, or when alternate conformations are
+            # left in place. Reporting the pair would put a zero-distance
+            # contact in the output, and dividing by that distance, as the
+            # electrostatic sum does, raises ZeroDivisionError.
+            continue
+
         val = (atom, mol_atom, dist)
         # _ligand_receptor_dists_cache[key] = val
         dist_inf_list.append(val)

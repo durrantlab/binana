@@ -37,6 +37,7 @@ export var Mol =  __class__ ('Mol', [object], {
 		self.aromatic_rings = [];
 		self.charges = [];
 		self.has_hydrogens = false;
+		self.has_partial_charges = false;
 		self.index_of_last_added_atom = -(1);
 	});},
 	get load_pdb_from_text () {return __get__ (this, function (self, text_content, filename_to_use, min_x, max_x, min_y, max_y, min_z, max_z) {
@@ -132,6 +133,9 @@ export var Mol =  __class__ ('Mol', [object], {
 				if (!(self.has_hydrogens) && temp_atom.element == 'H') {
 					self.has_hydrogens = true;
 				}
+				if (!(self.has_partial_charges) && temp_atom.charge != 0.0) {
+					self.has_partial_charges = true;
+				}
 				var temp_x = temp_atom.coordinates.x;
 				var temp_y = temp_atom.coordinates.y;
 				var temp_z = temp_atom.coordinates.z;
@@ -173,6 +177,10 @@ export var Mol =  __class__ ('Mol', [object], {
 		self.assign_charges ();
 		if (!(self.has_hydrogens)) {
 			self.printout ('WARNING: Detected molecule with no hydrogen atoms. Did you forget to add them? Adding hydrogen atoms improves salt-bridge and hydrogen-bond detection.');
+			print ('');
+		}
+		if (!(self.has_partial_charges)) {
+			self.printout ('WARNING: Detected molecule with no partial charges. Summed electrostatic energies will all be zero. Partial charges are present in PDBQT files, not PDB files.');
 			print ('');
 		}
 	});},
@@ -1268,55 +1276,59 @@ export var Mol =  __class__ ('Mol', [object], {
 			}
 			return dict (__accu0__);
 		}) ();
-		var atoms = [];
+		var residue_keys = [];
+		var residue_backbone = dict ({});
 		for (var atom_index of self.all_atoms.py_keys ()) {
 			var atom = self.all_atoms [atom_index];
-			if (atom.side_chain_or_backbone () == 'BACKBONE') {
-				if (len (atoms) < 8) {
-					atoms.append (atom);
-				}
-				else {
-					atoms.py_pop (0);
-					atoms.append (atom);
-					if (atoms [0].resid == atoms [1].resid && atoms [0].resid == atoms [2].resid && atoms [0].resid == atoms [3].resid && atoms [0].resid != atoms [4].resid && atoms [4].resid == atoms [5].resid && atoms [4].resid == atoms [6].resid && atoms [4].resid == atoms [7].resid && atoms [0].resid + 1 == atoms [7].resid && atoms [0].chain == atoms [7].chain) {
-						var resid1 = atoms [0].resid;
-						var resid2 = atoms [7].resid;
-						for (var atom of atoms) {
-							if (atom.resid == resid1 && atom.atom_name.strip () == 'N') {
-								var first_n = atom;
-							}
-							if (atom.resid == resid1 && atom.atom_name.strip () == 'C') {
-								var first_c = atom;
-							}
-							if (atom.resid == resid1 && atom.atom_name.strip () == 'CA') {
-								var first_ca = atom;
-							}
-							if (atom.resid == resid2 && atom.atom_name.strip () == 'N') {
-								var second_n = atom;
-							}
-							if (atom.resid == resid2 && atom.atom_name.strip () == 'C') {
-								var second_c = atom;
-							}
-							if (atom.resid == resid2 && atom.atom_name.strip () == 'CA') {
-								var second_ca = atom;
-							}
-						}
-						var phi = (dihedral (first_c.coordinates, second_n.coordinates, second_ca.coordinates, second_c.coordinates) * 180.0) / math.pi;
-						var psi = (dihedral (first_n.coordinates, first_ca.coordinates, first_c.coordinates, second_n.coordinates) * 180.0) / math.pi;
-						if (phi > -(145) && phi < -(35) && psi > -(70) && psi < 50) {
-							var key1 = (str (first_c.resid) + '_') + first_c.chain;
-							var key2 = (str (second_c.resid) + '_') + second_c.chain;
-							structure [key1] = 'ALPHA';
-							structure [key2] = 'ALPHA';
-						}
-						if (phi >= -(180) && phi < -(40) && psi <= 180 && psi > 90 || phi >= -(180) && phi < -(70) && psi <= -(165)) {
-							var key1 = (str (first_c.resid) + '_') + first_c.chain;
-							var key2 = (str (second_c.resid) + '_') + second_c.chain;
-							structure [key1] = 'BETA';
-							structure [key2] = 'BETA';
-						}
-					}
-				}
+			if (atom.side_chain_or_backbone () != 'BACKBONE') {
+				continue;
+			}
+			var atom_name = atom.atom_name.strip ();
+			if (atom_name != 'N' && atom_name != 'CA' && atom_name != 'C') {
+				continue;
+			}
+			var key = (str (atom.resid) + '_') + atom.chain;
+			if (!__in__ (key, residue_backbone)) {
+				residue_backbone [key] = dict ({});
+				residue_keys.append (key);
+			}
+			residue_backbone [key] [atom_name] = atom;
+		}
+		for (var position = 1; position < len (residue_keys) - 1; position++) {
+			var previous_atoms = residue_backbone [residue_keys [position - 1]];
+			var current_atoms = residue_backbone [residue_keys [position]];
+			var next_atoms = residue_backbone [residue_keys [position + 1]];
+			if (!__in__ ('C', previous_atoms) || !__in__ ('N', next_atoms)) {
+				continue;
+			}
+			if (!__in__ ('N', current_atoms) || !__in__ ('CA', current_atoms) || !__in__ ('C', current_atoms)) {
+				continue;
+			}
+			var previous_c = previous_atoms ['C'];
+			var current_n = current_atoms ['N'];
+			var current_ca = current_atoms ['CA'];
+			var current_c = current_atoms ['C'];
+			var next_n = next_atoms ['N'];
+			if (previous_c.chain != current_n.chain) {
+				continue;
+			}
+			if (next_n.chain != current_n.chain) {
+				continue;
+			}
+			if (previous_c.resid + 1 != current_n.resid) {
+				continue;
+			}
+			if (current_n.resid + 1 != next_n.resid) {
+				continue;
+			}
+			var phi = (dihedral (previous_c.coordinates, current_n.coordinates, current_ca.coordinates, current_c.coordinates) * 180.0) / math.pi;
+			var psi = (dihedral (current_n.coordinates, current_ca.coordinates, current_c.coordinates, next_n.coordinates) * 180.0) / math.pi;
+			var key = (str (current_n.resid) + '_') + current_n.chain;
+			if (phi > -(145) && phi < -(35) && psi > -(70) && psi < 50) {
+				structure [key] = 'ALPHA';
+			}
+			if (phi >= -(180) && phi < -(40) && psi <= 180 && psi > 90 || phi >= -(180) && phi < -(70) && psi <= -(165)) {
+				structure [key] = 'BETA';
 			}
 		}
 		for (var atom_index of self.all_atoms.py_keys ()) {
@@ -1403,6 +1415,13 @@ export var Mol =  __class__ ('Mol', [object], {
 						var change = true;
 					}
 					if (atom2.structure != 'ALPHA' && atom3.structure == 'ALPHA' && atom4.structure == 'ALPHA' && atom5.structure == 'ALPHA' && atom6.structure != 'ALPHA') {
+						self.set_structure_of_residue (atom3.chain, atom3.resid, 'OTHER');
+						self.set_structure_of_residue (atom4.chain, atom4.resid, 'OTHER');
+						self.set_structure_of_residue (atom5.chain, atom5.resid, 'OTHER');
+						var change = true;
+					}
+					if (atom1.structure != 'ALPHA' && atom2.structure == 'ALPHA' && atom3.structure == 'ALPHA' && atom4.structure == 'ALPHA' && atom5.structure == 'ALPHA' && atom6.structure != 'ALPHA') {
+						self.set_structure_of_residue (atom2.chain, atom2.resid, 'OTHER');
 						self.set_structure_of_residue (atom3.chain, atom3.resid, 'OTHER');
 						self.set_structure_of_residue (atom4.chain, atom4.resid, 'OTHER');
 						self.set_structure_of_residue (atom5.chain, atom5.resid, 'OTHER');

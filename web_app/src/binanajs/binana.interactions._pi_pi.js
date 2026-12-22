@@ -94,7 +94,7 @@ export var _pi_stacking = function (ligand, receptor, ligand_aromatic, receptor_
 			hashtable_entry_add_one (pi_pi_interactions, key);
 			pi_stacking_labels.append (_make_pi_pi_interaction_label (ligand, ligand_aromatic, receptor, receptor_aromatic, dict ({'distance': dist, 'angle': angle})));
 		}
-		var pi_stacking_detected = true;
+		var pi_stacking_detected = pi_pi;
 	}
 	else {
 		var pi_stacking_detected = false;
