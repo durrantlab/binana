@@ -72,6 +72,18 @@
      summed electrostatic energy is then zero.
    - CSV output no longer fails on a key containing a comma or a quotation
      mark.
+   - `CommandLineParameters` now gives each instance its own parameter dict,
+     rather than sharing one across every instance. Arguments from one run no
+     longer persist into the defaults of the next, which affected library
+     callers and anything analyzing several complexes in one process.
+   - A command-line flag given in last position, with no value after it, is now
+     reported among the unused arguments rather than raising an `IndexError`.
+   - Only the leading hyphens of a parameter name are stripped, rather than
+     every hyphen in it. No parameter name contains a hyphen, so this changes
+     nothing today; it keeps a hyphenated name from being mis-keyed if one is
+     ever added.
+   - The log no longer fails when a summed electrostatic energy is large or
+     small enough to format in scientific notation.
    - Removed a `debugger` statement from the web app's worker.
 
 5. Testing and development.
@@ -88,6 +100,10 @@
      insertion codes, and alternate locations are read, and added 1DBB, a
      Kabat-numbered antibody complex, to check insertion codes on deposited
      data.
+   - The logs of 2ACE and 3HS4 are now compared in full alongside 1J91's.
+     Between them they report cation-pi interactions, salt bridges, and metal
+     coordinations, none of which 1J91 has, and each table is also checked for
+     a body so that re-recording a snapshot cannot bless an empty one.
 
 6. Documentation.
    - `INTERACTIONS.md` now explains that the shortest alpha helix BINANA reports

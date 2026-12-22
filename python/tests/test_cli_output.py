@@ -16,9 +16,12 @@ after stripping echoed paths and rounding long decimals. That approach is
 reused here; what is new is that these fail rather than print, need no input
 files beyond the committed fixtures, and run without anyone pressing a key.
 
-One complex is compared in full, so the formats themselves are pinned. The
-others are checked structurally, which keeps the recorded text to a size worth
-committing while still exercising every writer on more than one structure.
+One complex is compared in full, so the formats themselves are pinned. Its log
+has no cation-pi interactions, salt bridges, or metal coordinations, so two
+further complexes have their logs compared as well, chosen between them to
+report all three. The rest are checked structurally, which keeps the recorded
+text to a size worth committing while still exercising every writer on more
+than one structure.
 """
 
 import json
@@ -37,6 +40,24 @@ _SNAPSHOT_CASE = "1J91"
 # Checked structurally. Between them these cover metal coordination, cation-pi,
 # and a PDBQT input, so every writer sees more than one kind of interaction.
 _STRUCTURAL_CASES = ["3HS4", "2ACE", "1HSG"]
+
+# Logs compared in full, beyond the fully compared complex. 1J91 reports no
+# cation-pi interactions, no salt bridges, and no metal coordinations, so its
+# log shows each of those sections empty and cannot catch a writer that fills
+# one of them with the wrong thing. Each table below is also asserted to have a
+# body, because re-recording a snapshot blesses whatever the writer currently
+# prints, and an empty table reads as a complex that simply has none.
+_LOG_SNAPSHOT_CASES = ["2ACE", "3HS4"]
+
+# The log sections each of those complexes must report, as the titles the log
+# gives them.
+_EXPECTED_LOG_SECTIONS = {
+    "2ACE": ["Cation-pi interactions", "Salt Bridges"],
+    "3HS4": ["Metal Coordinations", "Salt Bridges"],
+}
+
+# Sections whose table is commented out in the writer, leaving only raw data.
+_SECTIONS_WITHOUT_A_TABLE = ["Metal Coordinations"]
 
 # Written by -output_dir, which also produces its own CSV, JSON, and PDB
 # alongside the per-interaction files. They are listed explicitly so that a
@@ -132,6 +153,105 @@ def _cli_outputs(case: Case, variant: str, scratch: str) -> Dict[str, str]:
                 outputs[name] = normalize_text_output(handle.read(), scratch)
 
     return outputs
+
+
+def _log_has_section(log: str, title: str) -> bool:
+    """Reports whether the log contains a section with the given title.
+
+    Checked separately from the section's contents, because a section whose
+    table is commented out in the writer is followed immediately by a blank
+    line and so appears to have no contents at all.
+
+    Args:
+        log: The normalized contents of log.txt.
+        title: The section title, without its colon.
+
+    Returns:
+        True if a line holds exactly that title.
+    """
+
+    for line in log.split("\n"):
+        if line.strip() == title + ":":
+            return True
+    return False
+
+
+def _log_section(log: str, title: str) -> List[str]:
+    """Returns the lines of one titled section of the log.
+
+    Args:
+        log: The normalized contents of log.txt.
+        title: The section title, without its colon.
+
+    Returns:
+        The lines after the title, up to the next blank line. Empty if the
+        section is absent.
+    """
+
+    lines = log.split("\n")
+    for index in range(len(lines)):
+        if lines[index].strip() == title + ":":
+            section = []
+            for line in lines[index + 1 :]:
+                if line.strip() == "":
+                    break
+                section.append(line)
+            return section
+    return []
+
+
+def _log_table_rows(log: str, title: str) -> List[str]:
+    """Returns the body rows of one section's table.
+
+    The body is what a reader takes the answer from, and it is the part that
+    was empty when the cation-pi table read its counts from the wrong place,
+    so it is checked separately from the section merely being present.
+
+    Args:
+        log: The normalized contents of log.txt.
+        title: The section title, without its colon.
+
+    Returns:
+        The rows below the table's rule, excluding the header and the rule.
+    """
+
+    rows = []
+    past_rule = False
+    for line in _log_section(log, title):
+        if past_rule:
+            rows.append(line)
+        elif line.strip().startswith("---"):
+            past_rule = True
+    return rows
+
+
+def _log_raw_data(log: str, title: str) -> List[str]:
+    """Returns the raw-data lines a section lists below its table.
+
+    Args:
+        log: The normalized contents of log.txt.
+        title: The section title, without its colon.
+
+    Returns:
+        The interactions listed under the section's "Raw data:" heading.
+    """
+
+    lines = log.split("\n")
+    for index in range(len(lines)):
+        if lines[index].strip() != title + ":":
+            continue
+        for offset in range(index + 1, len(lines)):
+            if lines[offset].strip() == "Raw data:":
+                raw = []
+                for line in lines[offset + 1 :]:
+                    if line.strip() == "":
+                        break
+                    raw.append(line.strip())
+                return raw
+            # A later section began, so this one lists no raw data.
+            if lines[offset].strip().endswith(":") and lines[offset][:1] != " ":
+                break
+    return []
 
 
 @pytest.fixture(scope="module")
@@ -237,6 +357,101 @@ def test_cli_output_matches_snapshot(
     assert produced == expected, (
         name
         + " changed. Review the difference, then re-record with "
+        + "pytest --update-snapshots if it was intended."
+    )
+
+
+@pytest.fixture(scope="module")
+def log_snapshot_outputs(
+    tmp_path_factory: pytest.TempPathFactory,
+) -> Dict[str, Dict[str, str]]:
+    """Runs the command-line pipeline once per log-compared complex.
+
+    Args:
+        tmp_path_factory: pytest's temporary-directory factory.
+
+    Returns:
+        A mapping from PDB ID to the files that complex's run produced.
+    """
+
+    outputs = {}
+    for pdb_id in _LOG_SNAPSHOT_CASES:
+        scratch = str(tmp_path_factory.mktemp("cli-" + pdb_id.lower()))
+        outputs[pdb_id] = _cli_outputs(get_case(pdb_id), RAW_VARIANT, scratch)
+    return outputs
+
+
+@pytest.mark.parametrize("pdb_id", _LOG_SNAPSHOT_CASES)
+def test_cli_log_reports_each_expected_section(
+    pdb_id: str, log_snapshot_outputs: Dict[str, Dict[str, str]]
+) -> None:
+    """Asserts the log fills in the sections these complexes exist to show.
+
+    Args:
+        pdb_id: The complex to check.
+        log_snapshot_outputs: The files each run produced.
+    """
+
+    log = log_snapshot_outputs[pdb_id]["log.txt"]
+
+    for title in _EXPECTED_LOG_SECTIONS[pdb_id]:
+        assert _log_has_section(log, title), (
+            pdb_id + ": the log has no " + title + " section at all"
+        )
+        assert _log_raw_data(log, title), (
+            pdb_id + ": the log's " + title + " section lists no interactions"
+        )
+        if title in _SECTIONS_WITHOUT_A_TABLE:
+            continue
+        assert _log_table_rows(log, title), (
+            pdb_id
+            + ": the log's "
+            + title
+            + " table has a header and no body, so the counts never reached it"
+        )
+
+
+@pytest.mark.parametrize("pdb_id", _LOG_SNAPSHOT_CASES)
+def test_cli_log_matches_snapshot(
+    pdb_id: str,
+    log_snapshot_outputs: Dict[str, Dict[str, str]],
+    update_snapshots: bool,
+) -> None:
+    """Asserts each additional log is byte-for-byte what it was.
+
+    Only the log is compared for these complexes. The other formats are already
+    pinned on the fully compared complex, and recording them again here would
+    multiply the committed text without covering another writer.
+
+    Args:
+        pdb_id: The complex to compare.
+        log_snapshot_outputs: The files each run produced.
+        update_snapshots: Whether to record instead of compare.
+    """
+
+    path = os.path.join(SNAPSHOTS_DIR, "cli-" + pdb_id.lower() + "-log.txt")
+    produced = log_snapshot_outputs[pdb_id]["log.txt"]
+
+    if update_snapshots:
+        if not os.path.exists(SNAPSHOTS_DIR):
+            os.makedirs(SNAPSHOTS_DIR)
+        with open(path, "w") as handle:
+            handle.write(produced)
+        return
+
+    assert os.path.exists(path), (
+        "No snapshot at "
+        + os.path.relpath(path, os.path.dirname(__file__))
+        + ". Run pytest --update-snapshots and review the result before "
+        + "committing it."
+    )
+
+    with open(path) as handle:
+        expected = handle.read()
+
+    assert produced == expected, (
+        pdb_id
+        + " log changed. Review the difference, then re-record with "
         + "pytest --update-snapshots if it was intended."
     )
 

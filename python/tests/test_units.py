@@ -507,3 +507,134 @@ def test_coincident_atoms_do_not_crash_the_loader() -> None:
         "The duplicated atom should keep its real bond but not gain one to the "
         "atom it sits on, yet bonded to " + str(atoms["C1"]["bonded"])
     )
+
+
+def test_parameters_do_not_leak_between_instances() -> None:
+    """Asserts one instance's arguments do not become another's defaults.
+
+    The parameter dict was a class attribute, so every instance shared it.
+    Analyzing several complexes in one process, as a library caller or a script
+    does, silently carried the first run's cutoffs and paths into the next.
+    """
+
+    from binana._cli_params._get_params import CommandLineParameters
+
+    first = CommandLineParameters(
+        [
+            "run_binana.py",
+            "-receptor",
+            "first_receptor.pdb",
+            "-ligand",
+            "first_ligand.pdb",
+            "-salt_bridge_dist_cutoff",
+            "9.5",
+        ]
+    )
+    second = CommandLineParameters(["run_binana.py"])
+
+    assert (
+        second.params["receptor"] == ""
+    ), "The second instance inherited a receptor from the first: " + repr(
+        second.params["receptor"]
+    )
+    assert second.params["ligand"] == "", "The second instance inherited a ligand"
+    assert (
+        second.params["salt_bridge_dist_cutoff"] != 9.5
+    ), "The second instance inherited a cutoff from the first"
+    assert (
+        first.params["receptor"] == "first_receptor.pdb"
+    ), "Constructing the second instance changed the first"
+
+
+def test_a_trailing_flag_is_reported_rather_than_raising() -> None:
+    """Asserts a flag given last, with no value, is treated as a mistake.
+
+    Reading the value of the argument after it ran off the end of the list, so
+    a trailing flag raised IndexError instead of reaching the message that
+    tells the user which arguments were not understood.
+    """
+
+    from binana._cli_params._get_params import CommandLineParameters
+
+    parameters = CommandLineParameters(
+        [
+            "run_binana.py",
+            "-receptor",
+            "receptor.pdb",
+            "-ligand",
+            "ligand.pdb",
+            "-output_csv",
+        ]
+    )
+
+    assert (
+        "-output_csv" in parameters.error
+    ), "The trailing flag was not reported: " + repr(parameters.error)
+    assert (
+        parameters.params["receptor"] == "receptor.pdb"
+    ), "A valid parameter was lost alongside the trailing flag"
+    assert (
+        parameters.okay_to_proceed()
+    ), "A trailing flag should not stop a run that has both structures"
+
+
+def test_a_hyphenated_parameter_name_is_not_recognized() -> None:
+    """Asserts a hyphenated misspelling is reported rather than guessed at.
+
+    No parameter name contains a hyphen, so this passes both before and after
+    the key cleanup was narrowed to leading hyphens; it is here to pin the
+    behavior, since the narrower cleanup is what keeps it true if a parameter
+    with a hyphen is ever added.
+    """
+
+    from binana._cli_params._get_params import CommandLineParameters
+
+    parameters = CommandLineParameters(
+        [
+            "run_binana.py",
+            "-receptor",
+            "receptor.pdb",
+            "-ligand",
+            "ligand.pdb",
+            "-output-dir",
+            "some_directory",
+        ]
+    )
+
+    assert (
+        parameters.params["output_dir"] == ""
+    ), "A hyphenated misspelling set output_dir to " + repr(
+        parameters.params["output_dir"]
+    )
+    assert (
+        "-output-dir" in parameters.error
+    ), "The misspelled parameter was not reported: " + repr(parameters.error)
+
+
+def test_extreme_energies_do_not_break_the_log() -> None:
+    """Asserts the log prints energies that format in scientific notation.
+
+    The number of decimal places was counted from the text of the value, which
+    has no decimal point once the magnitude is extreme enough for Python to
+    format it as "1e-05". Such an energy raised IndexError and no log was
+    written at all.
+    """
+
+    from binana.output._log import _get_ligand_atom_types
+
+    energies = {
+        "counts": {
+            "A_B": 1.0e-05,
+            "C_D": -1.0e-05,
+            "E_F": 1234.56789,
+            "G_H": 0.0,
+        }
+    }
+
+    output = _get_ligand_atom_types({"C": 1}, energies, "")
+
+    assert "1e-05" in output, "A small energy is missing from the log"
+    assert "-1e-05" in output, "A small negative energy is missing from the log"
+    assert (
+        "1234.5679" in output or "1234.56789" in output
+    ), "An ordinary energy is no longer printed as it was"

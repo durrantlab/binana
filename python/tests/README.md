@@ -117,9 +117,15 @@ PDBQT. Five things are then verified.
   the dictionary-based tests touch. 1J91's log, CSV, PDB, and VMD state file are
   compared in full after echoed paths are stripped and long decimals rounded,
   which is how BINANA's legacy harness compared its own expected output; three
-  other complexes are checked for completeness. Each output option runs
-  separately, because writing the single-PDB output renames residues in the
-  molecules it was handed.
+  other complexes are checked for completeness. 1J91 reports no cation-pi
+  interactions, no salt bridges, and no metal coordinations, so its log shows
+  those three sections empty and cannot catch a writer that fills one of them
+  wrongly; the logs of 2ACE and 3HS4, which between them report all three, are
+  therefore compared in full as well. Each of those tables is also asserted to
+  have a body, because re-recording a snapshot blesses whatever the writer
+  currently prints, and an empty table is indistinguishable from a complex that
+  has none. Each output option runs separately, because writing the single-PDB
+  output renames residues in the molecules it was handed.
 - **Transpilation.** The Python library is compiled with Transcrypt into a
   temporary directory and run under Node on every fixture. Its output must
   match the Python library's. A clean compile is not enough on its own:

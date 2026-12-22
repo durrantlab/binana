@@ -156,10 +156,18 @@ def _get_ligand_atom_types(ligand_atom_types, electrostatic_energies, output):
         value = electrostatic_energies["counts"][key]
         key = key.split("_")
 
+        # The number of decimals comes from the truncated text, so that the
+        # printed value is rounded rather than cut mid-digit. A magnitude large
+        # or small enough to format in scientific notation ("1e-05") has no
+        # decimal point to count from, and is printed as it formats.
         value2 = str(value)[:13] if value > 0 else str(value)[:14]
-        num_decimals = len(value2.split(".")[1])
-        value3 = round(value, num_decimals)
-        value4 = str(value3)[:13] if value3 > 0 else str(value3)[:14]
+        value_parts = value2.split(".")
+        if len(value_parts) < 2:
+            value4 = value2
+        else:
+            num_decimals = len(value_parts[1])
+            value3 = round(value, num_decimals)
+            value4 = str(value3)[:13] if value3 > 0 else str(value3)[:14]
 
         output = (
             output

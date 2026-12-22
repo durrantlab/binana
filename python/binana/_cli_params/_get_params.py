@@ -49,8 +49,6 @@ Class CommmandLineParameters
 
 
 class CommandLineParameters:
-    params = {}
-
     def is_num(self, num):
         try:
             return float(num)
@@ -58,6 +56,10 @@ class CommandLineParameters:
             return num
 
     def __init__(self, parameters):
+
+        # Each instance gets its own dict. As a class attribute it was shared,
+        # so one instance's arguments persisted into the next one's defaults.
+        self.params = {}
 
         # first, set defaults
         self.params["close_contacts_dist1_cutoff"] = CLOSE_CONTACTS_DIST1_CUTOFF
@@ -93,8 +95,19 @@ class CommandLineParameters:
         for index in range(len(parameters)):
             item = parameters[index]
             if len(item) > 0 and item[0] == "-":
-                # so it's a parameter key value
-                key = item.replace("-", "")
+                # Strip only the leading hyphens, so that a name's own hyphens
+                # stay part of it. No parameter name contains one today, which
+                # is why removing every hyphen went unnoticed.
+                key = item
+                while len(key) > 0 and key[0] == "-":
+                    key = key[1:]
+
+                # A flag in last position has no value after it, which is a
+                # mistake on the command line rather than a crash: leaving it
+                # in place lets it be reported among the unused arguments.
+                if index + 1 >= len(parameters):
+                    continue
+
                 value = self.is_num(parameters[index + 1])
                 if key in list(self.params.keys()):
                     self.params[key] = value
