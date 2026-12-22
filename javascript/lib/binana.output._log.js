@@ -144,6 +144,33 @@ __nest__(binana, "", __module_binana__);
 var __name__ = "binana.output._log";
 export var preface = "REMARK ";
 export var openFile = OpenFile;
+export var _SCIENTIFIC_NOTATION_FROM = 10000000000000.0;
+export var _scientific = function (value) {
+  var mantissa = value > 0 ? value : -value;
+  var exponent = 0;
+  while (mantissa >= 10) {
+    var mantissa = mantissa / 10;
+    exponent++;
+  }
+  var scaled = int(mantissa * 100000 + 0.5);
+  if (scaled >= 1000000) {
+    var scaled = 100000;
+    exponent++;
+  }
+  var whole = int(scaled / 100000);
+  var fraction = str(scaled - whole * 100000);
+  while (len(fraction) < 5) {
+    var fraction = "0" + fraction;
+  }
+  while (
+    len(fraction) > 1 &&
+    fraction.__getslice__(len(fraction) - 1, null, 1) == "0"
+  ) {
+    var fraction = fraction.__getslice__(null, len(fraction) - 1, 1);
+  }
+  var sign = value < 0 ? "-" : "";
+  return sign + str(whole) + "." + fraction + "e+" + str(exponent);
+};
 export var _center = function (string, length) {
   while (len(string) < length) {
     var string = " " + string;
@@ -275,20 +302,25 @@ export var _get_ligand_atom_types = function (
   for (var key of sorted(electrostatic_energies["counts"].py_keys())) {
     var value = electrostatic_energies["counts"][key];
     var key = key.py_split("_");
-    var value2 =
-      value > 0
-        ? str(value).__getslice__(null, 13, 1)
-        : str(value).__getslice__(null, 14, 1);
-    var value_parts = value2.py_split(".");
-    if (len(value_parts) < 2) {
-      var value4 = value2;
+    var magnitude = value > 0 ? value : -value;
+    if (magnitude >= _SCIENTIFIC_NOTATION_FROM) {
+      var value4 = _scientific(value);
     } else {
-      var num_decimals = len(value_parts[1]);
-      var value3 = round(value, num_decimals);
-      var value4 =
-        value3 > 0
-          ? str(value3).__getslice__(null, 13, 1)
-          : str(value3).__getslice__(null, 14, 1);
+      var value2 =
+        value > 0
+          ? str(value).__getslice__(null, 13, 1)
+          : str(value).__getslice__(null, 14, 1);
+      var value_parts = value2.py_split(".");
+      if (len(value_parts) < 2) {
+        var value4 = value2;
+      } else {
+        var num_decimals = len(value_parts[1]);
+        var value3 = round(value, num_decimals);
+        var value4 =
+          value3 > 0
+            ? str(value3).__getslice__(null, 13, 1)
+            : str(value3).__getslice__(null, 14, 1);
+      }
     }
     var output =
       output +

@@ -371,7 +371,14 @@ let methodsFunctions = {
           if (atom["chain"] !== "") {
             lbl += ":" + atom["chain"];
           }
-          viewer["addLabel"](lbl, { position: atom, backgroundOpacity: 0.8 });
+          // The arrow cursor extends down and to the right of the point it
+          // hovers, so the label is anchored by its bottom-left corner,
+          // which puts it above and to the right of the atom instead.
+          viewer["addLabel"](lbl, {
+            position: atom,
+            backgroundOpacity: 0.8,
+            alignment: "bottomLeft",
+          });
         },
         (atom: any) => {
           viewer["removeAllLabels"]();

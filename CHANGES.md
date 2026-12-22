@@ -98,6 +98,9 @@
      ever added.
    - The log no longer fails when a summed electrostatic energy is large or
      small enough to format in scientific notation.
+   - The log now writes a summed electrostatic energy of 10^13 J/mol or more in
+     scientific notation. It had been cut to fit its column, which dropped
+     digits: 1.23e14 printed as 1230000000000.
    - Removed a `debugger` statement from the web app's worker.
 
 5. Testing and development.

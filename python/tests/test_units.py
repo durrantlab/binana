@@ -638,3 +638,36 @@ def test_extreme_energies_do_not_break_the_log() -> None:
     assert (
         "1234.5679" in output or "1234.56789" in output
     ), "An ordinary energy is no longer printed as it was"
+
+
+def test_energies_too_long_for_the_column_use_scientific_notation() -> None:
+    """Asserts a large energy is written in scientific notation, not cut.
+
+    The log fits each energy into its column by cutting the printed text, which
+    from 1e13 upward drops whole-number digits: 1.23e14 printed as
+    1230000000000, a hundred times too small. A value below that still prints
+    as before, and a mantissa that rounds up to 10 moves to the next exponent.
+    """
+
+    from binana.output._log import _get_ligand_atom_types
+
+    energies = {
+        "counts": {
+            "A_B": 1.23e14,
+            "C_D": -1.23e14,
+            "E_F": 9.9999996e15,
+            "G_H": 1234567890123.4,
+        }
+    }
+
+    output = _get_ligand_atom_types({"C": 1}, energies, "")
+
+    assert "1230000000000 " not in output, "A large energy lost digits"
+    assert " 1.23e+14 " in output, "A large energy is not in scientific notation"
+    assert (
+        " -1.23e+14 " in output
+    ), "A large negative energy is not in scientific notation"
+    assert " 1.0e+16 " in output, "A mantissa rounding up to 10 was not carried"
+    assert (
+        " 1234567890123 " in output
+    ), "An energy that fits is no longer printed as it was"

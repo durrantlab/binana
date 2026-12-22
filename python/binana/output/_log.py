@@ -20,6 +20,52 @@ openFile = OpenFile
 ?"""
 
 
+# An energy this large or larger has more whole-number digits than the 13
+# characters (14 with a sign) the log's energy column keeps, and cutting the
+# printed text to fit would drop digits without any sign of it.
+_SCIENTIFIC_NOTATION_FROM = 1e13
+
+
+def _scientific(value: float) -> str:
+    """Formats a number as a mantissa of at most six digits and an exponent.
+
+    Used for energies too long for the log's energy column. The number is
+    taken apart by repeated division and the digits assembled by hand, rather
+    than with round() or a format specifier, because the JavaScript build
+    rounds and prints numbers differently from Python, and both should write
+    the same characters.
+
+    Args:
+        value: A number whose magnitude is at least 1.
+
+    Returns:
+        The number as text, such as "1.23e+14" or "-1.0e+15".
+    """
+
+    mantissa = value if value > 0 else -value
+    exponent = 0
+    while mantissa >= 10:
+        mantissa = mantissa / 10
+        exponent += 1
+
+    # Five decimal places, rounded half up, as an integer from 100000 to
+    # 1000000. A mantissa that rounds up to 10 moves to the next exponent.
+    scaled = int(mantissa * 100000 + 0.5)
+    if scaled >= 1000000:
+        scaled = 100000
+        exponent += 1
+
+    whole = int(scaled / 100000)
+    fraction = str(scaled - whole * 100000)
+    while len(fraction) < 5:
+        fraction = "0" + fraction
+    while len(fraction) > 1 and fraction[len(fraction) - 1 :] == "0":
+        fraction = fraction[: len(fraction) - 1]
+
+    sign = "-" if value < 0 else ""
+    return sign + str(whole) + "." + fraction + "e+" + str(exponent)
+
+
 def _center(string, length):
     while len(string) < length:
         string = " " + string
@@ -157,17 +203,22 @@ def _get_ligand_atom_types(ligand_atom_types, electrostatic_energies, output):
         key = key.split("_")
 
         # The number of decimals comes from the truncated text, so that the
-        # printed value is rounded rather than cut mid-digit. A magnitude large
-        # or small enough to format in scientific notation ("1e-05") has no
-        # decimal point to count from, and is printed as it formats.
-        value2 = str(value)[:13] if value > 0 else str(value)[:14]
-        value_parts = value2.split(".")
-        if len(value_parts) < 2:
-            value4 = value2
+        # printed value is rounded rather than cut mid-digit. A magnitude small
+        # enough to format in scientific notation ("1e-05") has no decimal
+        # point to count from, and is printed as it formats. One too large for
+        # the column is written in scientific notation instead of being cut.
+        magnitude = value if value > 0 else -value
+        if magnitude >= _SCIENTIFIC_NOTATION_FROM:
+            value4 = _scientific(value)
         else:
-            num_decimals = len(value_parts[1])
-            value3 = round(value, num_decimals)
-            value4 = str(value3)[:13] if value3 > 0 else str(value3)[:14]
+            value2 = str(value)[:13] if value > 0 else str(value)[:14]
+            value_parts = value2.split(".")
+            if len(value_parts) < 2:
+                value4 = value2
+            else:
+                num_decimals = len(value_parts[1])
+                value3 = round(value, num_decimals)
+                value4 = str(value3)[:13] if value3 > 0 else str(value3)[:14]
 
         output = (
             output
