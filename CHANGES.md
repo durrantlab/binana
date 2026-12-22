@@ -119,6 +119,9 @@
    - Added `python/tests/test_hybridization.py`, which pins that aromatic-ring
      atoms are sp2 and that a hydrogen bond donated by one is scored against
      the sp2 ideal angle.
+   - Added `python/tests/test_ring_perception.py`, which pins aromatic-ring
+     perception on hand-built fused and bridged systems and on eleven fixture
+     ligands with fused rings.
    - The logs of 2ACE and 3HS4 are now compared in full alongside 1J91's.
      Between them they report cation-pi interactions, salt bridges, and metal
      coordinations, none of which 1J91 has, and each table is also checked for

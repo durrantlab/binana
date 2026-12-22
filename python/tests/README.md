@@ -108,6 +108,14 @@ PDBQT. Five things are then verified.
   the sp2 ideal angle rather than discarded. The rings are built by hand, with
   the angle each assertion needs, since the measured angle is what matters
   rather than any particular ligand.
+- **Ring perception.** `test_ring_perception.py` checks which rings of a
+  non-protein molecule are perceived as aromatic, on fused and bridged systems.
+  Hand-built naphthalene, indole, tetralin, and norbornane, all without
+  hydrogens, pin that each ring of a fused system is kept exactly once, that
+  fusion atoms are sp2, and that puckered rings are rejected even when no
+  carbon has four neighbors. Eleven fixture ligands then pin their exact
+  aromatic rings, by atom name, in every variant. Those rings were checked
+  against each ligand's chemistry rather than recorded from output.
 - **The builder itself.** `test_build_fixtures.py` checks the parsing that
   decides what reaches a fixture, against synthetic records rather than
   committed files: the first conformer of an atom wins, a conformer labeled
