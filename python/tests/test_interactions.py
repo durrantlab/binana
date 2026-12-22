@@ -25,7 +25,6 @@ from _cases import (
     LIST_CATEGORIES,
     PDBQT_VARIANT,
     PROTONATED_VARIANT,
-    RAW_VARIANT,
     UNIVERSAL_CATEGORIES,
     Case,
     case_id,
@@ -301,7 +300,9 @@ def test_fixture_provenance_recorded(case: Case) -> None:
         case: The complex under test.
     """
 
-    require_fixture(case, RAW_VARIANT)
+    # A prebuilt case may exist only as PDBQT, so the first variant it has is
+    # the one required, rather than the raw variant it may lack.
+    require_fixture(case, case_variants(case)[0])
     path = meta_path(case)
     assert os.path.exists(path), case["pdb_id"] + " fixture has no meta.json"
 
