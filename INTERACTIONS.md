@@ -16,8 +16,13 @@ that come within `close_contacts_dist2_cutoff` angstroms of each other, where
 # Electrostatic interactions
 
 For each atom-type pair of atoms that come within `electrostatic_dist_cutoff`
-angstroms of each other, as described above, a summed electrostatic energy is
-calculated using the Gasteiger partial charges assigned by AutoDockTools.
+angstroms of each other, as described above, a summed Coulomb energy is
+calculated from the Gasteiger partial charges assigned by AutoDockTools. These
+sums are computed in vacuum, with no dielectric screening and no distance
+dependence beyond Coulomb's law, so they describe the charge complementarity of
+an interface rather than estimating a binding energy. Note also that PDB files
+carry no partial charges, so every sum is zero unless the input is a PDBQT
+file.
 
 # Binding-pocket flexibility
 

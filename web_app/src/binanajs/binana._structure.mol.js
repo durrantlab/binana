@@ -1408,13 +1408,6 @@ export var Mol =  __class__ ('Mol', [object], {
 						self.set_structure_of_residue (atom5.chain, atom5.resid, 'OTHER');
 						var change = true;
 					}
-					if (atom1.structure != 'ALPHA' && atom2.structure == 'ALPHA' && atom3.structure == 'ALPHA' && atom4.structure == 'ALPHA' && atom5.structure == 'ALPHA' && atom6.structure != 'ALPHA') {
-						self.set_structure_of_residue (atom2.chain, atom2.resid, 'OTHER');
-						self.set_structure_of_residue (atom3.chain, atom3.resid, 'OTHER');
-						self.set_structure_of_residue (atom4.chain, atom4.resid, 'OTHER');
-						self.set_structure_of_residue (atom5.chain, atom5.resid, 'OTHER');
-						var change = true;
-					}
 				}
 			}
 			for (var CA_atom_index of ca_list) {

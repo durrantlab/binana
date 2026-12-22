@@ -1958,19 +1958,14 @@ class Mol:
                         self.set_structure_of_residue(atom5.chain, atom5.resid, "OTHER")
                         change = True
 
-                    if (
-                        atom1.structure != "ALPHA"
-                        and atom2.structure == "ALPHA"
-                        and atom3.structure == "ALPHA"
-                        and atom4.structure == "ALPHA"
-                        and atom5.structure == "ALPHA"
-                        and atom6.structure != "ALPHA"
-                    ):
-                        self.set_structure_of_residue(atom2.chain, atom2.resid, "OTHER")
-                        self.set_structure_of_residue(atom3.chain, atom3.resid, "OTHER")
-                        self.set_structure_of_residue(atom4.chain, atom4.resid, "OTHER")
-                        self.set_structure_of_residue(atom5.chain, atom5.resid, "OTHER")
-                        change = True
+                    # A run of four consecutive residues is kept. An alpha helix
+                    # is held together by the i to i+4 backbone hydrogen bond,
+                    # and DSSP's minimal helix segment is four residues, so a
+                    # four-residue run is a genuine single turn rather than a
+                    # loop. Demoting it, as earlier versions did, disagreed
+                    # both with that convention and with INTERACTIONS.md, which
+                    # has always described the threshold as four. Runs of three
+                    # or fewer are still demoted, above.
 
             # now go through each of the BETA CA atoms. A residue is only
             # going to be called a beta sheet if CA atom is within 6.0 A of

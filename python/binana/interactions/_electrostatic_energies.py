@@ -50,7 +50,10 @@ def get_electrostatic_energies(ligand, receptor, cutoff=None):
         # calculate electrostatic energies for all less than 4 A
         ligand_charge = ligand_atom.charge
         receptor_charge = receptor_atom.charge
-        # to convert into J/mol # might be nice to double check this
+        # The constant gives J/mol with the distance in angstroms, since
+        # 1/(4 pi epsilon_0) is 138.935 kJ nm / (mol e^2). The dielectric is 1,
+        # so these are vacuum energies, useful as a descriptor of the interface
+        # rather than as an estimate of binding energy.
         coulomb_energy = (ligand_charge * receptor_charge / dist) * 138.94238460104697e4
         list_ligand_atom = [ligand_atom.atom_type, receptor_atom.atom_type]
         hashtable_entry_add_one(
