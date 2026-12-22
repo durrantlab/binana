@@ -1,0 +1,352 @@
+# This file is part of BINANA, released under the Apache 2.0 License. See
+# LICENSE.md or go to https://opensource.org/licenses/Apache-2.0 for full
+# details. Copyright 2021 Jacob D. Durrant.
+
+"""Tests for how BINANA decides whether a non-protein atom is sp3 or sp2.
+
+For anything outside a recognized protein residue the answer comes from the
+angles around the atom, which works for an sp3 center at 109 degrees and an sp2
+one at 120 but cannot tell either from an aromatic ring atom whose angle lands
+between them. A five-membered ring does this by construction, its internal
+angle being 108 degrees, and a six-membered ring does it whenever the deposited
+geometry is distorted: methotrexate's N1 measures 104.7 degrees in 4DFR. The
+hybridization decides the ideal angle a hydrogen bond is scored against, so
+getting it wrong silently changes which bonds are reported.
+
+The arrangements here are built by hand, with the geometry each assertion
+needs, since what matters is the measured angle rather than any particular
+ligand.
+"""
+
+import contextlib
+import io
+import math
+from typing import TYPE_CHECKING, Dict, List, Tuple
+
+from _util import run_binana_from_texts
+
+if TYPE_CHECKING:
+    from binana._structure.mol import Mol
+
+# A planar 1,3,4-thiadiazole-like ring, as in acetazolamide. Only the planarity
+# matters: BINANA perceives a ring as aromatic from its flatness, not from its
+# elements.
+_RING_ATOMS = [("S1", "S"), ("C2", "C"), ("N3", "N"), ("N4", "N"), ("C5", "C")]
+
+# Circumradius giving roughly 1.37 angstrom bonds, within the distance BINANA
+# bonds these elements at.
+_RING_RADIUS = 1.18
+
+# The sp3 window spans 89 to 129 degrees around its 109 ideal, and the sp2
+# window 100 to 150 around 120. This direction from the ring nitrogen puts one
+# neighbor-donor-acceptor angle at 102 degrees and the other at 150, which is
+# inside the sp2 window and outside the sp3 one.
+_ACCEPTOR_DIRECTION = 210.0
+
+
+def _hetatm(
+    serial: int,
+    name: str,
+    xyz: Tuple[float, float, float],
+    element: str,
+    resname: str,
+    chain: str,
+) -> str:
+    """Builds one HETATM record.
+
+    Args:
+        serial: The atom serial number.
+        name: The atom name.
+        xyz: The coordinates.
+        element: The element symbol.
+        resname: The residue name.
+        chain: The chain identifier.
+
+    Returns:
+        An 80-column HETATM record.
+    """
+
+    return (
+        "HETATM"
+        + "%5d" % serial
+        + " "
+        + (" " + name.ljust(3))
+        + " "
+        + resname.rjust(3)
+        + " "
+        + chain
+        + " 301    "
+        + "%8.3f%8.3f%8.3f" % xyz
+        + "  1.00  0.00"
+        + " " * 10
+        + element.rjust(2)
+    ).ljust(80)
+
+
+def _ring_coordinates() -> Dict[str, Tuple[float, float, float]]:
+    """Places the ring atoms on a regular pentagon in the z = 0 plane.
+
+    Returns:
+        A mapping from atom name to coordinates.
+    """
+
+    coordinates = {}
+    for index in range(len(_RING_ATOMS)):
+        name = _RING_ATOMS[index][0]
+        angle = math.radians(90.0 + index * 72.0)
+        coordinates[name] = (
+            _RING_RADIUS * math.cos(angle),
+            _RING_RADIUS * math.sin(angle),
+            0.0,
+        )
+    return coordinates
+
+
+def _ring_text() -> str:
+    """Builds the aromatic ring as a ligand file.
+
+    Returns:
+        The ligand's PDB text.
+    """
+
+    coordinates = _ring_coordinates()
+    lines = []
+    for index in range(len(_RING_ATOMS)):
+        name, element = _RING_ATOMS[index]
+        lines.append(_hetatm(index + 1, name, coordinates[name], element, "LIG", "L"))
+    return "\n".join(lines) + "\nEND\n"
+
+
+def _carbonyl_acceptor_text(
+    origin: Tuple[float, float, float], direction_degrees: float, distance: float
+) -> str:
+    """Builds a planar carbonyl whose oxygen sits at a chosen point.
+
+    A carbonyl oxygen accepts but cannot donate, since its only neighbor is an
+    sp2 carbon. That forces the ring nitrogen to be the donor, which is the
+    direction whose scoring these tests are about; a water oxygen would donate
+    instead, and no donor-geometry scoring would happen at all.
+
+    Args:
+        origin: The atom the oxygen is placed relative to.
+        direction_degrees: The in-plane direction from that atom, in degrees.
+        distance: How far the oxygen sits from it.
+
+    Returns:
+        The receptor's PDB text.
+    """
+
+    radians = math.radians(direction_degrees)
+    oxygen = (
+        origin[0] + distance * math.cos(radians),
+        origin[1] + distance * math.sin(radians),
+        0.0,
+    )
+
+    # The carbonyl carbon sits beyond the oxygen, so the C=O points back at the
+    # donor, and the two methyls complete a planar sp2 center.
+    away = (math.cos(radians), math.sin(radians))
+    perpendicular = (-away[1], away[0])
+    carbon = (oxygen[0] + 1.23 * away[0], oxygen[1] + 1.23 * away[1], 0.0)
+    methyls = []
+    for sign in [1.0, -1.0]:
+        methyls.append(
+            (
+                carbon[0] + 1.5 * (0.5 * away[0] + sign * 0.866 * perpendicular[0]),
+                carbon[1] + 1.5 * (0.5 * away[1] + sign * 0.866 * perpendicular[1]),
+                0.0,
+            )
+        )
+
+    records = [
+        _hetatm(1, "O1", oxygen, "O", "ACE", "R"),
+        _hetatm(2, "C1", carbon, "C", "ACE", "R"),
+        _hetatm(3, "C2", methyls[0], "C", "ACE", "R"),
+        _hetatm(4, "C3", methyls[1], "C", "ACE", "R"),
+    ]
+    return "\n".join(records) + "\nEND\n"
+
+
+def _load(text: str) -> "Mol":
+    """Loads structure text into a Mol, discarding BINANA's warnings.
+
+    Args:
+        text: The contents of a PDB file.
+
+    Returns:
+        The loaded molecule.
+    """
+
+    from binana._structure.mol import Mol
+
+    molecule = Mol()
+    with contextlib.redirect_stdout(io.StringIO()):
+        molecule.load_pdb_from_text(text)
+    return molecule
+
+
+def _hydrogen_bond_donors(ligand_text: str, receptor_text: str) -> List[str]:
+    """Lists which side donated each hydrogen bond BINANA reports.
+
+    The output names no donor directly: the hydrogen is listed among the atoms
+    of whichever side donated it, so the donating side is the one credited with
+    two atoms rather than one.
+
+    Args:
+        ligand_text: The ligand structure.
+        receptor_text: The receptor structure.
+
+    Returns:
+        One entry per reported hydrogen bond, either "LIGAND" or "RECEPTOR".
+    """
+
+    with contextlib.redirect_stdout(io.StringIO()):
+        data = run_binana_from_texts(ligand_text, receptor_text)
+
+    bonds = data["hydrogenBonds"]
+    assert isinstance(bonds, list)
+    donors = []
+    for bond in bonds:
+        assert isinstance(bond, dict)
+        ligand_atoms = bond["ligandAtoms"]
+        assert isinstance(ligand_atoms, list)
+        donors.append("LIGAND" if len(ligand_atoms) > 1 else "RECEPTOR")
+    return donors
+
+
+def test_five_membered_aromatic_ring_atoms_are_sp2() -> None:
+    """Asserts every atom of a five-membered aromatic ring reports sp2.
+
+    The ring's 108 degree internal angle sits within the 5 degree tolerance the
+    angle test allows around sp3's 109, so each of these atoms measured as sp3.
+    Aromaticity settles the question on its own, and BINANA has already
+    perceived the ring by the time anything asks.
+    """
+
+    molecule = _load(_ring_text())
+
+    assert len(molecule.aromatic_rings) == 1, (
+        "The ring was not perceived as aromatic, so this test proves nothing "
+        "about aromatic atoms"
+    )
+
+    for index in molecule.all_atoms.keys():
+        atom = molecule.all_atoms[index]
+        assert molecule.atom_in_aromatic_ring(index), (
+            atom.atom_name.strip() + " is not in the perceived ring"
+        )
+        assert not atom.has_sp3_geometry(molecule), (
+            atom.atom_name.strip()
+            + " reports sp3 geometry, but every atom of an aromatic ring is sp2"
+        )
+
+
+def test_a_ring_nitrogen_donates_against_the_sp2_ideal_angle() -> None:
+    """Asserts a bond donated by an aromatic ring nitrogen is scored as sp2.
+
+    With no hydrogens to measure, a donor's plausibility is judged from the
+    angle between its neighbor, itself, and the acceptor, against 109 degrees
+    for an sp3 donor or 120 for an sp2 one. Reading the ring nitrogen as sp3
+    applied the narrower window around 109, and this bond, at 102 and 150
+    degrees to the nitrogen's two ring neighbors, was discarded as
+    geometrically impossible despite being ordinary for an sp2 donor.
+    """
+
+    ligand_text = _ring_text()
+    receptor_text = _carbonyl_acceptor_text(
+        _ring_coordinates()["N3"], _ACCEPTOR_DIRECTION, 2.9
+    )
+
+    donors = _hydrogen_bond_donors(ligand_text, receptor_text)
+
+    assert len(donors) == 1, (
+        "Expected the ring nitrogen to donate one hydrogen bond to the "
+        "carbonyl oxygen, but BINANA reported " + str(len(donors))
+    )
+    assert donors[0] == "LIGAND", (
+        "The bond was reported with the receptor donating, so the ring "
+        "nitrogen's geometry was not what decided it"
+    )
+
+
+def _distorted_six_ring_text(apex_radius: float) -> str:
+    """Builds a planar six-membered ring with one compressed internal angle.
+
+    Pushing one atom outward along its radius narrows the angle between its two
+    neighbors while the ring stays flat, which is how a strained or
+    moderately resolved six-membered ring looks in a deposited structure.
+
+    Args:
+        apex_radius: How far the nitrogen sits from the ring center. The other
+            five atoms stay at 1.39 angstroms.
+
+    Returns:
+        The ligand's PDB text.
+    """
+
+    names = [
+        ("N1", "N"),
+        ("C2", "C"),
+        ("C3", "C"),
+        ("C4", "C"),
+        ("C5", "C"),
+        ("C6", "C"),
+    ]
+    lines = []
+    for index in range(len(names)):
+        name, element = names[index]
+        angle = math.radians(90.0 + index * 60.0)
+        radius = apex_radius if index == 0 else 1.39
+        xyz = (radius * math.cos(angle), radius * math.sin(angle), 0.0)
+        lines.append(_hetatm(index + 1, name, xyz, element, "LIG", "L"))
+    return "\n".join(lines) + "\nEND\n"
+
+
+def test_a_distorted_six_membered_ring_atom_is_sp2() -> None:
+    """Asserts a six-membered ring atom is sp2 even when its angle says sp3.
+
+    A regular six-membered ring measures 120 degrees and the angle test gets it
+    right, which is why this was described as a five-membered ring problem. But
+    the test allows 5 degrees either side of 109, so any aromatic atom whose
+    measured angle falls in that band reads as sp3 whatever the ring size.
+    Methotrexate's N1 does exactly this in 4DFR, at 104.7 degrees, and gained
+    its hydrogen bond to Asp27 once aromaticity rather than geometry decided.
+    """
+
+    molecule = _load(_distorted_six_ring_text(1.60))
+
+    assert len(molecule.aromatic_rings) == 1, "The ring was not perceived as aromatic"
+    assert len(molecule.aromatic_rings[0].indices) == 6, "The ring is not six-membered"
+
+    nitrogen_index = None
+    for index in molecule.all_atoms.keys():
+        if molecule.all_atoms[index].atom_name.strip() == "N1":
+            nitrogen_index = index
+    assert nitrogen_index is not None, "The ring nitrogen is missing"
+
+    nitrogen = molecule.all_atoms[nitrogen_index]
+    neighbors = molecule.connected_heavy_atoms(nitrogen_index)
+    assert (
+        len(neighbors) == 2
+    ), "The ring nitrogen should have two ring neighbors, not " + str(len(neighbors))
+
+    from binana._utils._math_functions import angle_between_three_points
+
+    measured = (
+        angle_between_three_points(
+            molecule.all_atoms[neighbors[0]].coordinates,
+            nitrogen.coordinates,
+            molecule.all_atoms[neighbors[1]].coordinates,
+        )
+        * 180.0
+        / math.pi
+    )
+    assert abs(measured - 109.0) < 5.0, (
+        "This ring is only telling if its angle of "
+        + str(round(measured, 1))
+        + " degrees is one the angle test would call sp3"
+    )
+
+    assert not nitrogen.has_sp3_geometry(
+        molecule
+    ), "The ring nitrogen reports sp3 geometry, but it is in an aromatic ring"

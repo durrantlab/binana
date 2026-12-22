@@ -919,6 +919,24 @@ class Mol:
                 return True
         return False
 
+    def nitrogen_in_sulfonamide_like_group(self, atom_index):
+        # A nitrogen bonded to a sulfur that carries two or more terminal
+        # oxygens is a sulfonamide nitrogen. The sulfonyl group withdraws its
+        # lone pair, so such a nitrogen is never protonated at physiological
+        # pH; in a zinc-binding drug such as acetazolamide it is anionic. Like
+        # an amide nitrogen, it looks the same as a basic amine once hydrogens
+        # are stripped, having a single heavy neighbor and sp3 geometry.
+        for neighbor_index in self.connected_heavy_atoms(atom_index):
+            if self.all_atoms[neighbor_index].element != "S":
+                continue
+            terminal_oxygens = 0
+            for oxygen_index in self.connected_atoms_of_element(neighbor_index, "O"):
+                if len(self.connected_heavy_atoms(oxygen_index)) == 1:
+                    terminal_oxygens = terminal_oxygens + 1
+            if terminal_oxygens >= 2:
+                return True
+        return False
+
     def charges_arginine_like(self, atom_index, atom):
         # e.g., arginine-like, but note that charges on protein residues are
         # determined based on residue and atom names. The works regardless of
@@ -1047,13 +1065,10 @@ class Mol:
             # nitrogen twice. A nitrogen bonded to more than four atoms is
             # mismodeled or over-bonded by distance, and is left uncharged.
 
-            # Exception: Nitrogens in five-membered aromatic rings get flagged
-            # as having SP3 geometry, unfortunately. That angle is 108 degrees,
-            # very close to the 109 of SP3 hybridized atoms. Accuracy is better
-            # if users add hydrogen atoms.
-
-            # Discover if nitrogen atom is in aromatic ring. If so, assume not
-            # charged (though there are some that could be charged).
+            # A nitrogen in an aromatic ring is excluded outright, since
+            # some could be charged but most are not. has_sp3_geometry now
+            # reports such a nitrogen as sp2 rather than reading the 108
+            # degrees of a five-membered ring as sp3, so the two tests agree.
 
             # Amide and amidine nitrogens are excluded for the same reason:
             # without hydrogens, a nitrogen bonded to a single heavy atom looks
@@ -1063,6 +1078,7 @@ class Mol:
                 not self.atom_in_aromatic_ring(atom_index)
                 and not self.nitrogen_in_amide_like_group(atom_index)
                 and not self.nitrogen_in_amidine_like_group(atom_index)
+                and not self.nitrogen_in_sulfonamide_like_group(atom_index)
             ):
                 #  It's not in an aromatic ring, so assume it's a charged
                 #  SP3-hybridized amine.

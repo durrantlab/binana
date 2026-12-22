@@ -2266,6 +2266,37 @@
           "resName": "ASN"
         }
       ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 2464,
+          "atomName": "NE1",
+          "chain": "E",
+          "resID": 317,
+          "resName": "RDF"
+        },
+        {
+          "atomIndex": 2464,
+          "atomName": "NE1",
+          "chain": "E",
+          "resID": 317,
+          "resName": "RDF"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.051393124459713
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 877,
+          "atomName": "O",
+          "chain": "E",
+          "resID": 111,
+          "resName": "ASN"
+        }
+      ]
     }
   ],
   "hydrophobicContacts": [

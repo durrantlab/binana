@@ -53,7 +53,7 @@ _LOG_SNAPSHOT_CASES = ["2ACE", "3HS4"]
 # gives them.
 _EXPECTED_LOG_SECTIONS = {
     "2ACE": ["Cation-pi interactions", "Salt Bridges"],
-    "3HS4": ["Metal Coordinations", "Salt Bridges"],
+    "3HS4": ["Metal Coordinations"],
 }
 
 # Sections whose table is commented out in the writer, leaving only raw data.

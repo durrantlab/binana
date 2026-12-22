@@ -1933,6 +1933,37 @@
     {
       "ligandAtoms": [
         {
+          "atomIndex": 2542,
+          "atomName": "N1",
+          "chain": "A",
+          "resID": 161,
+          "resName": "MTX"
+        },
+        {
+          "atomIndex": 2542,
+          "atomName": "N1",
+          "chain": "A",
+          "resID": 161,
+          "resName": "MTX"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 2.4805715067298513
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 201,
+          "atomName": "OD2",
+          "chain": "A",
+          "resID": 27,
+          "resName": "ASP"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
           "atomIndex": 2544,
           "atomName": "NA2",
           "chain": "A",

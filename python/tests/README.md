@@ -98,6 +98,16 @@ PDBQT. Five things are then verified.
   its record's insertion code. Alternate locations are checked only on
   hand-built records, because the builder resolves them before writing a
   fixture.
+- **Hybridization.** `test_hybridization.py` covers the choice between sp3 and
+  sp2 for a non-protein atom, which for anything outside a recognized protein
+  residue is made from the angles around it. That measurement cannot tell an
+  aromatic ring atom from an sp3 center whenever the angle lands within 5
+  degrees of 109, which a five-membered ring does by construction and a
+  distorted six-membered ring does in practice. These assert that both kinds of
+  ring atom are sp2, and that a hydrogen bond donated by one is scored against
+  the sp2 ideal angle rather than discarded. The rings are built by hand, with
+  the angle each assertion needs, since the measured angle is what matters
+  rather than any particular ligand.
 - **The builder itself.** `test_build_fixtures.py` checks the parsing that
   decides what reaches a fixture, against synthetic records rather than
   committed files: the first conformer of an atom wins, a conformer labeled

@@ -336,6 +336,17 @@ class Atom:
             # It's a protein, so determine hybridization that way.
             return self._has_sp3_geometry_if_protein(resname)
 
+        # An atom in an aromatic ring is sp2, whatever its angles measure. The
+        # average-angle test below accepts anything within 5 degrees of sp3's
+        # 109, which catches a five-membered ring by construction, its internal
+        # angle being 108, and a six-membered one whenever the deposited
+        # geometry is distorted: methotrexate's N1 measures 104.7 degrees in
+        # 4DFR. A hydrogen bond donated by such an atom was then scored against
+        # the ideal angle for sp3 rather than sp2, and discarded when it sat
+        # outside the narrower window that implies.
+        if parent_mol.atom_in_aromatic_ring(self.all_atoms_index):
+            return False
+
         ncrs = [
             parent_mol.all_atoms[i].coordinates
             for i in self.indecies_of_atoms_connecting

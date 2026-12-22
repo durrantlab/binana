@@ -1551,44 +1551,6 @@
     }
   ],
   "piPiStackingInteractions": [],
-  "saltBridges": [
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 2099,
-          "atomName": "N1",
-          "chain": "A",
-          "resID": 701,
-          "resName": "AZM"
-        }
-      ],
-      "metrics": {
-        "distance": 4.676163117343107
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 830,
-          "atomName": "CD",
-          "chain": "A",
-          "resID": 106,
-          "resName": "GLU"
-        },
-        {
-          "atomIndex": 831,
-          "atomName": "OE1",
-          "chain": "A",
-          "resID": 106,
-          "resName": "GLU"
-        },
-        {
-          "atomIndex": 832,
-          "atomName": "OE2",
-          "chain": "A",
-          "resID": 106,
-          "resName": "GLU"
-        }
-      ]
-    }
-  ],
+  "saltBridges": [],
   "tStackingInteractions": []
 }

@@ -12,6 +12,20 @@
    - A quaternary amine in a structure without hydrogens is now charged once
      rather than twice, so its cation-pi and salt-bridge interactions are no
      longer reported twice.
+   - A sulfonamide nitrogen is no longer charged in a structure without
+     hydrogens. The sulfonyl group withdraws its lone pair, so it is not
+     protonated at physiological pH; in a zinc-binding drug such as
+     acetazolamide it is anionic. It previously formed salt bridges.
+   - Every atom of an aromatic ring is now treated as sp2, rather than having
+     its hybridization measured from the angles around it. That measurement
+     accepts anything within 5 degrees of sp3's 109, so it misread a
+     five-membered ring, whose internal angle is 108, and also a six-membered
+     ring whose deposited geometry is distorted. A hydrogen bond donated by
+     such an atom in a structure without hydrogens was scored against the ideal
+     angle for sp3 and could be discarded for falling outside the narrower
+     window that implies. Methotrexate's N1 now forms its hydrogen bond to
+     Asp27 in 4DFR, ZM241385's N17 to Asn253 in 3EML, and the inhibitor's
+     indole NE1 to Asn111 in 1TLP.
    - Silicon is no longer read as sulfur.
    - Secondary structure is now assigned from each residue's own phi and psi
      angles, rather than from phi of one residue and psi of the next. The first
@@ -100,6 +114,9 @@
      insertion codes, and alternate locations are read, and added 1DBB, a
      Kabat-numbered antibody complex, to check insertion codes on deposited
      data.
+   - Added `python/tests/test_hybridization.py`, which pins that aromatic-ring
+     atoms are sp2 and that a hydrogen bond donated by one is scored against
+     the sp2 ideal angle.
    - The logs of 2ACE and 3HS4 are now compared in full alongside 1J91's.
      Between them they report cation-pi interactions, salt bridges, and metal
      coordinations, none of which 1J91 has, and each table is also checked for

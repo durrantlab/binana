@@ -151,6 +151,37 @@ def test_aryl_amidinium_forms_one_salt_bridge(
     )
 
 
+def test_sulfonamide_nitrogen_forms_no_salt_bridge(results: ResultCache) -> None:
+    """Asserts acetazolamide's sulfonamide nitrogen carries no positive charge.
+
+    The sulfonyl group withdraws the nitrogen's lone pair, so it is never
+    protonated at physiological pH; bound to carbonic anhydrase's zinc it is
+    anionic, which 3HS4's own metal coordinations show. Stripped of hydrogens
+    it looks like a basic amine, having one heavy neighbor and sp3 geometry,
+    and was charged positive and reported in a salt bridge to Glu106 in the
+    same run that showed it coordinating the zinc.
+
+    Args:
+        results: The session-wide analysis cache.
+    """
+
+    data = results.get(get_case("3HS4"), RAW_VARIANT)
+
+    salt_bridges = data["saltBridges"]
+    assert isinstance(salt_bridges, list)
+    assert not salt_bridges, (
+        "3HS4 reports salt bridges involving "
+        + str([_heavy_atom_names(bridge, "ligandAtoms") for bridge in salt_bridges])
+        + ", but acetazolamide has no cationic group"
+    )
+
+    # The zinc coordination is what makes the nitrogen anionic, so its presence
+    # is what makes the absence above meaningful rather than a dead fixture.
+    coordinations = data["metalCoordinations"]
+    assert isinstance(coordinations, list)
+    assert coordinations, "3HS4 no longer reports the zinc coordination at all"
+
+
 def test_quaternary_ammonium_charged_once(results: ResultCache) -> None:
     """Asserts acetylcholine's quaternary ammonium carries a single charge.
 

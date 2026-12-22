@@ -181,10 +181,8 @@ Raw data:
 Salt Bridges:
     Secondary Structure | Count 
    ---------------------|-------
-           OTHER        |   1   
 
 Raw data:
-     [A:AZM(701):N1(2099)] - [A:GLU(106):CD(830) / A:GLU(106):OE1(831) / A:GLU(106):OE2(832)]
 
 Metal Coordinations:
 
@@ -1749,44 +1747,6 @@ JSON Output:
     }
   ],
   "piPiStackingInteractions": [],
-  "saltBridges": [
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 2099,
-          "atomName": "N1",
-          "chain": "A",
-          "resID": 701,
-          "resName": "AZM"
-        }
-      ],
-      "metrics": {
-        "distance": 4.6761
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 830,
-          "atomName": "CD",
-          "chain": "A",
-          "resID": 106,
-          "resName": "GLU"
-        },
-        {
-          "atomIndex": 831,
-          "atomName": "OE1",
-          "chain": "A",
-          "resID": 106,
-          "resName": "GLU"
-        },
-        {
-          "atomIndex": 832,
-          "atomName": "OE2",
-          "chain": "A",
-          "resID": 106,
-          "resName": "GLU"
-        }
-      ]
-    }
-  ],
+  "saltBridges": [],
   "tStackingInteractions": []
 }
