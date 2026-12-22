@@ -41,65 +41,47 @@
    - The donor-hydrogen-acceptor angle is now required only of donors whose
      hydrogens the surrounding heavy atoms hold in place, such as amide and ring
      NH groups. A hydroxyl, thiol, ammonium, or water hydrogen turns about a
-     single bond, and a tool that protonates a molecule in isolation orients it
-     arbitrarily, so such a donor is judged on heavy-atom geometry instead, as
+     single bond, so such a donor is judged on heavy-atom geometry instead, as
      it already was in structures without hydrogens. The measured angle still
      appears in the output, so a bond from one of these donors can exceed the
      angle cutoff. The new `hydrogens_optimized` parameter requires the measured
      angle of every donor, for structures whose hydrogens were optimized in the
-     context of the complex. A hydrogen's direction still decides what it can:
-     of the two directions a pair of mutual donors offers, the one whose
-     hydrogen is fixed and satisfies the cutoff is credited, and a bond whose
-     hydrogen points at its acceptor within the cutoff is kept without reference
-     to heavy-atom geometry, which stands in only for a measurement that could
-     not be made.
+     context of the complex. Where two mutual donors offer a bond in both
+     directions, the one whose hydrogen is fixed and within the cutoff is
+     credited; a bond whose hydrogen points at its acceptor within the cutoff is
+     kept without reference to heavy-atom geometry; and a donor with more
+     candidate bonds than hydrogens keeps a contact of 2.6 angstroms or less
+     ahead of a longer one its hydrogen points at.
    - Heavy-atom geometry no longer requires an acceptor to sit exactly where a
      hydrogen would. How far it may deviate is derived from the hydrogen-bond
      angle cutoff and the donor-acceptor distance, rather than being a
-     hand-picked window that left no slack at all and so rejected bonds the
-     angle cutoff would have accepted. Imatinib's amide to Glu286 in 1IEP, at
-     3.00 angstroms, is one that went undetected. The derived slack widens those
-     windows and never narrows them, since it reckons from a nominal 109 or 120
-     degrees while a real donor's hydrogen sits wherever its own neighbors put
-     it.
+     hand-picked window. The slack widens those windows and never narrows them,
+     since it reckons from a nominal 109 or 120 degrees while a real donor's
+     hydrogen sits wherever its own neighbors put it.
    - The default `hydrogen_halogen_bond_angle_cutoff` is now 60 degrees rather
      than 40. It measures the deviation from a linear
      donor-hydrogen-acceptor arrangement, so 60 admits anything 120 degrees or
-     wider at the hydrogen, which is the floor most tools apply; 40 was
-     stricter than convention on angle while the distance cutoff stayed looser
-     than convention at 4 angstroms, and real bent bonds were discarded. The
-     slack the heavy-atom scoring allows an acceptor is derived from this
-     cutoff, so hydrogen-free structures report more bonds as well.
+     wider at the hydrogen, the floor most tools apply. The slack the
+     heavy-atom scoring allows an acceptor is derived from this cutoff, so
+     hydrogen-free structures report more bonds as well.
    - A lone metal ion is no longer reported as one half of a salt bridge. Such
-     a contact is a coordination bond, which metal coordinations already report
-     from the ion to the coordinating atom rather than to the center of a
-     charged group, so the salt bridge restated it with worse geometry: 1TLP
-     gave its phosphonate to the zinc at 3.12 angstroms as a salt bridge while
-     the coordination entries gave 1.75 and 3.40 for the same atoms. These ions
-     keep their charge, so a metal over an aromatic ring is still a cation-pi
-     interaction.
+     a contact is a coordination bond, already reported under metal
+     coordinations, measured from the ion to the coordinating atom rather than
+     to the center of a charged group. These ions keep their charge, so a metal
+     over an aromatic ring is still a cation-pi interaction.
    - Halogen bonds no longer share the hydrogen-bond angle cutoff. The new
      `halogen_bond_angle_cutoff` defaults to 40 degrees of deviation, which is
-     140 degrees at the halogen. A halogen bond is a sigma-hole interaction
-     directed along the extension of the carbon-halogen bond, and surveys put
-     the carbon-halogen-acceptor angle near 165 degrees, so the relaxed
-     hydrogen-bond cutoff admitted arrangements no definition accepts. The
-     older parameter keeps its name for compatibility and now applies to
-     hydrogen bonds alone.
+     140 degrees at the halogen. A halogen bond is directed along the extension
+     of the carbon-halogen bond, and surveys put the carbon-halogen-acceptor
+     angle near 165 degrees. The older parameter keeps its name for
+     compatibility and now applies to hydrogen bonds alone.
    - A phenol is now recognized as a hydrogen-bond donor in structures without
      hydrogens. A terminal oxygen counts as a donor only if its carbon is sp3,
      which tells an alcohol from a carbonyl but left every phenol an acceptor
-     only; estradiol's 3-hydroxyl donates to Glu353 at 2.34 angstroms in 1ERE,
-     and nothing was reported. Aromatic ring membership now tells a phenol from
-     a ketone or an ester, and the carbon-oxygen bond length tells it from a
-     quinone.
-   - A donor with more candidate bonds than hydrogens now keeps an
-     unambiguously short contact ahead of a longer one its hydrogen points at.
-     Two oxygens at 2.6 angstroms or less are already inside the sum of their
-     van der Waals radii, so a rotamer chosen by a protonation tool is weaker
-     evidence than the distance. Estradiol's 3-hydroxyl in 1ERE reaches Glu353
-     at 2.34 angstroms and a backbone oxygen at 3.83, has one hydrogen for the
-     two, and had been giving it to the backbone.
+     only. Aromatic ring membership now tells a phenol from a ketone or an
+     ester, and the carbon-oxygen bond length tells it from a quinone, whose
+     carbonyl hangs off a ring that flatness-based perception also calls
+     aromatic.
    - `max_cutoff` now prunes by residue rather than by atom, so it is less
      likely to interfere with secondary-structure assignment.
    - Two aromatic rings that are nearly parallel but not stacked are now also
