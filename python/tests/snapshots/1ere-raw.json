@@ -727,15 +727,15 @@
       ],
       "metrics": {
         "angle": null,
-        "distance": 3.834889959307829
+        "distance": 2.343358914037698
       },
       "receptorAtoms": [
         {
-          "atomIndex": 600,
-          "atomName": "O",
+          "atomIndex": 317,
+          "atomName": "OE2",
           "chain": "A",
-          "resID": 387,
-          "resName": "LEU"
+          "resID": 353,
+          "resName": "GLU"
         }
       ]
     },

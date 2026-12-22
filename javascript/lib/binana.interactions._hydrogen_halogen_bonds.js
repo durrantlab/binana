@@ -273,6 +273,7 @@ export var _collect_bonds = function (
     );
   }
 };
+export var _CERTAIN_HYDROGEN_BOND_DIST = 2.6;
 export var _max_acceptor_deviation = function (
   donor_acceptor_dist,
   angle_cutoff,
@@ -378,24 +379,38 @@ export var _remove_extra_noh_hydrogen_bonds = function (
     if (max_hydrogen_atoms < 0) {
       var max_hydrogen_atoms = 0;
     }
+    var certain = [];
     var pointed_at = [];
     var to_score = [];
     for (var bond_inf of bond_infos) {
       var angle = bond_inf[6];
-      if (angle !== null && angle <= angle_cutoff) {
+      if (bond_inf[5] <= _CERTAIN_HYDROGEN_BOND_DIST) {
+        certain.append(bond_inf);
+      } else if (angle !== null && angle <= angle_cutoff) {
         pointed_at.append(bond_inf);
       } else {
         to_score.append(bond_inf);
       }
     }
     var kept = sorted(
+      certain,
+      __kwargtrans__({
+        key: function __lambda__(i) {
+          return i[5];
+        },
+      }),
+    ).__getslice__(null, max_hydrogen_atoms, 1);
+    var remaining_hydrogen_atoms = max_hydrogen_atoms - len(kept);
+    for (var bond_inf of sorted(
       pointed_at,
       __kwargtrans__({
         key: function __lambda__(i) {
           return i[6];
         },
       }),
-    ).__getslice__(null, max_hydrogen_atoms, 1);
+    ).__getslice__(null, remaining_hydrogen_atoms, 1)) {
+      kept.append(bond_inf);
+    }
     var remaining_hydrogen_atoms = max_hydrogen_atoms - len(kept);
     var scores_and_bond_infs = [];
     for (var bond_inf of to_score) {

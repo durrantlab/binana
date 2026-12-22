@@ -60,10 +60,11 @@ PDBQT. Five things are then verified.
   checked here and says why: 1VRT's Lys101 at 4.05 angstroms, outside the
   distance cutoff; 1STP's Trp120, whose contacting copy belongs to a symmetry
   mate absent from the deposited coordinates; 1HSG's second catalytic
-  aspartate, which would need a carboxylate to donate; 1J91's water-mediated
-  pair, the fixtures having no waters; and 1ERE's Glu353, which is a gap in the
-  library rather than in the data. Those are skipped with their reason rather
-  than asserted absent, so that fixing one does not fail the suite.
+  aspartate, which would need a carboxylate to donate; and 1J91's
+  water-mediated pair, the fixtures having no waters. Those are skipped with
+  their reason rather than asserted absent, so that fixing one does not fail
+  the suite. 1ERE's Glu353 began as a fifth such row and is now asserted in
+  both variants, which is what the set is for.
 - **Protonation.** For the protonated structures, BINANA must report measured
   hydrogen-bond angles. Without explicit hydrogens it infers hydrogen bonds
   from donor and acceptor geometry alone and reports a null angle, so a

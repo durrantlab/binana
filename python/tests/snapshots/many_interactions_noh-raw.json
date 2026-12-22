@@ -4184,6 +4184,37 @@
     {
       "ligandAtoms": [
         {
+          "atomIndex": 12,
+          "atomName": "O3",
+          "chain": "A",
+          "resID": 1,
+          "resName": "CHT"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 2.5413171781578154
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 295,
+          "atomName": "NZ",
+          "chain": "A",
+          "resID": 183,
+          "resName": "LYS"
+        },
+        {
+          "atomIndex": 295,
+          "atomName": "NZ",
+          "chain": "A",
+          "resID": 183,
+          "resName": "LYS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
           "atomIndex": 14,
           "atomName": "N1",
           "chain": "A",
@@ -4220,37 +4251,6 @@
           "chain": "A",
           "resID": 1,
           "resName": "CHT"
-        },
-        {
-          "atomIndex": 20,
-          "atomName": "O6",
-          "chain": "A",
-          "resID": 1,
-          "resName": "CHT"
-        }
-      ],
-      "metrics": {
-        "angle": null,
-        "distance": 3.49267934399939
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 229,
-          "atomName": "OD1",
-          "chain": "A",
-          "resID": 156,
-          "resName": "ASN"
-        }
-      ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 20,
-          "atomName": "O6",
-          "chain": "A",
-          "resID": 1,
-          "resName": "CHT"
         }
       ],
       "metrics": {
@@ -4271,6 +4271,37 @@
           "chain": "A",
           "resID": 156,
           "resName": "ASN"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 20,
+          "atomName": "O6",
+          "chain": "A",
+          "resID": 1,
+          "resName": "CHT"
+        },
+        {
+          "atomIndex": 20,
+          "atomName": "O6",
+          "chain": "A",
+          "resID": 1,
+          "resName": "CHT"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 2.538558843123397
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 237,
+          "atomName": "OD1",
+          "chain": "A",
+          "resID": 157,
+          "resName": "ASP"
         }
       ]
     }

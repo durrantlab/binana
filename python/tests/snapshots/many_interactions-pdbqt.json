@@ -6415,6 +6415,37 @@
     {
       "ligandAtoms": [
         {
+          "atomIndex": 12,
+          "atomName": "O3",
+          "chain": "A",
+          "resID": 1,
+          "resName": "CHT"
+        }
+      ],
+      "metrics": {
+        "angle": 50.581100452300035,
+        "distance": 2.5413171781578154
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 354,
+          "atomName": "NZ",
+          "chain": "A",
+          "resID": 183,
+          "resName": "LYS"
+        },
+        {
+          "atomIndex": 358,
+          "atomName": "HZ3",
+          "chain": "A",
+          "resID": 183,
+          "resName": "LYS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
           "atomIndex": 14,
           "atomName": "N1",
           "chain": "A",

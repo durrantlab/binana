@@ -369,13 +369,13 @@ CANONICAL: Dict[str, List[CanonicalInteraction]] = {
             "resid": 353,
             "insertion_code": "",
             "ligand_atoms": ["O3"],
-            "variants": _NOT_ASSERTABLE,
-            "basis": "The 3-hydroxyl donates to the Glu353 carboxylate at "
-            "2.34 angstroms, the most-cited contact in this structure, and "
-            "BINANA reports nothing. Without hydrogens a phenol is not "
-            "recognized as a donor, since the donor heuristic requires an sp3 "
-            "carbon neighbor. With hydrogens the hydroxyl's single hydrogen "
-            "was placed pointing at Leu387 instead, and that bond takes it.",
+            "variants": _BOTH,
+            "basis": "The 3-hydroxyl donating to the Glu353 carboxylate at "
+            "2.34 angstroms, the most-cited contact in this structure. It went "
+            "unreported until two defects were fixed: a phenol was not "
+            "recognized as a donor without hydrogens, and the hydroxyl's one "
+            "hydrogen was going to Leu387 at 3.83 angstroms, which a "
+            "protonation tool had placed it pointing at.",
         },
     ],
     "1eve": [
