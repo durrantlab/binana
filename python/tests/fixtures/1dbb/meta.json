@@ -1,0 +1,27 @@
+{
+  "ligand_chain": "H",
+  "ligand_residues": "STRH229",
+  "ligand_resname": "STR",
+  "ligand_resseq": "229",
+  "pdb_id": "1DBB",
+  "populated_categories": {
+    "raw": [
+      "activeSiteFlexibility",
+      "closeContacts",
+      "hydrogenBonds",
+      "hydrophobicContacts",
+      "ligandAtomTypes",
+      "ligandRotatableBonds"
+    ]
+  },
+  "protonated": false,
+  "source_url": "https://files.rcsb.org/download/1DBB.pdb",
+  "tools": {
+    "dimorphite_dl": "1.2.5",
+    "python": "3.13.1",
+    "rdkit": "2024.09.2"
+  },
+  "trim_flank_residues": 5,
+  "trim_radius": 10.0,
+  "trim_radius_protonated": null
+}

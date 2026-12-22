@@ -74,9 +74,10 @@ sheets. Inspection of actual beta strands revealed that the Calpha of a beta-
 sheet residue, i, is typically within 6.0 angstroms of the Calpha of another
 beta-sheet residue, usually on a different strand, when the residues [i - 2, i +
 2] are excluded. Any residue labeled "beta sheet" that does not meet this
-criterion is labeled "other" instead. BINANA requires that partner to lie on the
-same chain, so a strand whose only neighboring strand belongs to another chain,
-as at the interface of many dimers, is labeled "other." Additionally, the residues of beta strands
+criterion is labeled "other" instead. The partner may belong to another chain,
+since intermolecular sheets are common at the interfaces of dimers; the [i - 2,
+i + 2] exclusion rules out the residue's own strand and so applies only within
+a chain. Additionally, the residues of beta strands
 that are less than three residues long are likewise labeled "other," as these
 residues typically belong to loops rather than legitimate strands.
 

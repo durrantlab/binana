@@ -87,6 +87,17 @@ PDBQT. Five things are then verified.
   amidinium must form exactly one, to Asp189, in both the hydrogen-free and
   protonated structures. Snapshots alone would not protect against a regression
   here, because re-recording them blesses whatever the code currently does.
+- **Reading atom records.** `test_pdb_records.py` checks how BINANA itself tells
+  atoms apart, against hand-built records: the residue number is read from all
+  four of its columns, residues that share a number through insertion codes
+  stay separate and are reported with their code, the code is written back in
+  column 27 of output PDB files, and an atom with alternate locations loads
+  once whether or not it belongs to a protein. Insertion codes are then checked
+  on 1DBB, an antibody whose ligand touches residues H100A, H100B, and L27D:
+  every receptor record must load, and every reported receptor atom must carry
+  its record's insertion code. Alternate locations are checked only on
+  hand-built records, because the builder resolves them before writing a
+  fixture.
 - **The builder itself.** `test_build_fixtures.py` checks the parsing that
   decides what reaches a fixture, against synthetic records rather than
   committed files: the first conformer of an atom wins, a conformer labeled

@@ -1658,6 +1658,7 @@
           "atomIndex": 2808,
           "atomName": "H",
           "chain": "A",
+          "insertionCode": "A",
           "resID": 221,
           "resName": "ALA"
         }
@@ -3475,6 +3476,7 @@
           "atomIndex": 2803,
           "atomName": "N",
           "chain": "A",
+          "insertionCode": "A",
           "resID": 221,
           "resName": "ALA"
         }
@@ -3498,6 +3500,7 @@
           "atomIndex": 2808,
           "atomName": "H",
           "chain": "A",
+          "insertionCode": "A",
           "resID": 221,
           "resName": "ALA"
         }

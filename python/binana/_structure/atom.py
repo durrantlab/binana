@@ -45,6 +45,7 @@ class Atom:
         self.indecies_of_atoms_connecting = []
         self.charge = 0
         self.resid = 0
+        self.insertion_code = ""
         self.chain = ""
         self.structure = ""
         self.comment = ""
@@ -63,12 +64,27 @@ class Atom:
         theatom.indecies_of_atoms_connecting = self.indecies_of_atoms_connecting[:]
         theatom.charge = self.charge
         theatom.resid = self.resid
+        theatom.insertion_code = self.insertion_code
         theatom.chain = self.chain
         theatom.structure = self.structure
         theatom.comment = self.comment
         theatom.all_atoms_index = self.all_atoms_index
 
         return theatom
+
+    def resid_label(self) -> str:
+        """Returns the residue number with its insertion code, if any.
+
+        Under Kabat or Chothia numbering, residues such as 52, 52A, and 52B
+        share a number and differ only by insertion code. Every label and every
+        key that must tell residues apart uses this, so that they do not merge.
+
+        Returns:
+            The residue number followed by the insertion code, such as "52A",
+            or the number alone when the residue has no insertion code.
+        """
+
+        return str(self.resid) + self.insertion_code
 
     # Returns a string identifying/describing the atom
     # Param self (Atom)
@@ -80,7 +96,7 @@ class Atom:
             to_return
             + self.residue.strip()
             + "("
-            + str(self.resid)
+            + self.resid_label()
             + "):"
             + self.atom_name.strip()
             + "("
@@ -103,7 +119,13 @@ class Atom:
             + r_just(str(self.resid), 4)
         )
 
-        output += r_just(round_to_thousandths_to_str(self.coordinates.x), 12)
+        # Column 27 holds the insertion code. A blank one leaves the line
+        # exactly as wide as before.
+        if self.insertion_code == "":
+            output += " "
+        else:
+            output += self.insertion_code
+        output += r_just(round_to_thousandths_to_str(self.coordinates.x), 11)
         output += r_just(round_to_thousandths_to_str(self.coordinates.y), 8)
         output += r_just(round_to_thousandths_to_str(self.coordinates.z), 8)
         output += r_just(self.element, 24)
@@ -223,10 +245,14 @@ class Atom:
         self.pdb_index = line[6:12].strip()
 
         # It's possible the pdbqt might not have any resid entries.
+        # The residue number fills columns 23 to 26. The first of those holds
+        # the thousands digit or a minus sign, as in 1052 or -100.
         try:
-            self.resid = int(line[23:26])
+            self.resid = int(line[22:26])
         except:
             pass
+
+        self.insertion_code = line[26:27].strip()
 
         self.chain = line[21:22]
         if self.chain == " ":

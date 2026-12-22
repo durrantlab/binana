@@ -8,48 +8,49 @@
      carbamate nitrogens are no longer charged when the model has no hydrogens,
      and an amidine or guanidine group is charged once rather than also once
      per nitrogen. Aryl amidinium and guanidinium groups (benzamidine, for
-     example) are now charged when hydrogens are present. These changes affect
-     which salt bridges BINANA reports.
+     example) are now charged when hydrogens are present.
+   - A quaternary amine in a structure without hydrogens is now charged once
+     rather than twice, so its cation-pi and salt-bridge interactions are no
+     longer reported twice.
    - Silicon is no longer read as sulfur.
    - Secondary structure is now assigned from each residue's own phi and psi
-     angles. Previously BINANA measured phi of one residue together with psi of
-     the next and assigned both from that pair, so the point it tested was not
-     any one residue's position on the Ramachandran plot. The first and last
-     residue of each chain can no longer be placed, since phi needs the
-     preceding residue and psi the following one.
+     angles, rather than from phi of one residue and psi of the next. The first
+     and last residue of each chain can no longer be placed.
+   - The alpha-helix criterion now requires the alpha-labeled residue three
+     positions away to be on the same chain.
+   - The beta-sheet criterion now accepts a neighboring strand in another
+     chain. Within a chain, residues [i - 2, i + 2] are still excluded.
+   - Hydrogen bonds donated by a molecule that carries hydrogens are no longer
+     discarded when the other molecule does not.
    - `max_cutoff` now prunes by residue rather than by atom, so it is less
      likely to interfere with secondary-structure assignment.
    - Two aromatic rings that are nearly parallel but not stacked are now also
      considered for T-stacking. With the default angle tolerances this cannot
-     change the result, since a pair cannot be within 30° of both parallel and
-     perpendicular, but it can once either tolerance is set above 45°.
-   - Hydrogen bonds donated by a molecule that carries hydrogens are no longer
-     discarded when the other molecule does not. Without hydrogens on both
-     sides BINANA infers donors from the heavy-atom frame, and that step was
-     counting explicit hydrogens as heavy neighbors, which left the donor no
-     room for a hydrogen and treated the hydrogen's own direction as one the
-     acceptor had to avoid. Analyses mixing a protonated receptor with an
-     unprotonated ligand, or the reverse, reported almost none of the hydrogen
-     bonds donated by the protonated side.
-   - A quaternary amine in a structure without hydrogens is now charged once
-     rather than twice. It satisfied both the four-neighbor test and the
-     sp3-geometry heuristic, so its cation-pi and salt-bridge interactions were
-     each reported twice.
-   - The alpha-helix criterion, which requires a nearby alpha-labeled residue
-     three positions away, now requires that residue to be on the same chain.
-     Chains that share a numbering scheme, as in a homodimer, could otherwise
-     keep a residue labeled alpha on the strength of a contact across the
-     interface. The beta-sheet criterion already worked this way.
+     change the result, but it can once either tolerance is set above 45°.
+   - Residue numbers are now read from all four of their columns. Residue 1052
+     was read as 52 and -100 as 100, so when two residues of a chain then
+     shared a number and a name, the atoms of the second were discarded as
+     duplicates.
+   - Insertion codes are now read, so residues such as 52, 52A, and 52B under
+     Kabat numbering are kept as separate residues. Previously, when they
+     shared a residue name, all but the first were discarded as duplicates.
+     Residues that share a number with an insertion are still not assigned a
+     secondary structure.
+   - Alternate locations of non-protein atoms (waters, ions, cofactors, and
+     ligands) are now removed, keeping the first copy, as was already done for
+     protein atoms. Both copies used to be loaded and could each form
+     interactions.
 
 2. Changes to the output files.
    - T-stacking now reports the distance between the two ring centers, as pi-pi
-     stacking already did. The previous value could be off by more than 1 Å.
+     stacking already did. It previously reported the distance between an
+     arbitrary pair of ring atoms.
    - The log's cation-pi table is no longer empty when BINANA is used as a
-     library. It read its counts from the pi-pi tallies, which hold only
-     stacking and T-shaped keys, and was filled only because the command-line
-     entry point copied the cation-pi counts across beforehand. That copy has
-     been removed, so the pi-pi counts a caller sees no longer depend on which
-     entry point produced them. Command-line output is unchanged.
+     library. Command-line output is unchanged.
+   - Atom labels now include the insertion code (`A:GLY(52A):CA(1)`), and
+     output PDB files write it in column 27. In the JSON output, `resID` stays
+     an integer, and an `insertionCode` key is added only to atoms that have
+     one. Output for structures without insertion codes is unchanged.
 
 3. Changes to the JavaScript library. These came from constructs the Transcrypt
    transpiler rendered differently than CPython, so they affected only the
@@ -57,9 +58,8 @@
    - Fixed a crash on structures with no hydrogens, and another in
      `binana.run()`.
    - Non-planar rings were being accepted as aromatic.
-   - Duplicate-ring removal was not working, so each ring was counted once per
-     ring atom. Pi-pi stacking, T-stacking, and cation-pi counts were inflated
-     accordingly.
+   - Duplicate-ring removal was not working, so pi-pi stacking, T-stacking, and
+     cation-pi counts were inflated.
 
 4. Other bug fixes.
    - Two atoms at identical coordinates no longer cause a `ZeroDivisionError`
@@ -67,20 +67,16 @@
      does not bond them.
    - `output_dir` now works when the directory does not already exist.
    - A receptor file that still contains the ligand no longer causes a
-     `ZeroDivisionError`. A ligand atom and a receptor atom at the same
-     position are the same atom counted twice, so the pair is no longer
-     reported.
+     `ZeroDivisionError`. The duplicated pairs are no longer reported.
    - BINANA now warns when a structure carries no partial charges, since every
-     summed electrostatic energy is then zero. PDB files carry no charges.
+     summed electrostatic energy is then zero.
    - CSV output no longer fails on a key containing a comma or a quotation
-     mark. The key was rewritten for the CSV cell and then used to index the
-     dictionary it came from.
-   - Removed a `debugger` statement from the web app's worker, which halted the
-     analysis for anyone running with developer tools open.
+     mark.
+   - Removed a `debugger` statement from the web app's worker.
 
 5. Testing and development.
    - Replaced the `-test` harness with a pytest suite in `python/tests`,
-     covering 20 complexes in 28 forms, the command line, every output format,
+     covering 21 complexes in 29 forms, the command line, every output format,
      and whether the library still transpiles correctly. See
      `python/tests/README.md`.
    - `javascript/compile.sh` now checks for Transcrypt before replacing
@@ -88,13 +84,16 @@
      produces the same output every run.
    - Removed an unused function (`planrity`) from
      `binana/_utils/_math_functions.py`.
+   - Added `python/tests/test_pdb_records.py`, which pins how residue numbers,
+     insertion codes, and alternate locations are read, and added 1DBB, a
+     Kabat-numbered antibody complex, to check insertion codes on deposited
+     data.
 
 6. Documentation.
    - `INTERACTIONS.md` now explains that the shortest alpha helix BINANA reports
      is six consecutive residues, which follows from the published alpha-carbon
-     i +/- 3 criterion. The separate rule described in the original publication,
-     relabeling helices of fewer than four consecutive residues, is subsumed by
-     that criterion and never applies.
+     i +/- 3 criterion. The separate rule relabeling helices of fewer than four
+     consecutive residues is subsumed by that criterion and never applies.
    - `INTERACTIONS.md` now notes that the electrostatic sums are vacuum Coulomb
      energies, describing charge complementarity rather than binding energy, and
      that they are zero for PDB input. It also notes that AutoDock atom types
@@ -102,12 +101,9 @@
      for PDB input.
    - `INTERACTIONS.md` now describes how hydrogen-bond donors and acceptors are
      inferred when a structure has no hydrogens, and the pruning step that
-     follows. Only the explicit-hydrogen path was documented, though the two
-     paths need not report the same bonds for the same complex.
-   - `INTERACTIONS.md` now states that the nearby residue each secondary
-     structure criterion looks for must be on the same chain, which means a
-     beta strand whose only neighboring strand belongs to another chain, as at
-     many dimer interfaces, is labeled "other."
+     follows.
+   - `INTERACTIONS.md` now states which chain the nearby residue each
+     secondary-structure criterion looks for may belong to.
 
 ## 2.2
 

@@ -98,8 +98,11 @@ class Mol:
         self.filename = filename_to_use
 
         # Keep track of atomname_resid_chain pairs, to make sure redundants
-        # aren't loaded This basically gets rid of rotamers, I think.
-        atom_already_loaded = []
+        # aren't loaded. This is what removes alternate locations (altlocs):
+        # the altloc flag in column 17 is not part of the key, so every copy
+        # of an atom after the first collides. Each key maps to the altloc
+        # flag of the copy that was kept.
+        atom_already_loaded = {}
 
         # When a box is given, work out which residues it touches before
         # loading anything. Testing each atom against the box on its own loads
@@ -152,7 +155,7 @@ class Mol:
                     pre_key = (
                         pre_line[17:20].strip()
                         + "_"
-                        + pre_line[22:26].strip()
+                        + pre_line[22:27].strip()
                         + "_"
                         + pre_line[21:22].strip()
                     )
@@ -212,7 +215,7 @@ class Mol:
                     residue_key = (
                         line[17:20].strip()
                         + "_"
-                        + line[22:26].strip()
+                        + line[22:27].strip()
                         + "_"
                         + line[21:22].strip()
                     )
@@ -242,34 +245,44 @@ class Mol:
                     key = (
                         temp_atom.atom_name.strip()
                         + "_"
-                        + str(temp_atom.resid)
+                        + temp_atom.resid_label()
                         + "_"
                         + temp_residue
                         + "_"
                         + temp_atom.chain.strip()
                     )
 
-                    if key in atom_already_loaded and temp_residue in protein_resnames:
-                        # so this is a protein atom that has already been
-                        # loaded once
-                        self.printout(
-                            'WARNING: Duplicate protein atom detected: "'
-                            + temp_atom.line.strip()
-                            + '". Not loading this duplicate.'
-                        )
-                        print("")
+                    alt_loc = line[16:17].strip()
 
-                    if (
-                        key not in atom_already_loaded
-                        or temp_residue not in protein_resnames
-                    ):
-                        # So either the atom hasn't been loaded, or else it's a
-                        # non-protein atom. So note that non-protein atoms can
-                        # have redundant names, but protein atoms cannot. This
-                        # is because protein residues often contain rotamers
+                    # Non-protein atoms can have redundant names, but protein
+                    # atoms cannot, so any repeat of a protein atom is dropped.
+                    # A repeated non-protein name is dropped only when it is an
+                    # alternate location, meaning its altloc flag is set and
+                    # differs from the copy already kept. Repeats that carry
+                    # the same flag, or none, are distinct atoms that happen to
+                    # share a name, as in many ligand files.
+                    is_duplicate = False
+                    if key in atom_already_loaded:
+                        if temp_residue in protein_resnames:
+                            is_duplicate = True
+                            self.printout(
+                                'WARNING: Duplicate protein atom detected: "'
+                                + temp_atom.line.strip()
+                                + '". Not loading this duplicate.'
+                            )
+                            print("")
+                        elif alt_loc != "" and atom_already_loaded[key] != alt_loc:
+                            is_duplicate = True
+                            self.printout(
+                                'WARNING: Alternate location of a non-protein atom detected: "'
+                                + temp_atom.line.strip()
+                                + '". Not loading this alternate location.'
+                            )
+                            print("")
 
-                        # So each atom can only be loaded once. No rotamers.
-                        atom_already_loaded.append(key)
+                    if not is_duplicate:
+                        if key not in atom_already_loaded:
+                            atom_already_loaded[key] = alt_loc
 
                         # So you're actually reindexing everything here.
                         temp_atom.all_atoms_index = autoindex
@@ -444,7 +457,7 @@ class Mol:
         for atom_index in self.all_atoms.keys():
             atom = self.all_atoms[atom_index]
 
-            key = atom.residue + "_" + str(atom.resid) + "_" + atom.chain
+            key = atom.residue + "_" + atom.resid_label() + "_" + atom.chain
 
             if first:
                 curr_res = key
@@ -1166,7 +1179,7 @@ class Mol:
         for atom_index in self.all_atoms.keys():
             atom = self.all_atoms[atom_index]
 
-            key = atom.residue + "_" + str(atom.resid) + "_" + atom.chain
+            key = atom.residue + "_" + atom.resid_label() + "_" + atom.chain
 
             if first:
                 curr_res = key
@@ -1534,7 +1547,7 @@ class Mol:
         for atom_index in self.all_atoms.keys():
             atom = self.all_atoms[atom_index]
 
-            key = atom.residue + "_" + str(atom.resid) + "_" + atom.chain
+            key = atom.residue + "_" + atom.resid_label() + "_" + atom.chain
 
             if first:
                 curr_res = key
@@ -1764,7 +1777,7 @@ class Mol:
         last_key = "-99999_Z"
         for atom_index in self.all_atoms.keys():
             atom = self.all_atoms[atom_index]
-            key = str(atom.resid) + "_" + atom.chain
+            key = atom.resid_label() + "_" + atom.chain
             if key != last_key:
                 last_key = key
                 resids.append(last_key)
@@ -1795,7 +1808,7 @@ class Mol:
             if atom_name != "N" and atom_name != "CA" and atom_name != "C":
                 continue
 
-            key = str(atom.resid) + "_" + atom.chain
+            key = atom.resid_label() + "_" + atom.chain
             if key not in residue_backbone:
                 residue_backbone[key] = {}
                 residue_keys.append(key)
@@ -1826,6 +1839,16 @@ class Mol:
 
             # The three residues must be consecutive and on one chain, or the
             # dihedrals span a break and mean nothing.
+            #
+            # Consecutive is judged by residue number alone. Residues that
+            # share a number through insertion codes (52, 52A, 52B) are kept
+            # apart above, but none of them passes this test, nor does the
+            # residue whose successor is one of them, so all stay OTHER. That
+            # also makes it harmless that set_structure_of_residue matches on
+            # number without the insertion code: the later passes only ever
+            # set OTHER. Ordering by sequence rather than by number would let
+            # these residues be placed, at the cost of reworking every
+            # resid-arithmetic test in this function.
             if previous_c.chain != current_n.chain:
                 continue
             if next_n.chain != current_n.chain:
@@ -1856,7 +1879,7 @@ class Mol:
                 / math.pi
             )
 
-            key = str(current_n.resid) + "_" + current_n.chain
+            key = current_n.resid_label() + "_" + current_n.chain
 
             if phi > -145 and phi < -35 and psi > -70 and psi < 50:
                 structure[key] = "ALPHA"
@@ -1870,7 +1893,7 @@ class Mol:
         # Now update each of the atoms with this structural information
         for atom_index in self.all_atoms.keys():
             atom = self.all_atoms[atom_index]
-            key = str(atom.resid) + "_" + atom.chain
+            key = atom.resid_label() + "_" + atom.chain
             atom.structure = structure[key]
 
         # Some more post processing.
@@ -2083,7 +2106,16 @@ class Mol:
 
             # now go through each of the BETA CA atoms. A residue is only
             # going to be called a beta sheet if CA atom is within 6.0 A of
-            # another CA beta, same chain, but index difference > 2.
+            # another CA beta on a neighboring strand.
+            #
+            # The two conditions below answer different questions, so they are
+            # no longer combined. The question is whether the residue has a
+            # neighboring strand to hydrogen bond with, and a strand in another
+            # chain is a neighboring strand: intermolecular sheets at dimer
+            # interfaces are common, and requiring the same chain labeled those
+            # residues "other." The sequence exclusion rules out the residue's
+            # own strand, which only a residue of the same chain can be part
+            # of, so it applies within a chain and not across chains.
             for CA_atom_index in ca_list:
                 CA_atom = self.all_atoms[CA_atom_index]
                 if CA_atom.structure == "BETA":  # so it's in a beta sheet
@@ -2092,10 +2124,13 @@ class Mol:
                         if other_CA_atom_index != CA_atom_index:
                             # so not comparing an atom to itself
                             other_CA_atom = self.all_atoms[other_CA_atom_index]
+                            on_another_strand = (
+                                other_CA_atom.chain != CA_atom.chain
+                                or fabs(other_CA_atom.resid - CA_atom.resid) > 2
+                            )
                             if (
                                 other_CA_atom.structure == "BETA"
-                                and other_CA_atom.chain == CA_atom.chain
-                                and fabs(other_CA_atom.resid - CA_atom.resid) > 2
+                                and on_another_strand
                                 and (
                                     CA_atom.coordinates.dist_to(
                                         other_CA_atom.coordinates

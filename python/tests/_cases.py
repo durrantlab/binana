@@ -380,6 +380,24 @@ CASES: List[Case] = [
         "ligand_smiles": None,
     },
     {
+        "pdb_id": "1DBB",
+        "ligand_resname": "STR",
+        "extra_ligand_resnames": [],
+        "protonate": False,
+        "pdbqt": False,
+        "prebuilt": False,
+        "expect": ["hydrophobicContacts"],
+        "expect_raw": [],
+        "description": (
+            "Anti-progesterone antibody DB3 Fab' with progesterone. Kabat "
+            "numbered, and the steroid sits against residues that exist only "
+            "through insertion codes (TyrH100A, PheH100B, HisL27D), so this "
+            "is the case that shows insertion codes survive loading and "
+            "reach the output on deposited data."
+        ),
+        "ligand_smiles": None,
+    },
+    {
         "pdb_id": "MANY_INTERACTIONS",
         "ligand_resname": None,
         "extra_ligand_resnames": [],

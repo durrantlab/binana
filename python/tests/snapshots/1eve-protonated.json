@@ -13,35 +13,35 @@
           "atomIndex": 14,
           "atomName": "N14",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 13,
           "atomName": "C13",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 15,
           "atomName": "C15",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 41,
           "atomName": "H40",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -92,35 +92,35 @@
           "atomIndex": 14,
           "atomName": "N14",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 13,
           "atomName": "C13",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 15,
           "atomName": "C15",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 41,
           "atomName": "H40",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -180,7 +180,7 @@
           "atomIndex": 1,
           "atomName": "C1",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -203,7 +203,7 @@
           "atomIndex": 1,
           "atomName": "C1",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -226,7 +226,7 @@
           "atomIndex": 1,
           "atomName": "C1",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -249,7 +249,7 @@
           "atomIndex": 1,
           "atomName": "C1",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -272,7 +272,7 @@
           "atomIndex": 1,
           "atomName": "C1",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -295,7 +295,7 @@
           "atomIndex": 2,
           "atomName": "C2",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -318,7 +318,7 @@
           "atomIndex": 2,
           "atomName": "C2",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -341,7 +341,7 @@
           "atomIndex": 2,
           "atomName": "C2",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -364,7 +364,7 @@
           "atomIndex": 3,
           "atomName": "C3",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -387,7 +387,7 @@
           "atomIndex": 3,
           "atomName": "C3",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -410,7 +410,7 @@
           "atomIndex": 4,
           "atomName": "C4",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -433,7 +433,7 @@
           "atomIndex": 5,
           "atomName": "C5",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -456,7 +456,7 @@
           "atomIndex": 5,
           "atomName": "C5",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -479,7 +479,7 @@
           "atomIndex": 6,
           "atomName": "C6",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -502,7 +502,7 @@
           "atomIndex": 6,
           "atomName": "C6",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -525,7 +525,7 @@
           "atomIndex": 6,
           "atomName": "C6",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -548,7 +548,7 @@
           "atomIndex": 7,
           "atomName": "C7",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -571,7 +571,7 @@
           "atomIndex": 7,
           "atomName": "C7",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -594,7 +594,7 @@
           "atomIndex": 7,
           "atomName": "C7",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -617,7 +617,7 @@
           "atomIndex": 7,
           "atomName": "C7",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -640,7 +640,7 @@
           "atomIndex": 8,
           "atomName": "C8",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -663,7 +663,7 @@
           "atomIndex": 8,
           "atomName": "C8",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -686,7 +686,7 @@
           "atomIndex": 8,
           "atomName": "C8",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -709,7 +709,7 @@
           "atomIndex": 9,
           "atomName": "C9",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -732,7 +732,7 @@
           "atomIndex": 9,
           "atomName": "C9",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -755,7 +755,7 @@
           "atomIndex": 9,
           "atomName": "C9",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -778,7 +778,7 @@
           "atomIndex": 9,
           "atomName": "C9",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -801,7 +801,7 @@
           "atomIndex": 10,
           "atomName": "C10",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -824,7 +824,7 @@
           "atomIndex": 10,
           "atomName": "C10",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -847,7 +847,7 @@
           "atomIndex": 10,
           "atomName": "C10",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -870,7 +870,7 @@
           "atomIndex": 10,
           "atomName": "C10",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -893,7 +893,7 @@
           "atomIndex": 10,
           "atomName": "C10",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -916,7 +916,7 @@
           "atomIndex": 11,
           "atomName": "C11",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -939,7 +939,7 @@
           "atomIndex": 11,
           "atomName": "C11",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -962,7 +962,7 @@
           "atomIndex": 12,
           "atomName": "C12",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -985,7 +985,7 @@
           "atomIndex": 12,
           "atomName": "C12",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1008,7 +1008,7 @@
           "atomIndex": 12,
           "atomName": "C12",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1031,7 +1031,7 @@
           "atomIndex": 12,
           "atomName": "C12",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1054,7 +1054,7 @@
           "atomIndex": 12,
           "atomName": "C12",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1077,7 +1077,7 @@
           "atomIndex": 13,
           "atomName": "C13",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1100,7 +1100,7 @@
           "atomIndex": 13,
           "atomName": "C13",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1123,7 +1123,7 @@
           "atomIndex": 13,
           "atomName": "C13",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1146,7 +1146,7 @@
           "atomIndex": 13,
           "atomName": "C13",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1169,7 +1169,7 @@
           "atomIndex": 13,
           "atomName": "C13",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1192,7 +1192,7 @@
           "atomIndex": 13,
           "atomName": "C13",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1215,7 +1215,7 @@
           "atomIndex": 13,
           "atomName": "C13",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1238,7 +1238,7 @@
           "atomIndex": 15,
           "atomName": "C15",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1261,7 +1261,7 @@
           "atomIndex": 15,
           "atomName": "C15",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1284,7 +1284,7 @@
           "atomIndex": 15,
           "atomName": "C15",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1307,7 +1307,7 @@
           "atomIndex": 16,
           "atomName": "C16",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1330,7 +1330,7 @@
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1353,7 +1353,7 @@
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1376,7 +1376,7 @@
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1399,7 +1399,7 @@
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1422,7 +1422,7 @@
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1445,7 +1445,7 @@
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1468,7 +1468,7 @@
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1491,7 +1491,7 @@
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1514,7 +1514,7 @@
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1537,7 +1537,7 @@
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1560,7 +1560,7 @@
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1583,7 +1583,7 @@
           "atomIndex": 18,
           "atomName": "C18",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1606,7 +1606,7 @@
           "atomIndex": 18,
           "atomName": "C18",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1629,7 +1629,7 @@
           "atomIndex": 18,
           "atomName": "C18",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1652,7 +1652,7 @@
           "atomIndex": 18,
           "atomName": "C18",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1675,7 +1675,7 @@
           "atomIndex": 18,
           "atomName": "C18",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1698,7 +1698,7 @@
           "atomIndex": 19,
           "atomName": "C19",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1721,7 +1721,7 @@
           "atomIndex": 19,
           "atomName": "C19",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1744,7 +1744,7 @@
           "atomIndex": 19,
           "atomName": "C19",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1767,7 +1767,7 @@
           "atomIndex": 19,
           "atomName": "C19",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1790,7 +1790,7 @@
           "atomIndex": 19,
           "atomName": "C19",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1813,7 +1813,7 @@
           "atomIndex": 19,
           "atomName": "C19",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1836,7 +1836,7 @@
           "atomIndex": 19,
           "atomName": "C19",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1859,7 +1859,7 @@
           "atomIndex": 20,
           "atomName": "C20",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1882,7 +1882,7 @@
           "atomIndex": 20,
           "atomName": "C20",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1905,7 +1905,7 @@
           "atomIndex": 20,
           "atomName": "C20",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1928,7 +1928,7 @@
           "atomIndex": 20,
           "atomName": "C20",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1951,7 +1951,7 @@
           "atomIndex": 20,
           "atomName": "C20",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1974,7 +1974,7 @@
           "atomIndex": 20,
           "atomName": "C20",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -1997,7 +1997,7 @@
           "atomIndex": 21,
           "atomName": "C21",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2020,7 +2020,7 @@
           "atomIndex": 21,
           "atomName": "C21",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2043,7 +2043,7 @@
           "atomIndex": 21,
           "atomName": "C21",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2066,7 +2066,7 @@
           "atomIndex": 21,
           "atomName": "C21",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2089,7 +2089,7 @@
           "atomIndex": 21,
           "atomName": "C21",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2112,7 +2112,7 @@
           "atomIndex": 22,
           "atomName": "C22",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2135,7 +2135,7 @@
           "atomIndex": 22,
           "atomName": "C22",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2158,7 +2158,7 @@
           "atomIndex": 22,
           "atomName": "C22",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2181,7 +2181,7 @@
           "atomIndex": 22,
           "atomName": "C22",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2204,7 +2204,7 @@
           "atomIndex": 22,
           "atomName": "C22",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2227,7 +2227,7 @@
           "atomIndex": 22,
           "atomName": "C22",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2250,7 +2250,7 @@
           "atomIndex": 22,
           "atomName": "C22",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2273,7 +2273,7 @@
           "atomIndex": 22,
           "atomName": "C22",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2296,7 +2296,7 @@
           "atomIndex": 23,
           "atomName": "C23",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2319,7 +2319,7 @@
           "atomIndex": 23,
           "atomName": "C23",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2342,7 +2342,7 @@
           "atomIndex": 23,
           "atomName": "C23",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2365,7 +2365,7 @@
           "atomIndex": 23,
           "atomName": "C23",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2388,7 +2388,7 @@
           "atomIndex": 23,
           "atomName": "C23",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2411,7 +2411,7 @@
           "atomIndex": 23,
           "atomName": "C23",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2434,7 +2434,7 @@
           "atomIndex": 24,
           "atomName": "O24",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2457,7 +2457,7 @@
           "atomIndex": 24,
           "atomName": "O24",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2480,7 +2480,7 @@
           "atomIndex": 24,
           "atomName": "O24",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2503,7 +2503,7 @@
           "atomIndex": 24,
           "atomName": "O24",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2526,7 +2526,7 @@
           "atomIndex": 24,
           "atomName": "O24",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2549,7 +2549,7 @@
           "atomIndex": 24,
           "atomName": "O24",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2572,7 +2572,7 @@
           "atomIndex": 24,
           "atomName": "O24",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2595,7 +2595,7 @@
           "atomIndex": 24,
           "atomName": "O24",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2618,7 +2618,7 @@
           "atomIndex": 24,
           "atomName": "O24",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2641,7 +2641,7 @@
           "atomIndex": 25,
           "atomName": "O25",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2664,7 +2664,7 @@
           "atomIndex": 25,
           "atomName": "O25",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2687,7 +2687,7 @@
           "atomIndex": 25,
           "atomName": "O25",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2710,7 +2710,7 @@
           "atomIndex": 25,
           "atomName": "O25",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2733,7 +2733,7 @@
           "atomIndex": 25,
           "atomName": "O25",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2756,7 +2756,7 @@
           "atomIndex": 26,
           "atomName": "C26",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2779,7 +2779,7 @@
           "atomIndex": 26,
           "atomName": "C26",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2802,7 +2802,7 @@
           "atomIndex": 26,
           "atomName": "C26",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2825,7 +2825,7 @@
           "atomIndex": 26,
           "atomName": "C26",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2848,7 +2848,7 @@
           "atomIndex": 26,
           "atomName": "C26",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2871,7 +2871,7 @@
           "atomIndex": 26,
           "atomName": "C26",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2894,7 +2894,7 @@
           "atomIndex": 26,
           "atomName": "C26",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2917,7 +2917,7 @@
           "atomIndex": 26,
           "atomName": "C26",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2940,7 +2940,7 @@
           "atomIndex": 26,
           "atomName": "C26",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2963,7 +2963,7 @@
           "atomIndex": 26,
           "atomName": "C26",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -2986,7 +2986,7 @@
           "atomIndex": 27,
           "atomName": "O27",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3009,7 +3009,7 @@
           "atomIndex": 27,
           "atomName": "O27",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3032,7 +3032,7 @@
           "atomIndex": 27,
           "atomName": "O27",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3055,7 +3055,7 @@
           "atomIndex": 28,
           "atomName": "C28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3078,7 +3078,7 @@
           "atomIndex": 28,
           "atomName": "C28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3101,7 +3101,7 @@
           "atomIndex": 28,
           "atomName": "C28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3124,7 +3124,7 @@
           "atomIndex": 28,
           "atomName": "C28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3147,7 +3147,7 @@
           "atomIndex": 28,
           "atomName": "C28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3170,7 +3170,7 @@
           "atomIndex": 28,
           "atomName": "C28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3193,7 +3193,7 @@
           "atomIndex": 28,
           "atomName": "C28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3216,7 +3216,7 @@
           "atomIndex": 29,
           "atomName": "H28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3239,7 +3239,7 @@
           "atomIndex": 29,
           "atomName": "H28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3262,7 +3262,7 @@
           "atomIndex": 29,
           "atomName": "H28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3285,7 +3285,7 @@
           "atomIndex": 29,
           "atomName": "H28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3308,7 +3308,7 @@
           "atomIndex": 29,
           "atomName": "H28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3331,7 +3331,7 @@
           "atomIndex": 29,
           "atomName": "H28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3354,7 +3354,7 @@
           "atomIndex": 30,
           "atomName": "H29",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3377,7 +3377,7 @@
           "atomIndex": 30,
           "atomName": "H29",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3400,7 +3400,7 @@
           "atomIndex": 30,
           "atomName": "H29",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3423,7 +3423,7 @@
           "atomIndex": 30,
           "atomName": "H29",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3446,7 +3446,7 @@
           "atomIndex": 30,
           "atomName": "H29",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3469,7 +3469,7 @@
           "atomIndex": 30,
           "atomName": "H29",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3492,7 +3492,7 @@
           "atomIndex": 30,
           "atomName": "H29",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3515,7 +3515,7 @@
           "atomIndex": 31,
           "atomName": "H30",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3538,7 +3538,7 @@
           "atomIndex": 31,
           "atomName": "H30",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3561,7 +3561,7 @@
           "atomIndex": 31,
           "atomName": "H30",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3584,7 +3584,7 @@
           "atomIndex": 31,
           "atomName": "H30",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3607,7 +3607,7 @@
           "atomIndex": 31,
           "atomName": "H30",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3630,7 +3630,7 @@
           "atomIndex": 31,
           "atomName": "H30",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3653,7 +3653,7 @@
           "atomIndex": 32,
           "atomName": "H31",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3676,7 +3676,7 @@
           "atomIndex": 32,
           "atomName": "H31",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3699,7 +3699,7 @@
           "atomIndex": 32,
           "atomName": "H31",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3722,7 +3722,7 @@
           "atomIndex": 32,
           "atomName": "H31",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3745,7 +3745,7 @@
           "atomIndex": 32,
           "atomName": "H31",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3768,7 +3768,7 @@
           "atomIndex": 32,
           "atomName": "H31",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3791,7 +3791,7 @@
           "atomIndex": 32,
           "atomName": "H31",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3814,7 +3814,7 @@
           "atomIndex": 33,
           "atomName": "H32",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3837,7 +3837,7 @@
           "atomIndex": 33,
           "atomName": "H32",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3860,7 +3860,7 @@
           "atomIndex": 33,
           "atomName": "H32",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3883,7 +3883,7 @@
           "atomIndex": 33,
           "atomName": "H32",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3906,7 +3906,7 @@
           "atomIndex": 33,
           "atomName": "H32",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3929,7 +3929,7 @@
           "atomIndex": 34,
           "atomName": "H33",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3952,7 +3952,7 @@
           "atomIndex": 34,
           "atomName": "H33",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3975,7 +3975,7 @@
           "atomIndex": 34,
           "atomName": "H33",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -3998,7 +3998,7 @@
           "atomIndex": 34,
           "atomName": "H33",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4021,7 +4021,7 @@
           "atomIndex": 34,
           "atomName": "H33",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4044,7 +4044,7 @@
           "atomIndex": 34,
           "atomName": "H33",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4067,7 +4067,7 @@
           "atomIndex": 34,
           "atomName": "H33",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4090,7 +4090,7 @@
           "atomIndex": 34,
           "atomName": "H33",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4113,7 +4113,7 @@
           "atomIndex": 34,
           "atomName": "H33",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4136,7 +4136,7 @@
           "atomIndex": 34,
           "atomName": "H33",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4159,7 +4159,7 @@
           "atomIndex": 35,
           "atomName": "H34",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4182,7 +4182,7 @@
           "atomIndex": 35,
           "atomName": "H34",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4205,7 +4205,7 @@
           "atomIndex": 35,
           "atomName": "H34",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4228,7 +4228,7 @@
           "atomIndex": 35,
           "atomName": "H34",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4251,7 +4251,7 @@
           "atomIndex": 35,
           "atomName": "H34",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4274,7 +4274,7 @@
           "atomIndex": 35,
           "atomName": "H34",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4297,7 +4297,7 @@
           "atomIndex": 35,
           "atomName": "H34",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4320,7 +4320,7 @@
           "atomIndex": 35,
           "atomName": "H34",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4343,7 +4343,7 @@
           "atomIndex": 35,
           "atomName": "H34",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4366,7 +4366,7 @@
           "atomIndex": 36,
           "atomName": "H35",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4389,7 +4389,7 @@
           "atomIndex": 36,
           "atomName": "H35",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4412,7 +4412,7 @@
           "atomIndex": 36,
           "atomName": "H35",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4435,7 +4435,7 @@
           "atomIndex": 36,
           "atomName": "H35",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4458,7 +4458,7 @@
           "atomIndex": 36,
           "atomName": "H35",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4481,7 +4481,7 @@
           "atomIndex": 36,
           "atomName": "H35",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4504,7 +4504,7 @@
           "atomIndex": 36,
           "atomName": "H35",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4527,7 +4527,7 @@
           "atomIndex": 36,
           "atomName": "H35",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4550,7 +4550,7 @@
           "atomIndex": 36,
           "atomName": "H35",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4573,7 +4573,7 @@
           "atomIndex": 36,
           "atomName": "H35",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4596,7 +4596,7 @@
           "atomIndex": 36,
           "atomName": "H35",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4619,7 +4619,7 @@
           "atomIndex": 36,
           "atomName": "H35",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4642,7 +4642,7 @@
           "atomIndex": 36,
           "atomName": "H35",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4665,7 +4665,7 @@
           "atomIndex": 36,
           "atomName": "H35",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4688,7 +4688,7 @@
           "atomIndex": 37,
           "atomName": "H36",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4711,7 +4711,7 @@
           "atomIndex": 37,
           "atomName": "H36",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4734,7 +4734,7 @@
           "atomIndex": 37,
           "atomName": "H36",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4757,7 +4757,7 @@
           "atomIndex": 37,
           "atomName": "H36",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4780,7 +4780,7 @@
           "atomIndex": 37,
           "atomName": "H36",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4803,7 +4803,7 @@
           "atomIndex": 37,
           "atomName": "H36",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4826,7 +4826,7 @@
           "atomIndex": 37,
           "atomName": "H36",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4849,7 +4849,7 @@
           "atomIndex": 37,
           "atomName": "H36",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4872,7 +4872,7 @@
           "atomIndex": 37,
           "atomName": "H36",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4895,7 +4895,7 @@
           "atomIndex": 37,
           "atomName": "H36",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4918,7 +4918,7 @@
           "atomIndex": 37,
           "atomName": "H36",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4941,7 +4941,7 @@
           "atomIndex": 37,
           "atomName": "H36",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4964,7 +4964,7 @@
           "atomIndex": 37,
           "atomName": "H36",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -4987,7 +4987,7 @@
           "atomIndex": 37,
           "atomName": "H36",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5010,7 +5010,7 @@
           "atomIndex": 38,
           "atomName": "H37",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5033,7 +5033,7 @@
           "atomIndex": 38,
           "atomName": "H37",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5056,7 +5056,7 @@
           "atomIndex": 38,
           "atomName": "H37",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5079,7 +5079,7 @@
           "atomIndex": 38,
           "atomName": "H37",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5102,7 +5102,7 @@
           "atomIndex": 38,
           "atomName": "H37",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5125,7 +5125,7 @@
           "atomIndex": 39,
           "atomName": "H38",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5148,7 +5148,7 @@
           "atomIndex": 39,
           "atomName": "H38",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5171,7 +5171,7 @@
           "atomIndex": 39,
           "atomName": "H38",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5194,7 +5194,7 @@
           "atomIndex": 39,
           "atomName": "H38",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5217,7 +5217,7 @@
           "atomIndex": 39,
           "atomName": "H38",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5240,7 +5240,7 @@
           "atomIndex": 39,
           "atomName": "H38",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5263,7 +5263,7 @@
           "atomIndex": 39,
           "atomName": "H38",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5286,7 +5286,7 @@
           "atomIndex": 39,
           "atomName": "H38",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5309,7 +5309,7 @@
           "atomIndex": 39,
           "atomName": "H38",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5332,7 +5332,7 @@
           "atomIndex": 39,
           "atomName": "H38",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5355,7 +5355,7 @@
           "atomIndex": 39,
           "atomName": "H38",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5378,7 +5378,7 @@
           "atomIndex": 39,
           "atomName": "H38",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5401,7 +5401,7 @@
           "atomIndex": 39,
           "atomName": "H38",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5424,7 +5424,7 @@
           "atomIndex": 39,
           "atomName": "H38",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5447,7 +5447,7 @@
           "atomIndex": 40,
           "atomName": "H39",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5470,7 +5470,7 @@
           "atomIndex": 40,
           "atomName": "H39",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5493,7 +5493,7 @@
           "atomIndex": 40,
           "atomName": "H39",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5516,7 +5516,7 @@
           "atomIndex": 40,
           "atomName": "H39",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5539,7 +5539,7 @@
           "atomIndex": 40,
           "atomName": "H39",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5562,7 +5562,7 @@
           "atomIndex": 40,
           "atomName": "H39",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5585,7 +5585,7 @@
           "atomIndex": 40,
           "atomName": "H39",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5608,7 +5608,7 @@
           "atomIndex": 40,
           "atomName": "H39",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5631,7 +5631,7 @@
           "atomIndex": 41,
           "atomName": "H40",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5654,7 +5654,7 @@
           "atomIndex": 42,
           "atomName": "H41",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5677,7 +5677,7 @@
           "atomIndex": 42,
           "atomName": "H41",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5700,7 +5700,7 @@
           "atomIndex": 42,
           "atomName": "H41",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5723,7 +5723,7 @@
           "atomIndex": 42,
           "atomName": "H41",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5746,7 +5746,7 @@
           "atomIndex": 42,
           "atomName": "H41",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5769,7 +5769,7 @@
           "atomIndex": 42,
           "atomName": "H41",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5792,7 +5792,7 @@
           "atomIndex": 42,
           "atomName": "H41",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5815,7 +5815,7 @@
           "atomIndex": 42,
           "atomName": "H41",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5838,7 +5838,7 @@
           "atomIndex": 43,
           "atomName": "H42",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5861,7 +5861,7 @@
           "atomIndex": 43,
           "atomName": "H42",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5884,7 +5884,7 @@
           "atomIndex": 44,
           "atomName": "H43",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5907,7 +5907,7 @@
           "atomIndex": 44,
           "atomName": "H43",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5930,7 +5930,7 @@
           "atomIndex": 44,
           "atomName": "H43",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5953,7 +5953,7 @@
           "atomIndex": 44,
           "atomName": "H43",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5976,7 +5976,7 @@
           "atomIndex": 44,
           "atomName": "H43",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -5999,7 +5999,7 @@
           "atomIndex": 44,
           "atomName": "H43",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6022,7 +6022,7 @@
           "atomIndex": 44,
           "atomName": "H43",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6045,7 +6045,7 @@
           "atomIndex": 44,
           "atomName": "H43",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6068,7 +6068,7 @@
           "atomIndex": 44,
           "atomName": "H43",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6091,7 +6091,7 @@
           "atomIndex": 44,
           "atomName": "H43",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6114,7 +6114,7 @@
           "atomIndex": 45,
           "atomName": "H44",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6137,7 +6137,7 @@
           "atomIndex": 45,
           "atomName": "H44",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6160,7 +6160,7 @@
           "atomIndex": 46,
           "atomName": "H45",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6183,7 +6183,7 @@
           "atomIndex": 46,
           "atomName": "H45",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6206,7 +6206,7 @@
           "atomIndex": 46,
           "atomName": "H45",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6229,7 +6229,7 @@
           "atomIndex": 46,
           "atomName": "H45",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6252,7 +6252,7 @@
           "atomIndex": 46,
           "atomName": "H45",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6275,7 +6275,7 @@
           "atomIndex": 46,
           "atomName": "H45",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6298,7 +6298,7 @@
           "atomIndex": 46,
           "atomName": "H45",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6321,7 +6321,7 @@
           "atomIndex": 46,
           "atomName": "H45",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6344,7 +6344,7 @@
           "atomIndex": 47,
           "atomName": "H46",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6367,7 +6367,7 @@
           "atomIndex": 47,
           "atomName": "H46",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6390,7 +6390,7 @@
           "atomIndex": 47,
           "atomName": "H46",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6413,7 +6413,7 @@
           "atomIndex": 47,
           "atomName": "H46",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6436,7 +6436,7 @@
           "atomIndex": 47,
           "atomName": "H46",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6459,7 +6459,7 @@
           "atomIndex": 47,
           "atomName": "H46",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6482,7 +6482,7 @@
           "atomIndex": 47,
           "atomName": "H46",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6505,7 +6505,7 @@
           "atomIndex": 47,
           "atomName": "H46",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6528,7 +6528,7 @@
           "atomIndex": 47,
           "atomName": "H46",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6551,7 +6551,7 @@
           "atomIndex": 47,
           "atomName": "H46",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6574,7 +6574,7 @@
           "atomIndex": 47,
           "atomName": "H46",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6597,7 +6597,7 @@
           "atomIndex": 47,
           "atomName": "H46",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6620,7 +6620,7 @@
           "atomIndex": 47,
           "atomName": "H46",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6643,7 +6643,7 @@
           "atomIndex": 48,
           "atomName": "H47",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6666,7 +6666,7 @@
           "atomIndex": 48,
           "atomName": "H47",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6689,7 +6689,7 @@
           "atomIndex": 48,
           "atomName": "H47",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6712,7 +6712,7 @@
           "atomIndex": 48,
           "atomName": "H47",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6735,7 +6735,7 @@
           "atomIndex": 48,
           "atomName": "H47",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6758,7 +6758,7 @@
           "atomIndex": 48,
           "atomName": "H47",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6781,7 +6781,7 @@
           "atomIndex": 48,
           "atomName": "H47",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6804,7 +6804,7 @@
           "atomIndex": 48,
           "atomName": "H47",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6827,7 +6827,7 @@
           "atomIndex": 49,
           "atomName": "H48",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6850,7 +6850,7 @@
           "atomIndex": 49,
           "atomName": "H48",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6873,7 +6873,7 @@
           "atomIndex": 49,
           "atomName": "H48",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6896,7 +6896,7 @@
           "atomIndex": 49,
           "atomName": "H48",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6919,7 +6919,7 @@
           "atomIndex": 49,
           "atomName": "H48",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6942,7 +6942,7 @@
           "atomIndex": 49,
           "atomName": "H48",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6965,7 +6965,7 @@
           "atomIndex": 49,
           "atomName": "H48",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -6988,7 +6988,7 @@
           "atomIndex": 49,
           "atomName": "H48",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7011,7 +7011,7 @@
           "atomIndex": 49,
           "atomName": "H48",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7034,7 +7034,7 @@
           "atomIndex": 49,
           "atomName": "H48",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7057,7 +7057,7 @@
           "atomIndex": 49,
           "atomName": "H48",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7080,7 +7080,7 @@
           "atomIndex": 50,
           "atomName": "H49",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7103,7 +7103,7 @@
           "atomIndex": 50,
           "atomName": "H49",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7126,7 +7126,7 @@
           "atomIndex": 50,
           "atomName": "H49",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7149,7 +7149,7 @@
           "atomIndex": 50,
           "atomName": "H49",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7172,7 +7172,7 @@
           "atomIndex": 50,
           "atomName": "H49",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7195,7 +7195,7 @@
           "atomIndex": 50,
           "atomName": "H49",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7218,7 +7218,7 @@
           "atomIndex": 50,
           "atomName": "H49",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7241,7 +7241,7 @@
           "atomIndex": 50,
           "atomName": "H49",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7264,7 +7264,7 @@
           "atomIndex": 50,
           "atomName": "H49",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7287,7 +7287,7 @@
           "atomIndex": 50,
           "atomName": "H49",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7310,7 +7310,7 @@
           "atomIndex": 50,
           "atomName": "H49",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7333,7 +7333,7 @@
           "atomIndex": 50,
           "atomName": "H49",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7356,7 +7356,7 @@
           "atomIndex": 50,
           "atomName": "H49",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7379,7 +7379,7 @@
           "atomIndex": 50,
           "atomName": "H49",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7402,7 +7402,7 @@
           "atomIndex": 51,
           "atomName": "H50",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7425,7 +7425,7 @@
           "atomIndex": 51,
           "atomName": "H50",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7448,7 +7448,7 @@
           "atomIndex": 51,
           "atomName": "H50",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7471,7 +7471,7 @@
           "atomIndex": 51,
           "atomName": "H50",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7494,7 +7494,7 @@
           "atomIndex": 51,
           "atomName": "H50",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7517,7 +7517,7 @@
           "atomIndex": 51,
           "atomName": "H50",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7540,7 +7540,7 @@
           "atomIndex": 51,
           "atomName": "H50",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7563,7 +7563,7 @@
           "atomIndex": 51,
           "atomName": "H50",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7586,7 +7586,7 @@
           "atomIndex": 51,
           "atomName": "H50",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7609,7 +7609,7 @@
           "atomIndex": 51,
           "atomName": "H50",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7632,7 +7632,7 @@
           "atomIndex": 51,
           "atomName": "H50",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7655,7 +7655,7 @@
           "atomIndex": 51,
           "atomName": "H50",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7678,7 +7678,7 @@
           "atomIndex": 51,
           "atomName": "H50",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7701,7 +7701,7 @@
           "atomIndex": 52,
           "atomName": "H51",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7724,7 +7724,7 @@
           "atomIndex": 52,
           "atomName": "H51",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7747,7 +7747,7 @@
           "atomIndex": 52,
           "atomName": "H51",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7770,7 +7770,7 @@
           "atomIndex": 52,
           "atomName": "H51",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7793,7 +7793,7 @@
           "atomIndex": 52,
           "atomName": "H51",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7816,7 +7816,7 @@
           "atomIndex": 52,
           "atomName": "H51",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7839,7 +7839,7 @@
           "atomIndex": 52,
           "atomName": "H51",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7862,7 +7862,7 @@
           "atomIndex": 52,
           "atomName": "H51",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7885,7 +7885,7 @@
           "atomIndex": 53,
           "atomName": "H52",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7908,7 +7908,7 @@
           "atomIndex": 53,
           "atomName": "H52",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7931,7 +7931,7 @@
           "atomIndex": 53,
           "atomName": "H52",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7954,7 +7954,7 @@
           "atomIndex": 53,
           "atomName": "H52",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -7977,7 +7977,7 @@
           "atomIndex": 53,
           "atomName": "H52",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8000,7 +8000,7 @@
           "atomIndex": 54,
           "atomName": "H53",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8023,7 +8023,7 @@
           "atomIndex": 54,
           "atomName": "H53",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8046,7 +8046,7 @@
           "atomIndex": 54,
           "atomName": "H53",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8069,7 +8069,7 @@
           "atomIndex": 54,
           "atomName": "H53",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8092,7 +8092,7 @@
           "atomIndex": 54,
           "atomName": "H53",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8115,7 +8115,7 @@
           "atomIndex": 54,
           "atomName": "H53",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8138,7 +8138,7 @@
           "atomIndex": 54,
           "atomName": "H53",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8161,7 +8161,7 @@
           "atomIndex": 54,
           "atomName": "H53",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8184,7 +8184,7 @@
           "atomIndex": 54,
           "atomName": "H53",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8207,7 +8207,7 @@
           "atomIndex": 55,
           "atomName": "H54",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8230,7 +8230,7 @@
           "atomIndex": 55,
           "atomName": "H54",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8253,7 +8253,7 @@
           "atomIndex": 55,
           "atomName": "H54",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8276,7 +8276,7 @@
           "atomIndex": 55,
           "atomName": "H54",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8299,7 +8299,7 @@
           "atomIndex": 55,
           "atomName": "H54",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8322,7 +8322,7 @@
           "atomIndex": 55,
           "atomName": "H54",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8345,7 +8345,7 @@
           "atomIndex": 55,
           "atomName": "H54",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8368,7 +8368,7 @@
           "atomIndex": 57,
           "atomName": "H56",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8391,7 +8391,7 @@
           "atomIndex": 57,
           "atomName": "H56",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8414,7 +8414,7 @@
           "atomIndex": 57,
           "atomName": "H56",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8437,7 +8437,7 @@
           "atomIndex": 57,
           "atomName": "H56",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8460,7 +8460,7 @@
           "atomIndex": 57,
           "atomName": "H56",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8483,7 +8483,7 @@
           "atomIndex": 57,
           "atomName": "H56",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8506,7 +8506,7 @@
           "atomIndex": 57,
           "atomName": "H56",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8529,7 +8529,7 @@
           "atomIndex": 57,
           "atomName": "H56",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8552,7 +8552,7 @@
           "atomIndex": 57,
           "atomName": "H56",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8575,7 +8575,7 @@
           "atomIndex": 57,
           "atomName": "H56",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8598,7 +8598,7 @@
           "atomIndex": 57,
           "atomName": "H56",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8621,7 +8621,7 @@
           "atomIndex": 58,
           "atomName": "H57",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8644,7 +8644,7 @@
           "atomIndex": 58,
           "atomName": "H57",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8667,7 +8667,7 @@
           "atomIndex": 58,
           "atomName": "H57",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8690,7 +8690,7 @@
           "atomIndex": 58,
           "atomName": "H57",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8713,7 +8713,7 @@
           "atomIndex": 58,
           "atomName": "H57",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8736,7 +8736,7 @@
           "atomIndex": 58,
           "atomName": "H57",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8759,7 +8759,7 @@
           "atomIndex": 58,
           "atomName": "H57",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8782,7 +8782,7 @@
           "atomIndex": 58,
           "atomName": "H57",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8807,7 +8807,7 @@
           "atomIndex": 24,
           "atomName": "O24",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8830,7 +8830,7 @@
           "atomIndex": 31,
           "atomName": "H30",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8853,7 +8853,7 @@
           "atomIndex": 33,
           "atomName": "H32",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8876,7 +8876,7 @@
           "atomIndex": 39,
           "atomName": "H38",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8899,7 +8899,7 @@
           "atomIndex": 48,
           "atomName": "H47",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8922,7 +8922,7 @@
           "atomIndex": 50,
           "atomName": "H49",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8945,7 +8945,7 @@
           "atomIndex": 54,
           "atomName": "H53",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -8982,7 +8982,7 @@
           "atomIndex": 1,
           "atomName": "C1",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9005,7 +9005,7 @@
           "atomIndex": 1,
           "atomName": "C1",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9028,7 +9028,7 @@
           "atomIndex": 1,
           "atomName": "C1",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9051,7 +9051,7 @@
           "atomIndex": 2,
           "atomName": "C2",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9074,7 +9074,7 @@
           "atomIndex": 2,
           "atomName": "C2",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9097,7 +9097,7 @@
           "atomIndex": 2,
           "atomName": "C2",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9120,7 +9120,7 @@
           "atomIndex": 6,
           "atomName": "C6",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9143,7 +9143,7 @@
           "atomIndex": 7,
           "atomName": "C7",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9166,7 +9166,7 @@
           "atomIndex": 9,
           "atomName": "C9",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9189,7 +9189,7 @@
           "atomIndex": 10,
           "atomName": "C10",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9212,7 +9212,7 @@
           "atomIndex": 10,
           "atomName": "C10",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9235,7 +9235,7 @@
           "atomIndex": 11,
           "atomName": "C11",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9258,7 +9258,7 @@
           "atomIndex": 12,
           "atomName": "C12",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9281,7 +9281,7 @@
           "atomIndex": 12,
           "atomName": "C12",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9304,7 +9304,7 @@
           "atomIndex": 13,
           "atomName": "C13",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9327,7 +9327,7 @@
           "atomIndex": 13,
           "atomName": "C13",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9350,7 +9350,7 @@
           "atomIndex": 13,
           "atomName": "C13",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9373,7 +9373,7 @@
           "atomIndex": 13,
           "atomName": "C13",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9396,7 +9396,7 @@
           "atomIndex": 13,
           "atomName": "C13",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9419,7 +9419,7 @@
           "atomIndex": 15,
           "atomName": "C15",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9442,7 +9442,7 @@
           "atomIndex": 15,
           "atomName": "C15",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9465,7 +9465,7 @@
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9488,7 +9488,7 @@
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9511,7 +9511,7 @@
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9534,7 +9534,7 @@
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9557,7 +9557,7 @@
           "atomIndex": 17,
           "atomName": "C17",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9580,7 +9580,7 @@
           "atomIndex": 18,
           "atomName": "C18",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9603,7 +9603,7 @@
           "atomIndex": 18,
           "atomName": "C18",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9626,7 +9626,7 @@
           "atomIndex": 18,
           "atomName": "C18",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9649,7 +9649,7 @@
           "atomIndex": 18,
           "atomName": "C18",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9672,7 +9672,7 @@
           "atomIndex": 19,
           "atomName": "C19",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9695,7 +9695,7 @@
           "atomIndex": 19,
           "atomName": "C19",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9718,7 +9718,7 @@
           "atomIndex": 19,
           "atomName": "C19",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9741,7 +9741,7 @@
           "atomIndex": 19,
           "atomName": "C19",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9764,7 +9764,7 @@
           "atomIndex": 20,
           "atomName": "C20",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9787,7 +9787,7 @@
           "atomIndex": 20,
           "atomName": "C20",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9810,7 +9810,7 @@
           "atomIndex": 21,
           "atomName": "C21",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9833,7 +9833,7 @@
           "atomIndex": 22,
           "atomName": "C22",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9856,7 +9856,7 @@
           "atomIndex": 22,
           "atomName": "C22",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9879,7 +9879,7 @@
           "atomIndex": 23,
           "atomName": "C23",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9902,7 +9902,7 @@
           "atomIndex": 26,
           "atomName": "C26",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9925,7 +9925,7 @@
           "atomIndex": 26,
           "atomName": "C26",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9948,7 +9948,7 @@
           "atomIndex": 26,
           "atomName": "C26",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9971,7 +9971,7 @@
           "atomIndex": 28,
           "atomName": "C28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -9994,7 +9994,7 @@
           "atomIndex": 28,
           "atomName": "C28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -10017,7 +10017,7 @@
           "atomIndex": 28,
           "atomName": "C28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -10040,7 +10040,7 @@
           "atomIndex": 28,
           "atomName": "C28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -10063,7 +10063,7 @@
           "atomIndex": 28,
           "atomName": "C28",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -10096,42 +10096,42 @@
           "atomIndex": 1,
           "atomName": "C1",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 2,
           "atomName": "C2",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 3,
           "atomName": "C3",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 4,
           "atomName": "C4",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 5,
           "atomName": "C5",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 6,
           "atomName": "C6",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -10190,42 +10190,42 @@
           "atomIndex": 18,
           "atomName": "C18",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 19,
           "atomName": "C19",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 20,
           "atomName": "C20",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 21,
           "atomName": "C21",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 22,
           "atomName": "C22",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 23,
           "atomName": "C23",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],
@@ -10277,42 +10277,42 @@
           "atomIndex": 18,
           "atomName": "C18",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 19,
           "atomName": "C19",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 20,
           "atomName": "C20",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 21,
           "atomName": "C21",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 22,
           "atomName": "C22",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         },
         {
           "atomIndex": 23,
           "atomName": "C23",
           "chain": "A",
-          "resID": 1,
+          "resID": 2001,
           "resName": "E20"
         }
       ],

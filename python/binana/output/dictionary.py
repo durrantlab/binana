@@ -34,13 +34,27 @@ _openFile = OpenFile
 
 
 def _atom_details_to_dict(details):
-    return {
+    # The label's residue number carries the insertion code, if any, as a
+    # trailing character ("52A"). resID is always an integer, and the
+    # insertionCode key appears only on atoms that have a code, so consumers
+    # that ignore insertion codes see the same schema either way.
+    res_id = details[2]
+    insertion_code = ""
+    last_char = res_id[len(res_id) - 1 :]
+    if last_char not in "-0123456789":
+        insertion_code = last_char
+        res_id = res_id[: len(res_id) - 1]
+
+    atom_dict = {
         "chain": details[0].strip(),
-        "resID": int(details[2]),
+        "resID": int(res_id),
         "resName": details[1],
         "atomName": details[3],
         "atomIndex": int(details[4]),
     }
+    if insertion_code != "":
+        atom_dict["insertionCode"] = insertion_code
+    return atom_dict
 
 
 # takes care of pairwise interactions
