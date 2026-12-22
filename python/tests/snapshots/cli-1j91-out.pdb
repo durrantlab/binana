@@ -8,6 +8,7 @@ REMARK            cation_pi_dist_cutoff        |             6.0
 REMARK         close_contacts_dist1_cutoff     |             2.5            
 REMARK         close_contacts_dist2_cutoff     |             4.0            
 REMARK          electrostatic_dist_cutoff      |             4.0            
+REMARK          halogen_bond_angle_cutoff      |             40.0           
 REMARK           halogen_bond_dist_cutoff      |             5.5            
 REMARK          hydrogen_bond_dist_cutoff      |             4.0            
 REMARK      hydrogen_halogen_bond_angle_cutoff |             60.0           
@@ -116,12 +117,10 @@ REMARK
 REMARK Halogen bonds:
 REMARK     Location of Donor | Sidechain/Backbone | Secondary Structure | Count 
 REMARK    -------------------|--------------------|---------------------|-------
-REMARK           LIGAND      |      SIDECHAIN     |        OTHER        |   3   
+REMARK           LIGAND      |      SIDECHAIN     |        OTHER        |   1   
 REMARK 
 REMARK Raw data:
 REMARK      A:TBS(338):C3(5459) - A:TBS(338):BR13(5469) - A:ARG(47):NE(346)
-REMARK      A:TBS(338):C3(5459) - A:TBS(338):BR13(5469) - A:ARG(47):NH1(348)
-REMARK      A:TBS(338):C3(5459) - A:TBS(338):BR13(5469) - A:ARG(47):NH2(349)
 REMARK 
 REMARK Hydrophobic contacts (C-C):
 REMARK     Sidechain/Backbone | Secondary Structure | Count 
@@ -1020,68 +1019,6 @@ REMARK       "receptorAtoms": [
 REMARK         {
 REMARK           "atomIndex": 346,
 REMARK           "atomName": "NE",
-REMARK           "chain": "A",
-REMARK           "resID": 47,
-REMARK           "resName": "ARG"
-REMARK         }
-REMARK       ]
-REMARK     },
-REMARK     {
-REMARK       "ligandAtoms": [
-REMARK         {
-REMARK           "atomIndex": 5459,
-REMARK           "atomName": "C3",
-REMARK           "chain": "A",
-REMARK           "resID": 338,
-REMARK           "resName": "TBS"
-REMARK         },
-REMARK         {
-REMARK           "atomIndex": 5469,
-REMARK           "atomName": "BR13",
-REMARK           "chain": "A",
-REMARK           "resID": 338,
-REMARK           "resName": "TBS"
-REMARK         }
-REMARK       ],
-REMARK       "metrics": {
-REMARK         "angle": 50.2630,
-REMARK         "distance": 5.3294
-REMARK       },
-REMARK       "receptorAtoms": [
-REMARK         {
-REMARK           "atomIndex": 348,
-REMARK           "atomName": "NH1",
-REMARK           "chain": "A",
-REMARK           "resID": 47,
-REMARK           "resName": "ARG"
-REMARK         }
-REMARK       ]
-REMARK     },
-REMARK     {
-REMARK       "ligandAtoms": [
-REMARK         {
-REMARK           "atomIndex": 5459,
-REMARK           "atomName": "C3",
-REMARK           "chain": "A",
-REMARK           "resID": 338,
-REMARK           "resName": "TBS"
-REMARK         },
-REMARK         {
-REMARK           "atomIndex": 5469,
-REMARK           "atomName": "BR13",
-REMARK           "chain": "A",
-REMARK           "resID": 338,
-REMARK           "resName": "TBS"
-REMARK         }
-REMARK       ],
-REMARK       "metrics": {
-REMARK         "angle": 46.5182,
-REMARK         "distance": 5.0226
-REMARK       },
-REMARK       "receptorAtoms": [
-REMARK         {
-REMARK           "atomIndex": 349,
-REMARK           "atomName": "NH2",
 REMARK           "chain": "A",
 REMARK           "resID": 47,
 REMARK           "resName": "ARG"
@@ -2645,12 +2582,6 @@ TER
 ATOM      1  C3  HAL A 338     -12.055   4.643   2.296                       C
 ATOM      2 BR13 HAL A 338     -12.556   4.912   0.487                      BR
 ATOM      3  NE  HAL A  47     -12.964   4.683  -2.467                       N
-ATOM      4  C3  HAL A 338     -12.055   4.643   2.296                       C
-ATOM      5 BR13 HAL A 338     -12.556   4.912   0.487                      BR
-ATOM      6 NH1  HAL A  47     -11.396   3.022  -2.738                       N
-ATOM      7  C3  HAL A 338     -12.055   4.643   2.296                       C
-ATOM      8 BR13 HAL A 338     -12.556   4.912   0.487                      BR
-ATOM      9 NH2  HAL A  47     -10.734   5.206  -2.517                       N
 TER
 TER
 TER

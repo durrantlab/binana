@@ -853,68 +853,6 @@
           "resName": "ARG"
         }
       ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 5459,
-          "atomName": "C3",
-          "chain": "A",
-          "resID": 338,
-          "resName": "TBS"
-        },
-        {
-          "atomIndex": 5469,
-          "atomName": "BR13",
-          "chain": "A",
-          "resID": 338,
-          "resName": "TBS"
-        }
-      ],
-      "metrics": {
-        "angle": 50.26303115118566,
-        "distance": 5.3294538181693625
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 348,
-          "atomName": "NH1",
-          "chain": "A",
-          "resID": 47,
-          "resName": "ARG"
-        }
-      ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 5459,
-          "atomName": "C3",
-          "chain": "A",
-          "resID": 338,
-          "resName": "TBS"
-        },
-        {
-          "atomIndex": 5469,
-          "atomName": "BR13",
-          "chain": "A",
-          "resID": 338,
-          "resName": "TBS"
-        }
-      ],
-      "metrics": {
-        "angle": 46.51820631996867,
-        "distance": 5.022646613091548
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 349,
-          "atomName": "NH2",
-          "chain": "A",
-          "resID": 47,
-          "resName": "ARG"
-        }
-      ]
     }
   ],
   "hydrogenBonds": [

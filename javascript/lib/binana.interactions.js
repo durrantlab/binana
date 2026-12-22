@@ -159,6 +159,7 @@ import {
   CLOSE_CONTACTS_DIST1_CUTOFF,
   CLOSE_CONTACTS_DIST2_CUTOFF,
   ELECTROSTATIC_DIST_CUTOFF,
+  HALOGEN_BOND_ANGLE_CUTOFF,
   HALOGEN_BOND_DIST_CUTOFF,
   HYDROGENS_OPTIMIZED,
   HYDROGEN_BOND_DIST_CUTOFF,
@@ -179,6 +180,7 @@ export {
   CLOSE_CONTACTS_DIST1_CUTOFF,
   CLOSE_CONTACTS_DIST2_CUTOFF,
   ELECTROSTATIC_DIST_CUTOFF,
+  HALOGEN_BOND_ANGLE_CUTOFF,
   HALOGEN_BOND_DIST_CUTOFF,
   HYDROGENS_OPTIMIZED,
   HYDROGEN_BOND_DIST_CUTOFF,
@@ -368,10 +370,7 @@ export var get_halogen_bonds = function (
     var angle_cutoff = null;
   }
   var dist_cutoff = _set_default(dist_cutoff, HALOGEN_BOND_DIST_CUTOFF);
-  var angle_cutoff = _set_default(
-    angle_cutoff,
-    HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
-  );
+  var angle_cutoff = _set_default(angle_cutoff, HALOGEN_BOND_ANGLE_CUTOFF);
   return _hydrogen_halogen_bonds.get_halogen_bonds(
     ligand,
     receptor,
@@ -454,6 +453,7 @@ export var get_all_interactions = function (
   hydrogen_bond_dist_cutoff,
   hydrogen_halogen_bond_angle_cutoff,
   halogen_bond_dist_cutoff,
+  halogen_bond_angle_cutoff,
   pi_pi_general_dist_cutoff,
   pi_stacking_angle_tol,
   t_stacking_angle_tol,
@@ -519,6 +519,13 @@ export var get_all_interactions = function (
       halogen_bond_dist_cutoff.hasOwnProperty("__kwargtrans__"))
   ) {
     var halogen_bond_dist_cutoff = null;
+  }
+  if (
+    typeof halogen_bond_angle_cutoff == "undefined" ||
+    (halogen_bond_angle_cutoff != null &&
+      halogen_bond_angle_cutoff.hasOwnProperty("__kwargtrans__"))
+  ) {
+    var halogen_bond_angle_cutoff = null;
   }
   if (
     typeof pi_pi_general_dist_cutoff == "undefined" ||
@@ -610,6 +617,10 @@ export var get_all_interactions = function (
     hydrogen_halogen_bond_angle_cutoff,
     HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
   );
+  var halogen_bond_angle_cutoff = _set_default(
+    halogen_bond_angle_cutoff,
+    HALOGEN_BOND_ANGLE_CUTOFF,
+  );
   var halogen_bond_dist_cutoff = _set_default(
     halogen_bond_dist_cutoff,
     HALOGEN_BOND_DIST_CUTOFF,
@@ -671,7 +682,7 @@ export var get_all_interactions = function (
     ligand,
     receptor,
     halogen_bond_dist_cutoff,
-    hydrogen_halogen_bond_angle_cutoff,
+    halogen_bond_angle_cutoff,
   );
   var metal_coordinations = get_metal_coordinations(
     ligand,

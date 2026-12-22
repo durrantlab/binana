@@ -8,6 +8,7 @@ Command-line parameters used:
         close_contacts_dist1_cutoff     |             2.5            
         close_contacts_dist2_cutoff     |             4.0            
          electrostatic_dist_cutoff      |             4.0            
+         halogen_bond_angle_cutoff      |             40.0           
           halogen_bond_dist_cutoff      |             5.5            
          hydrogen_bond_dist_cutoff      |             4.0            
      hydrogen_halogen_bond_angle_cutoff |             60.0           
@@ -116,12 +117,10 @@ Raw data:
 Halogen bonds:
     Location of Donor | Sidechain/Backbone | Secondary Structure | Count 
    -------------------|--------------------|---------------------|-------
-          LIGAND      |      SIDECHAIN     |        OTHER        |   3   
+          LIGAND      |      SIDECHAIN     |        OTHER        |   1   
 
 Raw data:
      A:TBS(338):C3(5459) - A:TBS(338):BR13(5469) - A:ARG(47):NE(346)
-     A:TBS(338):C3(5459) - A:TBS(338):BR13(5469) - A:ARG(47):NH1(348)
-     A:TBS(338):C3(5459) - A:TBS(338):BR13(5469) - A:ARG(47):NH2(349)
 
 Hydrophobic contacts (C-C):
     Sidechain/Backbone | Secondary Structure | Count 
@@ -1020,68 +1019,6 @@ JSON Output:
         {
           "atomIndex": 346,
           "atomName": "NE",
-          "chain": "A",
-          "resID": 47,
-          "resName": "ARG"
-        }
-      ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 5459,
-          "atomName": "C3",
-          "chain": "A",
-          "resID": 338,
-          "resName": "TBS"
-        },
-        {
-          "atomIndex": 5469,
-          "atomName": "BR13",
-          "chain": "A",
-          "resID": 338,
-          "resName": "TBS"
-        }
-      ],
-      "metrics": {
-        "angle": 50.2630,
-        "distance": 5.3294
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 348,
-          "atomName": "NH1",
-          "chain": "A",
-          "resID": 47,
-          "resName": "ARG"
-        }
-      ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 5459,
-          "atomName": "C3",
-          "chain": "A",
-          "resID": 338,
-          "resName": "TBS"
-        },
-        {
-          "atomIndex": 5469,
-          "atomName": "BR13",
-          "chain": "A",
-          "resID": 338,
-          "resName": "TBS"
-        }
-      ],
-      "metrics": {
-        "angle": 46.5182,
-        "distance": 5.0226
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 349,
-          "atomName": "NH2",
           "chain": "A",
           "resID": 47,
           "resName": "ARG"

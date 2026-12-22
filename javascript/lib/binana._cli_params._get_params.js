@@ -145,6 +145,7 @@ import {
   CLOSE_CONTACTS_DIST1_CUTOFF,
   CLOSE_CONTACTS_DIST2_CUTOFF,
   ELECTROSTATIC_DIST_CUTOFF,
+  HALOGEN_BOND_ANGLE_CUTOFF,
   HALOGEN_BOND_DIST_CUTOFF,
   HYDROGENS_OPTIMIZED,
   HYDROGEN_BOND_DIST_CUTOFF,
@@ -220,6 +221,7 @@ export var CommandLineParameters = __class__(
         self.params["hydrogen_halogen_bond_angle_cutoff"] =
           HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF;
         self.params["halogen_bond_dist_cutoff"] = HALOGEN_BOND_DIST_CUTOFF;
+        self.params["halogen_bond_angle_cutoff"] = HALOGEN_BOND_ANGLE_CUTOFF;
         self.params["hydrogens_optimized"] = HYDROGENS_OPTIMIZED;
         self.params["pi_padding_dist"] = PI_PADDING_DIST;
         self.params["pi_pi_interacting_dist_cutoff"] =

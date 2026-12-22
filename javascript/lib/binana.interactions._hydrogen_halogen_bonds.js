@@ -152,6 +152,7 @@ import { _get_ligand_receptor_dists } from "./binana.load_ligand_receptor.js";
 import * as __module_binana__ from "./binana.js";
 __nest__(binana, "", __module_binana__);
 import {
+  HALOGEN_BOND_ANGLE_CUTOFF,
   HALOGEN_BOND_DIST_CUTOFF,
   HYDROGENS_OPTIMIZED,
   HYDROGEN_BOND_DIST_CUTOFF,
@@ -583,10 +584,14 @@ export var _get_hydrogen_or_halogen_bonds = function (
     dist_cutoff,
     hydrogen_bond ? HYDROGEN_BOND_DIST_CUTOFF : HALOGEN_BOND_DIST_CUTOFF,
   );
-  var angle_cutoff = _set_default(
-    angle_cutoff,
-    HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
-  );
+  if (hydrogen_bond) {
+    var angle_cutoff = _set_default(
+      angle_cutoff,
+      HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
+    );
+  } else {
+    var angle_cutoff = _set_default(angle_cutoff, HALOGEN_BOND_ANGLE_CUTOFF);
+  }
   var hydrogens_optimized = _set_default(
     hydrogens_optimized,
     HYDROGENS_OPTIMIZED,
