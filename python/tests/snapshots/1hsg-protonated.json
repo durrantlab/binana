@@ -17913,13 +17913,13 @@
         }
       ],
       "metrics": {
-        "angle": 72.73163251446972,
-        "distance": 2.7725354821895407
+        "angle": 32.89798608749405,
+        "distance": 2.933811173201166
       },
       "receptorAtoms": [
         {
-          "atomIndex": 415,
-          "atomName": "OD1",
+          "atomIndex": 416,
+          "atomName": "OD2",
           "chain": "A",
           "resID": 25,
           "resName": "ASP"

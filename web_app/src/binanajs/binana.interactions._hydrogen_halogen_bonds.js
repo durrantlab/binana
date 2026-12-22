@@ -345,8 +345,27 @@ export var _remove_extra_noh_hydrogen_bonds = function (
     if (max_hydrogen_atoms < 0) {
       var max_hydrogen_atoms = 0;
     }
-    var scores_and_bond_infs = [];
+    var pointed_at = [];
+    var to_score = [];
     for (var bond_inf of bond_infos) {
+      var angle = bond_inf[6];
+      if (angle !== null && angle <= angle_cutoff) {
+        pointed_at.append(bond_inf);
+      } else {
+        to_score.append(bond_inf);
+      }
+    }
+    var kept = sorted(
+      pointed_at,
+      __kwargtrans__({
+        key: function __lambda__(i) {
+          return i[6];
+        },
+      }),
+    ).__getslice__(null, max_hydrogen_atoms, 1);
+    var remaining_hydrogen_atoms = max_hydrogen_atoms - len(kept);
+    var scores_and_bond_infs = [];
+    for (var bond_inf of to_score) {
       var lig_donor_or_accept = bond_inf[1];
       var receptor_atom = bond_inf[2];
       var ligand_atom = bond_inf[3];
@@ -455,42 +474,23 @@ export var _remove_extra_noh_hydrogen_bonds = function (
       }
       return __accu0__;
     })();
-    var pointed_at = [];
-    var rest = [];
-    for (var sbinf of scores_and_bond_infs) {
-      var angle = sbinf[1][6];
-      if (angle !== null && angle <= angle_cutoff) {
-        pointed_at.append(sbinf);
-      } else {
-        rest.append(sbinf);
-      }
-    }
-    var ranked = sorted(
-      pointed_at,
+    var scores_and_bond_infs = sorted(
+      scores_and_bond_infs,
       __kwargtrans__({
         key: function __lambda__(i) {
           return i[0];
         },
       }),
     );
-    for (var sbinf of sorted(
-      rest,
-      __kwargtrans__({
-        key: function __lambda__(i) {
-          return i[0];
-        },
-      }),
-    )) {
-      ranked.append(sbinf);
+    var scores_and_bond_infs = scores_and_bond_infs.__getslice__(
+      null,
+      remaining_hydrogen_atoms,
+      1,
+    );
+    for (var sbinf of scores_and_bond_infs) {
+      kept.append(sbinf[1]);
     }
-    var scores_and_bond_infs = ranked.__getslice__(null, max_hydrogen_atoms, 1);
-    bonds_organized_by_donor[donor_key] = (function () {
-      var __accu0__ = [];
-      for (var s of scores_and_bond_infs) {
-        __accu0__.append(s[1]);
-      }
-      return __accu0__;
-    })();
+    bonds_organized_by_donor[donor_key] = kept;
   }
 };
 export var _get_hydrogen_or_halogen_bonds = function (

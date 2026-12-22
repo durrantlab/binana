@@ -9693,16 +9693,16 @@
         }
       ],
       "metrics": {
-        "angle": 74.8116986156174,
-        "distance": 3.5164199123540394
+        "angle": 32.19121090231812,
+        "distance": 3.8754355884209835
       },
       "receptorAtoms": [
         {
-          "atomIndex": 3407,
-          "atomName": "N",
+          "atomIndex": 3399,
+          "atomName": "NE2",
           "chain": "A",
-          "resID": 525,
-          "resName": "LEU"
+          "resID": 524,
+          "resName": "HIS"
         }
       ]
     }
