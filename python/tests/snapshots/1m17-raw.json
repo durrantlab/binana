@@ -1576,37 +1576,6 @@
           "resName": "MET"
         }
       ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 2536,
-          "atomName": "N2",
-          "chain": "A",
-          "resID": 999,
-          "resName": "AQ4"
-        },
-        {
-          "atomIndex": 2536,
-          "atomName": "N2",
-          "chain": "A",
-          "resID": 999,
-          "resName": "AQ4"
-        }
-      ],
-      "metrics": {
-        "angle": null,
-        "distance": 3.631984168467695
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 756,
-          "atomName": "O",
-          "chain": "A",
-          "resID": 769,
-          "resName": "MET"
-        }
-      ]
     }
   ],
   "hydrophobicContacts": [

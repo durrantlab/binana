@@ -75,6 +75,18 @@
      of the carbon-halogen bond, and surveys put the carbon-halogen-acceptor
      angle near 165 degrees. The older parameter keeps its name for
      compatibility and now applies to hydrogen bonds alone.
+   - Two kinds of nitrogen are no longer read as hydrogen-bond donors in
+     structures without hydrogens, both settled by the covalent structure
+     rather than by any guess at a protonation state. A nitrogen with two
+     neighbors in a six-membered aromatic ring is pyridine-type: the ring takes
+     one p electron from each of its atoms, leaving such a nitrogen no third
+     substituent and so no hydrogen. The exception is a neighboring carbon
+     bearing a terminal oxygen, which makes a lactam such as uracil's N3, whose
+     ring is not aromatic under Huckel's rule and whose nitrogen does carry a
+     hydrogen. And a nitrogen with one neighbor about 1.16 angstroms away is a
+     nitrile, which is sp and accepts only; a single bond runs near 1.47.
+     Five-membered ring nitrogens are unchanged: which one of an azole holds
+     the hydrogen is a tautomer question heavy atoms cannot answer.
    - The protonated forms of aspartate and glutamate, ASH and GLH, are now
      recognized as hydrogen-bond donors in structures without hydrogens. Only
      the second carboxyl oxygen of each is, OD2 and OE2, where AMBER and PDB2PQR

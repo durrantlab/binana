@@ -432,3 +432,198 @@ def test_an_aryl_ketone_oxygen_does_not_donate() -> None:
     assert _hydrogen_bond_donors(ligand_text, receptor_text) == [], (
         "A carbonyl oxygen on an aromatic ring was treated as a hydrogen-bond " "donor"
     )
+
+
+def _planar_ring_text(
+    atoms: List[Tuple[str, str]],
+    radius: float,
+    extra: List[Tuple[str, str, float, float]],
+) -> str:
+    """Builds a planar ring, with optional exocyclic atoms.
+
+    Args:
+        atoms: Name and element for each ring atom, in order around the ring.
+        radius: The circumradius, which sets the bond length.
+        extra: Name, element, and x and y offsets from the first ring atom, for
+            each atom hanging off the ring.
+
+    Returns:
+        The ligand's PDB text.
+    """
+
+    records = []
+    for index in range(len(atoms)):
+        theta = 2.0 * math.pi * index / len(atoms)
+        name, element = atoms[index]
+        records.append(
+            _hetatm(
+                index + 1,
+                name,
+                (radius * math.cos(theta), radius * math.sin(theta), 0.0),
+                element,
+                "LIG",
+                "L",
+            )
+        )
+
+    serial = len(atoms) + 1
+    for name, element, offset_x, offset_y in extra:
+        records.append(
+            _hetatm(
+                serial,
+                name,
+                (radius + offset_x, offset_y, 0.0),
+                element,
+                "LIG",
+                "L",
+            )
+        )
+        serial += 1
+
+    return "\n".join(records) + "\nEND\n"
+
+
+def _nitrogen_roles(text: str) -> Dict[str, List[str]]:
+    """Reports what each nitrogen of a structure is read as.
+
+    Args:
+        text: The structure, as PDB text.
+
+    Returns:
+        Donor and acceptor roles, by atom name.
+    """
+
+    molecule = _load(text)
+    roles: Dict[str, List[str]] = {}
+    for index in molecule.all_atoms.keys():
+        atom = molecule.all_atoms[index]
+        if atom.element != "N":
+            continue
+        with contextlib.redirect_stdout(io.StringIO()):
+            found = molecule.is_hbond_donor_acceptor(atom, True)
+        roles[atom.atom_name.strip()] = sorted([entry[0] for entry in found])
+    return roles
+
+
+# A benzene-sized ring, where the circumradius equals the bond length.
+_SIX_RING_RADIUS = 1.39
+
+
+def test_a_pyridine_nitrogen_only_accepts() -> None:
+    """Asserts a six-membered ring nitrogen is not read as a donor.
+
+    Its lone pair lies in the ring plane, so it cannot carry a hydrogen and
+    stay neutral and aromatic. Every sp2 nitrogen with room for a hydrogen used
+    to be a donor, so erlotinib donated from both quinazoline nitrogens in
+    1M17.
+    """
+
+    roles = _nitrogen_roles(
+        _planar_ring_text(
+            [
+                ("N1", "N"),
+                ("C2", "C"),
+                ("C3", "C"),
+                ("C4", "C"),
+                ("C5", "C"),
+                ("C6", "C"),
+            ],
+            _SIX_RING_RADIUS,
+            [],
+        )
+    )
+
+    assert roles["N1"] == ["ACCEPTOR"], "A pyridine-type nitrogen was read as " + str(
+        roles["N1"]
+    )
+
+
+def test_a_ring_lactam_nitrogen_still_donates() -> None:
+    """Asserts a ring nitrogen beside a carbonyl carbon keeps its hydrogen.
+
+    Uracil's N3 and guanine's N1 have a pyridine-type shape but are real
+    donors, the difference being the neighboring carbonyl.
+    """
+
+    roles = _nitrogen_roles(
+        _planar_ring_text(
+            [
+                ("N3", "N"),
+                ("C2", "C"),
+                ("C5", "C"),
+                ("C6", "C"),
+                ("C7", "C"),
+                ("C4", "C"),
+            ],
+            _SIX_RING_RADIUS,
+            [("O2", "O", -0.64, 2.15)],
+        )
+    )
+
+    assert "DONOR" in roles["N3"], "A lactam nitrogen was read as " + str(roles["N3"])
+
+
+def test_a_five_membered_ring_nitrogen_still_donates() -> None:
+    """Asserts a five-membered ring's nitrogens are left alone.
+
+    Which nitrogen of an azole holds the hydrogen is a tautomer question that
+    heavy atoms cannot answer: imidazole's two look identical. All three
+    nitrogens of a triazole therefore remain donors, which over-counts by one
+    or two, and narrowing it would mean guessing at protonation states rather
+    than reading the covalent structure.
+    """
+
+    roles = _nitrogen_roles(
+        _planar_ring_text(
+            [("N1", "N"), ("N2", "N"), ("N3", "N"), ("C4", "C"), ("C5", "C")],
+            _RING_RADIUS,
+            [],
+        )
+    )
+
+    for name in ["N1", "N2", "N3"]:
+        assert (
+            "DONOR" in roles[name]
+        ), "A five-membered ring nitrogen was read as " + str(roles[name])
+
+
+def _nitrile_text(carbon_nitrogen_distance: float) -> str:
+    """Builds a two-carbon ligand with a terminal nitrogen.
+
+    Args:
+        carbon_nitrogen_distance: The carbon-nitrogen bond length, which is
+            what separates a nitrile from an amine.
+
+    Returns:
+        The ligand's PDB text.
+    """
+
+    records = [
+        _hetatm(1, "C1", (0.0, 0.0, 0.0), "C", "LIG", "L"),
+        _hetatm(2, "C2", (1.46, 0.0, 0.0), "C", "LIG", "L"),
+        _hetatm(3, "N1", (1.46 + carbon_nitrogen_distance, 0.0, 0.0), "N", "LIG", "L"),
+    ]
+    return "\n".join(records) + "\nEND\n"
+
+
+def test_a_nitrile_nitrogen_only_accepts() -> None:
+    """Asserts a triple-bonded nitrogen is not read as a donor.
+
+    A nitrogen with one heavy neighbor was assumed sp3 and so a donor, which
+    made every nitrile a donor. A nitrile is sp and has no room for a hydrogen,
+    and its 1.16 angstrom bond tells it apart from an amine's 1.47.
+    """
+
+    assert _nitrogen_roles(_nitrile_text(1.16))["N1"] == [
+        "ACCEPTOR"
+    ], "A nitrile nitrogen was read as a donor"
+
+
+def test_an_amine_nitrogen_still_donates() -> None:
+    """Asserts the nitrile rule does not catch an ordinary amine.
+
+    The threshold sits between a nitrile and an imine, well clear of a single
+    bond, so coordinate error cannot carry an amine across it.
+    """
+
+    assert "DONOR" in _nitrogen_roles(_nitrile_text(1.47))["N1"]

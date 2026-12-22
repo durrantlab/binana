@@ -1044,7 +1044,9 @@ export var Mol = __class__("Mol", [object], {
       } else if (atom.element == "N") {
         var is_sp3 = num_neighbors > 1 ? atom.has_sp3_geometry(self) : true;
         if ((is_sp3 && num_neighbors < 4) || (!is_sp3 && num_neighbors < 3)) {
-          charaterizations.append(["DONOR", atom]);
+          if (!self._nitrogen_cannot_donate(atom.all_atoms_index, atom)) {
+            charaterizations.append(["DONOR", atom]);
+          }
         }
       }
       return charaterizations;
@@ -1133,6 +1135,31 @@ export var Mol = __class__("Mol", [object], {
         return false;
       }
       return atom.coordinates.dist_to(neighbor.coordinates) > 1.3;
+    });
+  },
+  get _nitrogen_cannot_donate() {
+    return __get__(this, function (self, atom_index, atom) {
+      var index = int(atom_index);
+      var neighbors = self.connected_heavy_atoms(index);
+      if (len(neighbors) == 1) {
+        var neighbor = self.all_atoms[neighbors[0]];
+        if (neighbor.element != "C") {
+          return false;
+        }
+        return atom.coordinates.dist_to(neighbor.coordinates) < 1.22;
+      }
+      if (len(neighbors) != 2) {
+        return false;
+      }
+      for (var ring of self.aromatic_rings) {
+        if (!__in__(index, ring.indices)) {
+          continue;
+        }
+        if (len(ring.indices) == 6) {
+          return !self.nitrogen_in_amide_like_group(index);
+        }
+      }
+      return false;
     });
   },
   get nitrogen_in_amide_like_group() {

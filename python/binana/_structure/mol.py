@@ -851,7 +851,10 @@ class Mol:
                 # always assume sp2 hybridized nitrogens can be protonated
                 # unless connected to three heteroatoms. Some almost certainly
                 # aren't. But hard to distinguish without calculating pKa.
-                charaterizations.append(["DONOR", atom])
+                # _nitrogen_cannot_donate rules out the shapes that have no
+                # room for a hydrogen, which the covalent structure settles.
+                if not self._nitrogen_cannot_donate(atom.all_atoms_index, atom):
+                    charaterizations.append(["DONOR", atom])
 
         return charaterizations
 
@@ -973,6 +976,59 @@ class Mol:
         # carbonyl's near 1.23, so the midpoint separates them with room for
         # coordinate error on either side.
         return atom.coordinates.dist_to(neighbor.coordinates) > 1.3
+
+    def _nitrogen_cannot_donate(self, atom_index, atom):
+        """Reports whether a nitrogen is an acceptor and nothing more.
+
+        With no hydrogens to read, any nitrogen with room for one was treated
+        as a donor. Two shapes have no room, and both are settled by the
+        covalent structure rather than by any guess at a protonation state,
+        which is deliberately left alone here.
+
+        A nitrogen with two neighbors in a six-membered aromatic ring is
+        pyridine-type: such a ring needs one p electron from each of its atoms,
+        so a nitrogen donating a lone pair instead would overfill the system,
+        leaving it with two ring bonds, no third substituent, and no hydrogen.
+        Erlotinib donated from both quinazoline nitrogens in 1M17 before this.
+        The exception is a neighboring carbon carrying a terminal oxygen, which
+        makes a lactam such as uracil's N3: those rings are not aromatic at all
+        under Huckel's rule and are only called so by the flatness test, and
+        their nitrogens do carry a hydrogen.
+
+        A nitrogen with one neighbor about 1.16 angstroms away is a nitrile,
+        which is sp and triple-bonded and accepts only. A single bond runs near
+        1.47 and an imine near 1.28, so the three are far enough apart to tell
+        from coordinates.
+
+        Args:
+            atom_index: The nitrogen's index.
+            atom (binana._structure.atom.Atom): The nitrogen.
+
+        Returns:
+            boolean: True if the nitrogen cannot donate a hydrogen bond.
+        """
+
+        index = int(atom_index)
+        neighbors = self.connected_heavy_atoms(index)
+
+        if len(neighbors) == 1:
+            neighbor = self.all_atoms[neighbors[0]]
+            if neighbor.element != "C":
+                return False
+            # Halfway between a nitrile and an imine, so coordinate error on
+            # either side cannot cross it.
+            return atom.coordinates.dist_to(neighbor.coordinates) < 1.22
+
+        if len(neighbors) != 2:
+            return False
+
+        for ring in self.aromatic_rings:
+            if index not in ring.indices:
+                continue
+            if len(ring.indices) == 6:
+                return not self.nitrogen_in_amide_like_group(index)
+
+        return False
 
     def nitrogen_in_amide_like_group(self, atom_index):
         # A nitrogen bonded to a carbon that also carries a terminal oxygen is

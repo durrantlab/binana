@@ -126,8 +126,11 @@ donors are recognized by residue and atom name, which includes the protonated
 forms of the two acids, ASH and GLH, but not ASP or GLU. For other residues, an
 oxygen or sulfur bound to a single sp3 carbon is treated as a hydroxyl or thiol
 donor, a phenol by its aromatic carbon and bond length, an isolated oxygen as a
-water, and a nitrogen as a donor unless it is a quaternary amine or an sp2
-nitrogen already bound to three heavy atoms. Because
+water, and a nitrogen as a donor unless it is a quaternary amine, an sp2
+nitrogen already bound to three heavy atoms, a pyridine-type nitrogen with two
+neighbors in a six-membered aromatic ring, or a nitrile, recognized by its short
+bond to carbon. A ring nitrogen next to a carbonyl carbon, as in uracil, is a
+donor despite the pyridine rule. Because
 that inference is liberal, the candidate bonds are then pruned: each donor
 keeps only as many as it can carry hydrogens, favoring the ones whose
 donor-acceptor directions sit nearest the angles its hybridization implies.
