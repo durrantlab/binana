@@ -1,10 +1,8 @@
 {
   "activeSiteFlexibility": {
-    "BACKBONE_BETA": 1,
-    "BACKBONE_OTHER": 6,
-    "SIDECHAIN_ALPHA": 9,
-    "SIDECHAIN_BETA": 53,
-    "SIDECHAIN_OTHER": 87
+    "BACKBONE_OTHER": 7,
+    "SIDECHAIN_ALPHA": 5,
+    "SIDECHAIN_OTHER": 144
   },
   "cationPiInteractions": [
     {

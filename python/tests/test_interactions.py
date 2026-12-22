@@ -406,3 +406,48 @@ def test_pdb_variants_carry_no_charge_data(
         + ") reported a rotatable-bond count from a PDB fixture, which carries "
         + "no torsion tree"
     )
+
+
+@pytest.mark.parametrize("case,variant", all_case_variants(), ids=case_variant_ids())
+def test_absent_partial_charges_are_announced(
+    case: Case, variant: str, results: ResultCache
+) -> None:
+    """Asserts BINANA says when it has no charges to sum.
+
+    Every summed electrostatic energy is exactly zero without partial charges,
+    which reads as a result rather than as an absent input, and PDB files carry
+    no charges. BINANA warns about missing hydrogens for the same reason, so it
+    warns about this too.
+
+    Args:
+        case: The complex under test.
+        variant: The variant under test.
+        results: The session-wide analysis cache.
+    """
+
+    import contextlib
+    import io
+
+    from _util import run_binana_from_files
+
+    paths = require_fixture(case, variant)
+
+    captured = io.StringIO()
+    with contextlib.redirect_stdout(captured):
+        data = run_binana_from_files(paths["ligand"], paths["receptor"])
+    warned = "no partial charges" in captured.getvalue()
+
+    energies = data["electrostaticEnergies"]
+    assert isinstance(energies, dict)
+    all_zero = all(value == 0 for value in energies.values())
+
+    assert warned == all_zero, (
+        case["pdb_id"]
+        + " ("
+        + variant
+        + "): electrostatic energies are "
+        + ("all zero" if all_zero else "non-zero")
+        + " but BINANA "
+        + ("warned" if warned else "did not warn")
+        + " about absent partial charges"
+    )

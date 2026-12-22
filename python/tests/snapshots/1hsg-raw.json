@@ -1,7 +1,7 @@
 {
   "activeSiteFlexibility": {
-    "BACKBONE_BETA": 16,
-    "BACKBONE_OTHER": 17,
+    "BACKBONE_BETA": 13,
+    "BACKBONE_OTHER": 20,
     "SIDECHAIN_BETA": 29,
     "SIDECHAIN_OTHER": 35
   },

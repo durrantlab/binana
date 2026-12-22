@@ -2,7 +2,76 @@
 
 ## WIP
 
-1. Minor bug fixes to address edge cases.
+1. Changes to how interactions are detected. Results may differ from earlier
+   versions.
+   - Corrected charge assignment for non-protein groups. Amide, ureido, and
+     carbamate nitrogens are no longer charged when the model has no hydrogens,
+     and an amidine or guanidine group is charged once rather than also once
+     per nitrogen. Aryl amidinium and guanidinium groups (benzamidine, for
+     example) are now charged when hydrogens are present. These changes affect
+     which salt bridges BINANA reports.
+   - Silicon is no longer read as sulfur.
+   - Secondary structure is now assigned from each residue's own phi and psi
+     angles. Previously BINANA measured phi of one residue together with psi of
+     the next and assigned both from that pair, so the point it tested was not
+     any one residue's position on the Ramachandran plot. The first and last
+     residue of each chain can no longer be placed, since phi needs the
+     preceding residue and psi the following one.
+   - `max_cutoff` now prunes by residue rather than by atom, so it is less
+     likely to interfere with secondary-structure assignment.
+   - Two aromatic rings that are nearly parallel but not stacked are now also
+     considered for T-stacking. With the default angle tolerances this cannot
+     change the result, since a pair cannot be within 30° of both parallel and
+     perpendicular, but it can once either tolerance is set above 45°.
+
+2. Changes to the output files.
+   - T-stacking now reports the distance between the two ring centers, as pi-pi
+     stacking already did. The previous value could be off by more than 1 Å.
+
+3. Changes to the JavaScript library. These came from constructs the Transcrypt
+   transpiler rendered differently than CPython, so they affected only the
+   JavaScript library.
+   - Fixed a crash on structures with no hydrogens, and another in
+     `binana.run()`.
+   - Non-planar rings were being accepted as aromatic.
+   - Duplicate-ring removal was not working, so each ring was counted once per
+     ring atom. Pi-pi stacking, T-stacking, and cation-pi counts were inflated
+     accordingly.
+
+4. Other bug fixes.
+   - Two atoms at identical coordinates no longer cause a `ZeroDivisionError`
+     (issue https://github.com/durrantlab/binana/issues/2). BINANA warns and
+     does not bond them.
+   - `output_dir` now works when the directory does not already exist.
+   - A receptor file that still contains the ligand no longer causes a
+     `ZeroDivisionError`. A ligand atom and a receptor atom at the same
+     position are the same atom counted twice, so the pair is no longer
+     reported.
+   - BINANA now warns when a structure carries no partial charges, since every
+     summed electrostatic energy is then zero. PDB files carry no charges.
+
+5. Testing and development.
+   - Replaced the `-test` harness with a pytest suite in `python/tests`,
+     covering 20 complexes in 28 forms, the command line, every output format,
+     and whether the library still transpiles correctly. See
+     `python/tests/README.md`.
+   - `javascript/compile.sh` now checks for Transcrypt before replacing
+     anything, honors `BINANA_TRANSCRYPT`, copies into the web app, and
+     produces the same output every run.
+   - Removed an unused function (`planrity`) from
+     `binana/_utils/_math_functions.py`.
+
+6. Documentation.
+   - `INTERACTIONS.md` now explains that the shortest alpha helix BINANA reports
+     is six consecutive residues, which follows from the published alpha-carbon
+     i +/- 3 criterion. The separate rule described in the original publication,
+     relabeling helices of fewer than four consecutive residues, is subsumed by
+     that criterion and never applies.
+   - `INTERACTIONS.md` now notes that the electrostatic sums are vacuum Coulomb
+     energies, describing charge complementarity rather than binding energy, and
+     that they are zero for PDB input. It also notes that AutoDock atom types
+     come from PDBQT files, so close-contact tallies fall back to the element
+     for PDB input.
 
 ## 2.2
 

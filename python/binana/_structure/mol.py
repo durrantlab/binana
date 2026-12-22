@@ -62,6 +62,7 @@ class Mol:
         self.aromatic_rings = []
         self.charges = []  # a list of points
         self.has_hydrogens = False
+        self.has_partial_charges = False
         self.index_of_last_added_atom = -1
 
     def load_pdb_from_text(
@@ -198,6 +199,9 @@ class Mol:
                 if not self.has_hydrogens and temp_atom.element == "H":
                     self.has_hydrogens = True
 
+                if not self.has_partial_charges and temp_atom.charge != 0.0:
+                    self.has_partial_charges = True
+
                 temp_x = temp_atom.coordinates.x
                 temp_y = temp_atom.coordinates.y
                 temp_z = temp_atom.coordinates.z
@@ -288,6 +292,16 @@ class Mol:
         if not self.has_hydrogens:
             self.printout(
                 "WARNING: Detected molecule with no hydrogen atoms. Did you forget to add them? Adding hydrogen atoms improves salt-bridge and hydrogen-bond detection."
+            )
+            print("")
+
+        # Without partial charges every summed electrostatic energy is exactly
+        # zero, which looks like a result rather than an absent input. PDB
+        # files carry no charges, so this is the common case and is worth
+        # saying out loud.
+        if not self.has_partial_charges:
+            self.printout(
+                "WARNING: Detected molecule with no partial charges. Summed electrostatic energies will all be zero. Partial charges are present in PDBQT files, not PDB files."
             )
             print("")
 
@@ -1710,87 +1724,96 @@ class Mol:
                 resids.append(last_key)
 
         structure = {resid: "OTHER" for resid in resids}
-        atoms = []
 
+        # Group each residue's backbone atoms so that phi and psi can be
+        # measured for one residue at a time. An earlier version walked a
+        # window of two residues and measured phi of the second together with
+        # psi of the first, then labeled both from that pair. Those two angles
+        # belong to different residues, so the point being tested was not any
+        # residue's position on the Ramachandran plot. The published
+        # description calls for "the phi and psi angles of each residue"
+        # (doi:10.1016/j.jmgm.2011.01.004), which is what this does.
+        residue_keys = []
+        residue_backbone = {}
         for atom_index in self.all_atoms.keys():
             atom = self.all_atoms[atom_index]
-            if atom.side_chain_or_backbone() == "BACKBONE":
-                if len(atoms) < 8:
-                    atoms.append(atom)
-                else:
-                    atoms.pop(0)
-                    atoms.append(atom)
+            if atom.side_chain_or_backbone() != "BACKBONE":
+                continue
+            atom_name = atom.atom_name.strip()
+            if atom_name != "N" and atom_name != "CA" and atom_name != "C":
+                continue
 
-                    # now make sure the first four all have the same resid and
-                    # the last four all have the same resid
-                    if (
-                        atoms[0].resid == atoms[1].resid
-                        and atoms[0].resid == atoms[2].resid
-                        and atoms[0].resid == atoms[3].resid
-                        and atoms[0].resid != atoms[4].resid
-                        and atoms[4].resid == atoms[5].resid
-                        and atoms[4].resid == atoms[6].resid
-                        and atoms[4].resid == atoms[7].resid
-                        and atoms[0].resid + 1 == atoms[7].resid
-                        and atoms[0].chain == atoms[7].chain
-                    ):
-                        resid1 = atoms[0].resid
-                        resid2 = atoms[7].resid
+            key = str(atom.resid) + "_" + atom.chain
+            if key not in residue_backbone:
+                residue_backbone[key] = {}
+                residue_keys.append(key)
+            residue_backbone[key][atom_name] = atom
 
-                        # Now give easier to use names to the atoms
-                        for atom in atoms:
-                            if atom.resid == resid1 and atom.atom_name.strip() == "N":
-                                first_n = atom
-                            if atom.resid == resid1 and atom.atom_name.strip() == "C":
-                                first_c = atom
-                            if atom.resid == resid1 and atom.atom_name.strip() == "CA":
-                                first_ca = atom
+        # phi needs the preceding residue's carbonyl carbon and psi the
+        # following residue's amide nitrogen, so the first and last residue of
+        # every chain cannot be placed and stay "OTHER".
+        for position in range(1, len(residue_keys) - 1):
+            previous_atoms = residue_backbone[residue_keys[position - 1]]
+            current_atoms = residue_backbone[residue_keys[position]]
+            next_atoms = residue_backbone[residue_keys[position + 1]]
 
-                            if atom.resid == resid2 and atom.atom_name.strip() == "N":
-                                second_n = atom
-                            if atom.resid == resid2 and atom.atom_name.strip() == "C":
-                                second_c = atom
-                            if atom.resid == resid2 and atom.atom_name.strip() == "CA":
-                                second_ca = atom
+            if "C" not in previous_atoms or "N" not in next_atoms:
+                continue
+            if (
+                "N" not in current_atoms
+                or "CA" not in current_atoms
+                or "C" not in current_atoms
+            ):
+                continue
 
-                        # Now compute the phi and psi dihedral angles
-                        phi = (
-                            dihedral(
-                                first_c.coordinates,
-                                second_n.coordinates,
-                                second_ca.coordinates,
-                                second_c.coordinates,
-                            )
-                            * 180.0
-                            / math.pi
-                        )
-                        psi = (
-                            dihedral(
-                                first_n.coordinates,
-                                first_ca.coordinates,
-                                first_c.coordinates,
-                                second_n.coordinates,
-                            )
-                            * 180.0
-                            / math.pi
-                        )
+            previous_c = previous_atoms["C"]
+            current_n = current_atoms["N"]
+            current_ca = current_atoms["CA"]
+            current_c = current_atoms["C"]
+            next_n = next_atoms["N"]
 
-                        # Now use those angles to determine if it's alpha or
-                        # beta
-                        if phi > -145 and phi < -35 and psi > -70 and psi < 50:
-                            key1 = str(first_c.resid) + "_" + first_c.chain
-                            key2 = str(second_c.resid) + "_" + second_c.chain
-                            structure[key1] = "ALPHA"
-                            structure[key2] = "ALPHA"
-                        if (phi >= -180 and phi < -40 and psi <= 180 and psi > 90) or (
-                            phi >= -180 and phi < -70 and psi <= -165
-                        ):
-                            # beta. This gets some loops (by my eye), but it's
-                            # the best I could do.
-                            key1 = str(first_c.resid) + "_" + first_c.chain
-                            key2 = str(second_c.resid) + "_" + second_c.chain
-                            structure[key1] = "BETA"
-                            structure[key2] = "BETA"
+            # The three residues must be consecutive and on one chain, or the
+            # dihedrals span a break and mean nothing.
+            if previous_c.chain != current_n.chain:
+                continue
+            if next_n.chain != current_n.chain:
+                continue
+            if previous_c.resid + 1 != current_n.resid:
+                continue
+            if current_n.resid + 1 != next_n.resid:
+                continue
+
+            phi = (
+                dihedral(
+                    previous_c.coordinates,
+                    current_n.coordinates,
+                    current_ca.coordinates,
+                    current_c.coordinates,
+                )
+                * 180.0
+                / math.pi
+            )
+            psi = (
+                dihedral(
+                    current_n.coordinates,
+                    current_ca.coordinates,
+                    current_c.coordinates,
+                    next_n.coordinates,
+                )
+                * 180.0
+                / math.pi
+            )
+
+            key = str(current_n.resid) + "_" + current_n.chain
+
+            if phi > -145 and phi < -35 and psi > -70 and psi < 50:
+                structure[key] = "ALPHA"
+            if (phi >= -180 and phi < -40 and psi <= 180 and psi > 90) or (
+                phi >= -180 and phi < -70 and psi <= -165
+            ):
+                # beta. This gets some loops (by my eye), but it's the best I
+                # could do.
+                structure[key] = "BETA"
 
         # Now update each of the atoms with this structural information
         for atom_index in self.all_atoms.keys():
@@ -1958,14 +1981,43 @@ class Mol:
                         self.set_structure_of_residue(atom5.chain, atom5.resid, "OTHER")
                         change = True
 
-                    # A run of four consecutive residues is kept. An alpha helix
-                    # is held together by the i to i+4 backbone hydrogen bond,
-                    # and DSSP's minimal helix segment is four residues, so a
-                    # four-residue run is a genuine single turn rather than a
-                    # loop. Demoting it, as earlier versions did, disagreed
-                    # both with that convention and with INTERACTIONS.md, which
-                    # has always described the threshold as four. Runs of three
-                    # or fewer are still demoted, above.
+                    if (
+                        atom1.structure != "ALPHA"
+                        and atom2.structure == "ALPHA"
+                        and atom3.structure == "ALPHA"
+                        and atom4.structure == "ALPHA"
+                        and atom5.structure == "ALPHA"
+                        and atom6.structure != "ALPHA"
+                    ):
+                        self.set_structure_of_residue(atom2.chain, atom2.resid, "OTHER")
+                        self.set_structure_of_residue(atom3.chain, atom3.resid, "OTHER")
+                        self.set_structure_of_residue(atom4.chain, atom4.resid, "OTHER")
+                        self.set_structure_of_residue(atom5.chain, atom5.resid, "OTHER")
+                        change = True
+
+                    # On the threshold these blocks enforce. The published
+                    # algorithm (Durrant and McCammon, J Mol Graph Model 2011,
+                    # doi:10.1016/j.jmgm.2011.01.004) states two rules for
+                    # alpha helices: each residue needs an alpha-labeled
+                    # residue three positions away whose CA is within 6 A, and
+                    # separately, helices of fewer than four consecutive
+                    # residues are relabeled. The second rule can never apply,
+                    # because the first already demands more. In a run of L
+                    # consecutive alpha residues, the residue at position p
+                    # keeps its label only if p - 3 or p + 3 is still inside
+                    # the run, that is p <= L - 3 or p >= 4. At L = 4
+                    # positions 2 and 3 have no partner, at L = 5 position 3
+                    # has none, and only at L = 6 does every position pair up
+                    # (1 with 4, 2 with 5, 3 with 6). Six consecutive residues
+                    # is therefore the shortest helix that survives, and that
+                    # follows from the i +/- 3 rule alone.
+                    #
+                    # The blocks above, which relabel runs of one to four, are
+                    # consequently unreachable: the i +/- 3 check has already
+                    # removed anything that short. They are kept so the code
+                    # visibly mirrors the published description. Measured
+                    # behavior is pinned in test_secondary_structure.py, so a
+                    # change here that does move the threshold will show up.
 
             # now go through each of the BETA CA atoms. A residue is only
             # going to be called a beta sheet if CA atom is within 6.0 A of

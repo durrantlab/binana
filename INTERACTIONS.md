@@ -11,7 +11,10 @@ type OA), either on the ligand or the receptor, comes within
 on the corresponding binding partner, be it the receptor or the ligand. A
 similar list of atom-type pairs is tallied for all ligand and receptor atoms
 that come within `close_contacts_dist2_cutoff` angstroms of each other, where
-`close_contacts_dist2_cutoff` > `close_contacts_dist1_cutoff`.
+`close_contacts_dist2_cutoff` > `close_contacts_dist1_cutoff`. Note that
+AutoDock atom types come from PDBQT files. Given a PDB file, BINANA falls back
+to the element, so these tallies distinguish fewer kinds of atom (an oxygen
+rather than a hydrogen-bond accepting oxygen, for example).
 
 # Electrostatic interactions
 
@@ -41,7 +44,10 @@ All protein atoms with the atom names "CA," "C," "O," or "N" are assumed to
 belong to the backbone. All other receptor atoms are assigned side-chain status.
 Determining the secondary structure of the corresponding residue of each close-
 contact receptor atom is more difficult. First, preliminary secondary-structure
-assignments are made based on the phi and psi angles of each residue. If phi in
+assignments are made based on the phi and psi angles of each residue. Phi
+requires the preceding residue's carbonyl carbon and psi the following
+residue's amide nitrogen, so the first and last residue of every chain cannot
+be placed and are labeled "other. If phi in
 (-145, -35) and psi in (-70, 50), the residue is assumed to be in the alpha-
 helix conformation. If phi in [-180, -40) and psi in (90,180], or phi in
 [-180,-70) and psi in [-180, -165], the residue is assumed to be in the beta-
@@ -52,9 +58,16 @@ Inspection of actual alpha-helix structures revealed that the alpha carbon of an
 alpha-helix residue i is generally within 6.0 angstroms of the alpha carbon of
 an alpha-helix residue three residues away (i + 3 or i - 3). Any residue that
 has been preliminarily labeled "alpha helix" that fails to meet this criterion
-is instead labeled "other." Additionally, the residues of any alpha helix
-comprised of fewer than four consecutive residues are also labeled "other," as
-these tended to belong to be small loops rather than genuine helices.
+is instead labeled "other."
+
+This criterion sets the shortest helix BINANA will report, which is six
+consecutive residues. The partner three positions away must itself be labeled
+"alpha helix," so in a run of L consecutive residues the residue at position p
+keeps its label only if p - 3 or p + 3 is still inside the run. At L = 4 the two
+middle residues have no partner, at L = 5 the middle one has none, and only at
+L = 6 does every residue pair up. Earlier descriptions of BINANA, including the
+original publication, also mention relabeling helices of fewer than four
+consecutive residues. That rule is subsumed by this one and never applies.
 
 True beta strands hydrogen bond with neighboring beta strands to form beta
 sheets. Inspection of actual beta strands revealed that the Calpha of a beta-

@@ -59,6 +59,18 @@ def _t_stacking(
         # distant, often with other atoms in between. Eye-balling it, requiring
         # that at their closest they be at least 5 A apart seems to separate the
         # good T's from the bad
+        #
+        # Note that candidates reach this function already filtered on the
+        # distance between ring centers (pi_pi_interacting_dist_cutoff, 7.5 A),
+        # while the cutoff below applies to the closest approach between ring
+        # atoms. The two measure different things on purpose, and the center
+        # filter costs nothing: for the five- and six-membered rings BINANA
+        # perceives, the largest center separation that can still put two
+        # perpendicular rings within 5 A at their closest is about 6.25 A,
+        # which the 7.5 A filter already admits. Sweeping ring radii from 1.15
+        # to 1.45 A, separations from 3 to 12 A, and lateral offsets out to the
+        # projection limit finds no geometry the center filter excludes but
+        # this cutoff would accept.
         min_dist = 100.0
         for ligand_ind in ligand_aromatic.indices:
             ligand_at = ligand.all_atoms[ligand_ind]
@@ -234,7 +246,14 @@ def _pi_stacking(
                     {"distance": dist, "angle": angle},
                 )
             )
-        pi_stacking_detected = True
+        # True only if a stack was actually found, not merely if the planes
+        # are near parallel. The caller skips the T-stacking check when this
+        # is True, and a parallel pair that fails the projection test is not a
+        # pi-pi stack and should still be offered to that check. With the
+        # default tolerances this cannot change the result, since 30 degrees of
+        # parallel and 30 degrees of perpendicular do not overlap, but it does
+        # once either tolerance is set above 45 degrees.
+        pi_stacking_detected = pi_pi
     else:
         pi_stacking_detected = False
 
