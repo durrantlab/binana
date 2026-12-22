@@ -241,6 +241,40 @@ export function highlight(highlightInfos: IHighlightInfo[]) {
   viewer["render"]();
 }
 
+/** The part of a 3Dmol.js model that residue grouping uses. */
+interface I3DMolModel {
+  selectedAtoms(sel: object): ThreeDMol.I3DMolAtom[];
+}
+
+/**
+ * Expands atom indices to every atom of the residues those atoms belong to.
+ * This takes the place of 3Dmol.js's byres, which groups atoms by chain and
+ * residue number alone, so a contact with residue 100A would also draw 100
+ * and 100B as interacting.
+ * @param  {I3DMolModel} mol          The model the atoms belong to.
+ * @param  {number[]}    atomIndices  3Dmol.js indices of the selected atoms.
+ * @returns number[]  The indices of every atom in those residues.
+ */
+function residueAtomIndices(mol: I3DMolModel, atomIndices: number[]): number[] {
+  let selected = new Set(atomIndices);
+  let atoms = mol["selectedAtoms"]({});
+  let residueKey = (atom: ThreeDMol.I3DMolAtom): string =>
+    atom["chain"] +
+    ":" +
+    atom["resi"].toString() +
+    ThreeDMol.insertionCode(atom);
+
+  let residues = new Set<string>();
+  for (let atom of atoms) {
+    if (selected.has(atom["index"])) {
+      residues.add(residueKey(atom));
+    }
+  }
+  return atoms
+    .filter((atom) => residues.has(residueKey(atom)))
+    .map((atom) => atom["index"]);
+}
+
 export function showDetectedLigandInteractingResidues(
   receptorMol: any,
   clearExisting = false,
@@ -248,8 +282,7 @@ export function showDetectedLigandInteractingResidues(
   // Regardless, make sure residues participating in interactions appear.
   receptorMol["setStyle"](
     {
-      index: ligandInteractingResidues,
-      byres: true,
+      index: residueAtomIndices(receptorMol, ligandInteractingResidues),
     },
     {
       stick: { radius: 0.1 }, // 0.15

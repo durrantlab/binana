@@ -364,6 +364,7 @@ let methodsFunctions = {
           let lbl =
             atom["resn"].trim() +
             atom["resi"].toString() +
+            insertionCode(atom) +
             ":" +
             atom["atom"].trim();
           atom["chain"] = atom["chain"].trim();
@@ -665,6 +666,25 @@ export function elementFromAtomName(atomName: string): string {
   } else {
     return atomName.substring(0, 1);
   }
+}
+
+/** The fields of a 3Dmol.js atom that residue labels and grouping read. */
+export interface I3DMolAtom {
+  index: number;
+  chain: string;
+  resi: number;
+  icode?: string;
+}
+
+/**
+ * Returns an atom's insertion code, or "" if it has none. 3Dmol.js keeps
+ * column 27 of a PDB record as icode, a space when the column is blank, and
+ * atoms read from other formats have no icode at all.
+ * @param  {I3DMolAtom} atom  A 3Dmol.js atom.
+ * @returns string  The insertion code.
+ */
+export function insertionCode(atom: I3DMolAtom): string {
+  return atom["icode"] === undefined ? "" : atom["icode"].trim();
 }
 
 /**

@@ -12,6 +12,7 @@ export interface IAtom {
   hetflag?: boolean; // true if hetatm
   chain?: string;
   resi?: string; // residue number (I think it can sometimes be non-numeric)
+  icode?: string; // insertion code (column 27), e.g., "A" in residue 52A
   atom?: string; // atom name
   nonAtomLine?: string; // e.g., "TORSDOF" from PDBQT format.
   // origLine?: string;  // For debugging
@@ -663,6 +664,7 @@ export class Frame {
 
       let id = atom.resn;
       id += ":" + atom.resi;
+      id += atom.icode === undefined ? "" : atom.icode;
       id += ":" + atom.chain;
       id += ":" + atom.atom;
 

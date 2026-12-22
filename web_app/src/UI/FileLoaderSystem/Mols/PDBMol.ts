@@ -160,7 +160,11 @@ export class PDBMol extends ParentMol {
       txt += this.padStr(atom.resn, 3);
       txt += this.padStr(atom.chain, 2);
       txt += this.padStr(atom.resi, 4);
-      txt += this.padStr(atom.x.toFixed(3), 12);
+
+      // Column 27 holds the insertion code, so x is padded to one column
+      // fewer, keeping it in columns 31 to 38.
+      txt += atom.icode ? atom.icode : " ";
+      txt += this.padStr(atom.x.toFixed(3), 11);
       txt += this.padStr(atom.y.toFixed(3), 8);
       txt += this.padStr(atom.z.toFixed(3), 8);
       txt += this.padStr(atom.elem, 24);
@@ -191,6 +195,7 @@ export class PDBMol extends ParentMol {
     let resn = pdbLine.substring(17, 20).trim();
     let chain = pdbLine.substring(21, 22).trim();
     let resi = pdbLine.substring(22, 26).trim();
+    let icode = pdbLine.substring(26, 27).trim();
     let x = parseFloat(pdbLine.substring(30, 38));
     let y = parseFloat(pdbLine.substring(38, 46));
     let z = parseFloat(pdbLine.substring(46, 54));
@@ -211,6 +216,7 @@ export class PDBMol extends ParentMol {
       elem,
       chain,
       resi,
+      icode,
       atom,
       hetflag,
       serial,
