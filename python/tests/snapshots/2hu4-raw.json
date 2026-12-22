@@ -1809,6 +1809,37 @@
     {
       "ligandAtoms": [
         {
+          "atomIndex": 23714,
+          "atomName": "O10",
+          "chain": "A",
+          "resID": 800,
+          "resName": "G39"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 2.645918177117346
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 541,
+          "atomName": "NH2",
+          "chain": "A",
+          "resID": 152,
+          "resName": "ARG"
+        },
+        {
+          "atomIndex": 541,
+          "atomName": "NH2",
+          "chain": "A",
+          "resID": 152,
+          "resName": "ARG"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
           "atomIndex": 23724,
           "atomName": "N4",
           "chain": "A",
