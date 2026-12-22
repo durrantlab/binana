@@ -62,6 +62,20 @@
      windows and never narrows them, since it reckons from a nominal 109 or 120
      degrees while a real donor's hydrogen sits wherever its own neighbors put
      it.
+   - A phenol is now recognized as a hydrogen-bond donor in structures without
+     hydrogens. A terminal oxygen counts as a donor only if its carbon is sp3,
+     which tells an alcohol from a carbonyl but left every phenol an acceptor
+     only; estradiol's 3-hydroxyl donates to Glu353 at 2.34 angstroms in 1ERE,
+     and nothing was reported. Aromatic ring membership now tells a phenol from
+     a ketone or an ester, and the carbon-oxygen bond length tells it from a
+     quinone.
+   - A donor with more candidate bonds than hydrogens now keeps an
+     unambiguously short contact ahead of a longer one its hydrogen points at.
+     Two oxygens at 2.6 angstroms or less are already inside the sum of their
+     van der Waals radii, so a rotamer chosen by a protonation tool is weaker
+     evidence than the distance. Estradiol's 3-hydroxyl in 1ERE reaches Glu353
+     at 2.34 angstroms and a backbone oxygen at 3.83, has one hydrogen for the
+     two, and had been giving it to the backbone.
    - `max_cutoff` now prunes by residue rather than by atom, so it is less
      likely to interfere with secondary-structure assignment.
    - Two aromatic rings that are nearly parallel but not stacked are now also

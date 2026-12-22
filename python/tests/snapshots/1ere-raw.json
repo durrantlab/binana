@@ -716,6 +716,37 @@
           "chain": "A",
           "resID": 600,
           "resName": "EST"
+        },
+        {
+          "atomIndex": 11272,
+          "atomName": "O3",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.834889959307829
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 600,
+          "atomName": "O",
+          "chain": "A",
+          "resID": 387,
+          "resName": "LEU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 11272,
+          "atomName": "O3",
+          "chain": "A",
+          "resID": 600,
+          "resName": "EST"
         }
       ],
       "metrics": {

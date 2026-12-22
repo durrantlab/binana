@@ -832,6 +832,9 @@ class Mol:
 
                 # So otherwise, carboxylate, ketone, amide, etc. Assume not donor.
 
+            elif neighbor.element == "C" and self._is_phenol_oxygen(atom, neighbor):
+                charaterizations.append(["DONOR", atom])
+
             # Note that phosphates, sulfonates, etc., always considered
             # deprotonated (not donors).
 
@@ -942,6 +945,42 @@ class Mol:
             if index in ring.indices:
                 return True
         return False
+
+    def _is_phenol_oxygen(self, atom, neighbor):
+        """Reports whether a terminal oxygen on an aromatic carbon is hydroxyl.
+
+        With no hydrogens to read, a terminal oxygen is taken for a carbonyl or
+        a carboxylate unless its carbon is sp3, which is what distinguishes an
+        alcohol. A phenol fails that test, its carbon being aromatic, so every
+        phenol was treated as an acceptor only: estradiol's 3-hydroxyl donates
+        to Glu353 at 2.34 angstroms in 1ERE, and nothing was reported. Aromatic
+        membership tells a phenol from a ketone or an ester, whose carbons are
+        sp2 but not in a ring, and the bond length tells it from a quinone,
+        whose carbonyl hangs off a ring that flatness-based perception also
+        calls aromatic.
+
+        Args:
+            atom (binana._structure.atom.Atom): The terminal oxygen.
+            neighbor (binana._structure.atom.Atom): Its only heavy neighbor,
+                already known to be a carbon.
+
+        Returns:
+            boolean: True if the oxygen carries a hydroxyl hydrogen.
+        """
+
+        if atom.element != "O":
+            # Sulfur is left out: a thiophenol and a thioketone differ by
+            # about the same margin, but at bond lengths this test's threshold
+            # was not chosen for.
+            return False
+
+        if not self.atom_in_aromatic_ring(neighbor.all_atoms_index):
+            return False
+
+        # A phenol's carbon-oxygen bond runs near 1.36 angstroms and a
+        # carbonyl's near 1.23, so the midpoint separates them with room for
+        # coordinate error on either side.
+        return atom.coordinates.dist_to(neighbor.coordinates) > 1.3
 
     def nitrogen_in_amide_like_group(self, atom_index):
         # A nitrogen bonded to a carbon that also carries a terminal oxygen is

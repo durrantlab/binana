@@ -273,22 +273,55 @@ export var _collect_bonds = function (
     );
   }
 };
+export var _max_acceptor_deviation = function (
+  donor_acceptor_dist,
+  angle_cutoff,
+) {
+  var bond_length = 1.0;
+  if (donor_acceptor_dist <= bond_length) {
+    return 0.0;
+  }
+  var min_donor_hydrogen_acceptor = (180.0 - angle_cutoff) / to_deg;
+  var angle_at_acceptor = math.asin(
+    (bond_length * math.sin(min_donor_hydrogen_acceptor)) / donor_acceptor_dist,
+  );
+  return 180.0 - (min_donor_hydrogen_acceptor + angle_at_acceptor) * to_deg;
+};
 export var _score_angle_deviation_from_sp3_sp2 = function (
   angle,
   donor_has_sp3_geometry,
+  allowance,
 ) {
+  if (
+    typeof allowance == "undefined" ||
+    (allowance != null && allowance.hasOwnProperty("__kwargtrans__"))
+  ) {
+    var allowance = null;
+  }
   if (donor_has_sp3_geometry === null) {
     var diff = min(fabs(109 - angle), fabs(120 - angle));
     var min_angle = 89;
     var max_angle = 150;
+    if (allowance !== null) {
+      var min_angle = min(min_angle, 109 - allowance);
+      var max_angle = max(max_angle, 120 + allowance);
+    }
   } else if (donor_has_sp3_geometry == true) {
     var diff = fabs(109 - angle);
     var min_angle = 89;
     var max_angle = 129;
+    if (allowance !== null) {
+      var min_angle = min(min_angle, 109 - allowance);
+      var max_angle = max(max_angle, 109 + allowance);
+    }
   } else {
     var diff = fabs(120 - angle);
     var min_angle = 100;
     var max_angle = 150;
+    if (allowance !== null) {
+      var min_angle = min(min_angle, 120 - allowance);
+      var max_angle = max(max_angle, 120 + allowance);
+    }
   }
   return tuple([diff, angle < min_angle || angle > max_angle]);
 };
@@ -388,6 +421,7 @@ export var _remove_extra_noh_hydrogen_bonds = function (
         }
         return __accu0__;
       })();
+      var allowance = _max_acceptor_deviation(bond_inf[5], angle_cutoff);
       var bad_scores = (function () {
         var __accu0__ = [];
         for (var neighbor_donor_acceptor_angle of neighbor_donor_acceptor_angles) {
@@ -395,6 +429,7 @@ export var _remove_extra_noh_hydrogen_bonds = function (
             _score_angle_deviation_from_sp3_sp2(
               neighbor_donor_acceptor_angle,
               donor_has_sp3_geometry,
+              allowance,
             ),
           );
         }

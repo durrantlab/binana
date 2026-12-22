@@ -1032,6 +1032,11 @@ export var Mol = __class__("Mol", [object], {
         var neighbor_is_sp3 = neighbor.has_sp3_geometry(self);
         if (neighbor.element == "C" && neighbor_is_sp3) {
           charaterizations.append(["DONOR", atom]);
+        } else if (
+          neighbor.element == "C" &&
+          self._is_phenol_oxygen(atom, neighbor)
+        ) {
+          charaterizations.append(["DONOR", atom]);
         }
       } else if (atom.element == "O" && num_neighbors == 0) {
         charaterizations.append(["DONOR", atom]);
@@ -1118,6 +1123,17 @@ export var Mol = __class__("Mol", [object], {
         }
       }
       return false;
+    });
+  },
+  get _is_phenol_oxygen() {
+    return __get__(this, function (self, atom, neighbor) {
+      if (atom.element != "O") {
+        return false;
+      }
+      if (!self.atom_in_aromatic_ring(neighbor.all_atoms_index)) {
+        return false;
+      }
+      return atom.coordinates.dist_to(neighbor.coordinates) > 1.3;
     });
   },
   get nitrogen_in_amide_like_group() {

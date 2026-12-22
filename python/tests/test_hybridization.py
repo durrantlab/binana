@@ -350,3 +350,85 @@ def test_a_distorted_six_membered_ring_atom_is_sp2() -> None:
     assert not nitrogen.has_sp3_geometry(
         molecule
     ), "The ring nitrogen reports sp3 geometry, but it is in an aromatic ring"
+
+
+# A benzene-like ring, for the phenol tests below. The circumradius equals the
+# bond length in a regular hexagon, and 1.39 is benzene's.
+_BENZENE_RADIUS = 1.39
+
+
+def _aryl_oxygen_text(
+    carbon_oxygen_distance: float,
+) -> Tuple[str, Tuple[float, float, float]]:
+    """Builds a six-membered aromatic ring carrying one terminal oxygen.
+
+    The oxygen points radially outward from the first ring carbon, so the only
+    thing separating a phenol from an aryl ketone here is the bond length,
+    which is what the donor test turns on once the ring is aromatic.
+
+    Args:
+        carbon_oxygen_distance: The carbon-oxygen bond length, in angstroms.
+
+    Returns:
+        The ligand's PDB text, and where the oxygen ended up.
+    """
+
+    records = []
+    for index in range(6):
+        theta = 2.0 * math.pi * index / 6.0
+        records.append(
+            _hetatm(
+                index + 1,
+                "C" + str(index + 1),
+                (
+                    _BENZENE_RADIUS * math.cos(theta),
+                    _BENZENE_RADIUS * math.sin(theta),
+                    0.0,
+                ),
+                "C",
+                "LIG",
+                "L",
+            )
+        )
+
+    oxygen = (_BENZENE_RADIUS + carbon_oxygen_distance, 0.0, 0.0)
+    records.append(_hetatm(7, "O1", oxygen, "O", "LIG", "L"))
+    return "\n".join(records) + "\nEND\n", oxygen
+
+
+def test_a_phenol_donates_without_hydrogens() -> None:
+    """Asserts a hydroxyl on an aromatic carbon is read as a donor.
+
+    With no hydrogens to read, a terminal oxygen counts as a donor only if its
+    carbon is sp3, which is how an alcohol is told from a carbonyl. A phenol's
+    carbon is aromatic and so failed that test, leaving every phenol an
+    acceptor only. Estradiol's 3-hydroxyl donates to Glu353 at 2.34 angstroms
+    in 1ERE, and BINANA reported nothing at all.
+    """
+
+    ligand_text, oxygen = _aryl_oxygen_text(1.36)
+    receptor_text = _carbonyl_acceptor_text(oxygen, 60.0, 2.7)
+
+    donors = _hydrogen_bond_donors(ligand_text, receptor_text)
+
+    assert donors == ["LIGAND"], (
+        "Expected the phenol oxygen to donate one hydrogen bond to the "
+        "carbonyl, but BINANA reported " + str(donors)
+    )
+
+
+def test_an_aryl_ketone_oxygen_does_not_donate() -> None:
+    """Asserts a carbonyl on an aromatic ring is still acceptor only.
+
+    A quinone's carbonyl hangs off a ring that flatness-based perception calls
+    aromatic, so ring membership alone would make it a donor. The bond length
+    is what separates the two: near 1.23 angstroms here against a phenol's
+    1.36.
+    """
+
+    ligand_text, oxygen = _aryl_oxygen_text(1.23)
+    receptor_text = _carbonyl_acceptor_text(oxygen, 60.0, 2.7)
+
+    assert _hydrogen_bond_donors(ligand_text, receptor_text) == [], (
+        "A carbonyl oxygen on an aromatic ring was treated as a hydrogen-bond " "donor"
+    )

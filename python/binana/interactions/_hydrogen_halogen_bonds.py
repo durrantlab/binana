@@ -140,6 +140,16 @@ def _collect_bonds(bonds_organized_by_donor, pdb_hbonds, hbonds, hbonds_labels):
         )
 
 
+# A donor-acceptor distance at or below which the pair cannot be anything but
+# a hydrogen bond. Two oxygens at 2.6 angstroms are already 0.4 inside the sum
+# of their van der Waals radii, and nothing else puts them there. Used only to
+# order the bonds of a donor that has more of them than it has hydrogens:
+# a contact this short is kept ahead of a longer one that the hydrogen happens
+# to point at, since a protonation tool's choice of rotamer is weaker evidence
+# than a distance no other interaction explains.
+_CERTAIN_HYDROGEN_BOND_DIST = 2.6
+
+
 def _max_acceptor_deviation(donor_acceptor_dist, angle_cutoff):
     """Reports how far an acceptor may sit from where a hydrogen would be.
 
@@ -315,23 +325,39 @@ def _remove_extra_noh_hydrogen_bonds(
         # if len(bond_infos) <= max_hydrogen_atoms:
         # continue
 
-        # A bond whose hydrogen is within the angle cutoff of the acceptor is
-        # not judged on heavy-atom geometry at all. The scoring below stands in
-        # for a measurement that could not be made, so where the measurement
-        # exists and passes, it governs: a frame saying no hydrogen could point
-        # that way is wrong about a hydrogen that demonstrably does, its windows
-        # being wide enough to call a real bond catastrophic. These bonds still
-        # compete for the donor's hydrogens, closest to linear first.
+        # The bonds split three ways. A contact too short to be anything but a
+        # hydrogen bond is certain whatever any angle says. A bond whose
+        # hydrogen is within the angle cutoff of its acceptor is not judged on
+        # heavy-atom geometry either: the scoring below stands in for a
+        # measurement that could not be made, so where the measurement exists
+        # and passes, it governs, a frame saying no hydrogen could point that
+        # way being wrong about a hydrogen that demonstrably does. Everything
+        # else is scored on the donor's heavy-atom frame. All three compete for
+        # the donor's hydrogens, in that order.
+        certain = []
         pointed_at = []
         to_score = []
         for bond_inf in bond_infos:
             angle = bond_inf[6]
-            if angle is not None and angle <= angle_cutoff:
+            if bond_inf[5] <= _CERTAIN_HYDROGEN_BOND_DIST:
+                certain.append(bond_inf)
+            elif angle is not None and angle <= angle_cutoff:
                 pointed_at.append(bond_inf)
             else:
                 to_score.append(bond_inf)
 
-        kept = sorted(pointed_at, key=lambda i: i[6])[:max_hydrogen_atoms]
+        # Shortest first among the certain ones, then the ones the hydrogen
+        # points at, closest to linear first. Estradiol's 3-hydroxyl in 1ERE is
+        # why the order is this way round: it reaches Glu353 at 2.34 angstroms
+        # and a backbone oxygen at 3.83, has one hydrogen for the two, and the
+        # hydrogen was placed pointing at the backbone.
+        kept = sorted(certain, key=lambda i: i[5])[:max_hydrogen_atoms]
+        remaining_hydrogen_atoms = max_hydrogen_atoms - len(kept)
+
+        for bond_inf in sorted(pointed_at, key=lambda i: i[6])[
+            :remaining_hydrogen_atoms
+        ]:
+            kept.append(bond_inf)
         remaining_hydrogen_atoms = max_hydrogen_atoms - len(kept)
 
         # Score the rest based on the angle between the donor neighbor, donor,

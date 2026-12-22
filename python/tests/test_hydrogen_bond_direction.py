@@ -840,6 +840,73 @@ def _secondary_amide_ligand(acceptor_angle: float) -> Tuple[str, Coordinate]:
     return "\n".join(records) + "\nEND\n", acceptor
 
 
+def _two_acceptor_receptor(first: Coordinate, second: Coordinate) -> str:
+    """Builds a receptor with two backbone carbonyls at chosen points.
+
+    Args:
+        first: Where the first residue's oxygen goes.
+        second: Where the second's goes.
+
+    Returns:
+        The receptor structure, as PDB text.
+    """
+
+    records = _backbone_acceptor(1, 10, first) + _backbone_acceptor(6, 20, second)
+    return "\n".join(records) + "\nEND\n"
+
+
+def test_an_unambiguously_short_contact_outranks_a_pointed_at_one() -> None:
+    """A contact too short to be anything else wins the donor's hydrogen.
+
+    This is estradiol's 3-hydroxyl in 1ERE: Glu353 at 2.34 angstroms, which the
+    hydroxyl hydrogen was placed pointing away from, against a backbone oxygen
+    at 3.83 that it points at. Two oxygens that close are well inside the sum
+    of their van der Waals radii, and nothing but a hydrogen bond puts them
+    there, so the rotamer a protonation tool chose cannot outweigh it.
+    """
+
+    near = _direction_from_bond(109.0, 0.0, 2.34)
+    far = _direction_from_bond(109.0, 140.0, 3.83)
+    receptor_text = _two_acceptor_receptor(near, far)
+
+    with_hydrogen = _hydrogen_bonds(_hydroxyl_ligand(_scaled(far, 0.96)), receptor_text)
+
+    assert len(with_hydrogen) == 1
+    angle = with_hydrogen[0][1]
+    assert angle is not None
+    # An angle outside the cutoff identifies the kept bond as the short one,
+    # since the hydrogen is pointing at the other.
+    assert angle > 40.0
+
+    # The same holds with no hydrogen to point anywhere, which is the raw
+    # variant of that structure.
+    without_hydrogen = _hydrogen_bonds(_hydroxyl_ligand(None), receptor_text)
+
+    assert len(without_hydrogen) == 1
+    assert without_hydrogen[0][1] is None
+
+
+def test_two_long_contacts_are_decided_by_the_hydrogen() -> None:
+    """Where neither contact is unambiguously short, the hydrogen decides.
+
+    This is the 17-hydroxyl of the same structure: His524 at 3.88 angstroms,
+    which its hydrogen points at, against a backbone nitrogen at 3.52 that it
+    does not. Ranking these by distance alone would take the wrong one, which
+    is why the short-contact rule above is bounded rather than general.
+    """
+
+    nearer = _direction_from_bond(109.0, 0.0, 3.52)
+    farther = _direction_from_bond(109.0, 140.0, 3.88)
+    receptor_text = _two_acceptor_receptor(nearer, farther)
+
+    found = _hydrogen_bonds(_hydroxyl_ligand(_scaled(farther, 0.96)), receptor_text)
+
+    assert len(found) == 1
+    angle = found[0][1]
+    assert angle is not None
+    assert angle < 40.0
+
+
 def test_acceptor_allowance_follows_the_angle_cutoff() -> None:
     """The slack at the donor is derived from the one at the hydrogen.
 
