@@ -121,12 +121,13 @@ PDBQT. Five things are then verified.
   way its hydroxyl points and loses it under `hydrogens_optimized`, the
   asparagine loses its bond whichever option is set, and the measured angle is
   reported even where it did not decide the bond. A lysine with three hydrogens
-  checks that the one nearest linear is the one reported. Two further cases pin
-  how a measured angle still ranks where it does not decide: of the two
+  checks that the one nearest linear is the one reported. Three further cases pin
+  what a measured angle still decides where it cannot reject a bond: of the two
   directions a pair of mutual donors offers, the one whose hydrogen is fixed and
-  whose angle passed is credited, and a hydroxyl with two acceptors and one
-  hydrogen keeps the acceptor its hydrogen points at rather than the one its
-  heavy-atom frame scores better.
+  whose angle passed is credited; a hydroxyl with two acceptors and one hydrogen
+  keeps the acceptor its hydrogen points at rather than the one its heavy-atom
+  frame scores better; and a bond whose hydrogen points at the acceptor survives
+  a frame that calls that direction impossible.
 - **Ring perception.** `test_ring_perception.py` checks which rings of a
   non-protein molecule are perceived as aromatic, on fused and bridged systems.
   Hand-built naphthalene, indole, tetralin, and norbornane, all without

@@ -47,11 +47,12 @@
      appears in the output, so a bond from one of these donors can exceed the
      angle cutoff. The new `hydrogens_optimized` parameter requires the measured
      angle of every donor, for structures whose hydrogens were optimized in the
-     context of the complex. Where a hydrogen's direction does not decide a
-     bond, it still ranks: of the two directions a pair of mutual donors offers,
-     the one whose hydrogen is fixed and satisfies the cutoff is credited, and a
-     donor with more candidate bonds than hydrogens keeps the acceptors its
-     hydrogens point at before those its heavy-atom geometry favors.
+     context of the complex. A hydrogen's direction still decides what it can:
+     of the two directions a pair of mutual donors offers, the one whose
+     hydrogen is fixed and satisfies the cutoff is credited, and a bond whose
+     hydrogen points at its acceptor within the cutoff is kept without reference
+     to heavy-atom geometry, which stands in only for a measurement that could
+     not be made.
    - `max_cutoff` now prunes by residue rather than by atom, so it is less
      likely to interfere with secondary-structure assignment.
    - Two aromatic rings that are nearly parallel but not stacked are now also

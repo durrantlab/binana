@@ -792,6 +792,25 @@ def test_rotatable_donor_prefers_the_acceptor_it_points_at() -> None:
     assert angle < 40.0
 
 
+def test_satisfied_angle_outranks_the_heavy_atom_frame() -> None:
+    """A bond the hydrogen points at survives a frame that calls it impossible.
+
+    Heavy-atom geometry stands in for a measurement that could not be made, so
+    where the measurement exists and passes, it governs. Here the acceptor sits
+    70 degrees from the donor's carbon, outside even the widest window the
+    frame check allows, and the hydrogen points straight at it.
+    """
+
+    acceptor = _direction_from_bond(70.0, 0.0, 2.8)
+    ligand_text = _hydroxyl_ligand(_scaled(acceptor, 0.96))
+    receptor_text = "\n".join(_backbone_acceptor(1, 10, acceptor)) + "\nEND\n"
+
+    found = _hydrogen_bonds(ligand_text, receptor_text)
+
+    assert len(found) == 1
+    assert found[0][0] == "HO1"
+
+
 def test_optimized_hydrogens_without_any_hydrogens_is_an_error() -> None:
     """Setting the option on a structure with no hydrogens is a mistake.
 

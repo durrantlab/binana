@@ -257,10 +257,29 @@ def _remove_extra_noh_hydrogen_bonds(
         # if len(bond_infos) <= max_hydrogen_atoms:
         # continue
 
-        # First, score based on the angle between the donor neighbor, donor, and
-        # acceptor.
-        scores_and_bond_infs = []
+        # A bond whose hydrogen is within the angle cutoff of the acceptor is
+        # not judged on heavy-atom geometry at all. The scoring below stands in
+        # for a measurement that could not be made, so where the measurement
+        # exists and passes, it governs: a frame saying no hydrogen could point
+        # that way is wrong about a hydrogen that demonstrably does, its windows
+        # being wide enough to call a real bond catastrophic. These bonds still
+        # compete for the donor's hydrogens, closest to linear first.
+        pointed_at = []
+        to_score = []
         for bond_inf in bond_infos:
+            angle = bond_inf[6]
+            if angle is not None and angle <= angle_cutoff:
+                pointed_at.append(bond_inf)
+            else:
+                to_score.append(bond_inf)
+
+        kept = sorted(pointed_at, key=lambda i: i[6])[:max_hydrogen_atoms]
+        remaining_hydrogen_atoms = max_hydrogen_atoms - len(kept)
+
+        # Score the rest based on the angle between the donor neighbor, donor,
+        # and acceptor.
+        scores_and_bond_infs = []
+        for bond_inf in to_score:
             lig_donor_or_accept = bond_inf[1]
             receptor_atom = bond_inf[2]
             ligand_atom = bond_inf[3]
@@ -344,33 +363,15 @@ def _remove_extra_noh_hydrogen_bonds(
             sbinf for sbinf in scores_and_bond_infs if sbinf[0] < 10000
         ]
 
-        # Where a donor has fewer hydrogens than candidate bonds, the ones its
-        # hydrogens are actually pointing at are kept first. The direction is
-        # not trusted enough to reject a bond here, which is the whole reason
-        # this donor is being judged on its heavy-atom frame, but it is still
-        # the only evidence available about which of several acceptors the
-        # hydrogen is turned toward, and the frame score cannot tell them
-        # apart. Without this, a donor could drop a bond at 2.5 angstroms and
-        # 25 degrees in favor of one at 3.5 angstroms and 55 degrees.
-        pointed_at = []
-        rest = []
-        for sbinf in scores_and_bond_infs:
-            angle = sbinf[1][6]
-            if angle is not None and angle <= angle_cutoff:
-                pointed_at.append(sbinf)
-            else:
-                rest.append(sbinf)
+        scores_and_bond_infs = sorted(scores_and_bond_infs, key=lambda i: i[0])
+        scores_and_bond_infs = scores_and_bond_infs[:remaining_hydrogen_atoms]
 
         # Appended rather than concatenated with +, which Transcrypt renders as
         # JavaScript's + on two arrays, giving a string.
-        ranked = sorted(pointed_at, key=lambda i: i[0])
-        for sbinf in sorted(rest, key=lambda i: i[0]):
-            ranked.append(sbinf)
+        for sbinf in scores_and_bond_infs:
+            kept.append(sbinf[1])
 
-        scores_and_bond_infs = ranked[:max_hydrogen_atoms]
-
-        # Update, but remove score
-        bonds_organized_by_donor[donor_key] = [s[1] for s in scores_and_bond_infs]
+        bonds_organized_by_donor[donor_key] = kept
 
 
 def _get_hydrogen_or_halogen_bonds(

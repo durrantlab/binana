@@ -301,6 +301,7 @@ export var _remove_extra_noh_hydrogen_bonds = function (
   acceptor_donor_atoms,
   bonds_organized_by_donor,
   donor_keys,
+  angle_cutoff,
 ) {
   for (var donor_key of donor_keys.py_keys()) {
     var bond_infos = bonds_organized_by_donor[donor_key];
@@ -454,19 +455,35 @@ export var _remove_extra_noh_hydrogen_bonds = function (
       }
       return __accu0__;
     })();
-    var scores_and_bond_infs = sorted(
-      scores_and_bond_infs,
+    var pointed_at = [];
+    var rest = [];
+    for (var sbinf of scores_and_bond_infs) {
+      var angle = sbinf[1][6];
+      if (angle !== null && angle <= angle_cutoff) {
+        pointed_at.append(sbinf);
+      } else {
+        rest.append(sbinf);
+      }
+    }
+    var ranked = sorted(
+      pointed_at,
       __kwargtrans__({
         key: function __lambda__(i) {
           return i[0];
         },
       }),
     );
-    var scores_and_bond_infs = scores_and_bond_infs.__getslice__(
-      null,
-      max_hydrogen_atoms,
-      1,
-    );
+    for (var sbinf of sorted(
+      rest,
+      __kwargtrans__({
+        key: function __lambda__(i) {
+          return i[0];
+        },
+      }),
+    )) {
+      ranked.append(sbinf);
+    }
+    var scores_and_bond_infs = ranked.__getslice__(null, max_hydrogen_atoms, 1);
     bonds_organized_by_donor[donor_key] = (function () {
       var __accu0__ = [];
       for (var s of scores_and_bond_infs) {
@@ -609,19 +626,20 @@ export var _get_hydrogen_or_halogen_bonds = function (
         var chosen = candidate;
         continue;
       }
-      var __left0__ = chosen;
-      var chosen_direction = __left0__[0];
-      var _ = __left0__[1];
-      var chosen_angle = __left0__[2];
-      var chosen_enforced = __left0__[3];
-      var _ = __left0__[4];
-      var __left0__ = candidate;
-      var candidate_direction = __left0__[0];
-      var _ = __left0__[1];
-      var candidate_angle = __left0__[2];
-      var _ = __left0__[3];
-      var _ = __left0__[4];
-      if (chosen_enforced || candidate_direction != chosen_direction) {
+      var chosen_direction = chosen[0];
+      var chosen_angle = chosen[2];
+      var chosen_enforced = chosen[3];
+      var candidate_direction = candidate[0];
+      var candidate_angle = candidate[2];
+      var candidate_enforced = candidate[3];
+      if (chosen_enforced) {
+        continue;
+      }
+      if (candidate_enforced) {
+        var chosen = candidate;
+        continue;
+      }
+      if (candidate_direction != chosen_direction) {
         continue;
       }
       if (candidate_angle === null) {
@@ -632,15 +650,13 @@ export var _get_hydrogen_or_halogen_bonds = function (
       }
     }
     if (chosen !== null) {
-      var __left0__ = chosen;
-      var lig_donor_or_accept = __left0__[0];
-      var center_atom = __left0__[1];
-      var angle = __left0__[2];
-      var angle_enforced = __left0__[3];
-      var donor_atom = __left0__[4];
+      var lig_donor_or_accept = chosen[0];
+      var center_atom = chosen[1];
+      var angle = chosen[2];
+      var donor_atom = chosen[4];
       var donor_key = donor_atom.string_id();
       acceptor_donor_atoms[donor_key] = donor_atom;
-      if (!angle_enforced) {
+      if (!chosen[3]) {
         frame_check_donor_keys[donor_key] = true;
       }
       if (!__in__(donor_key, bonds_organized_by_donor)) {
@@ -667,6 +683,7 @@ export var _get_hydrogen_or_halogen_bonds = function (
       acceptor_donor_atoms,
       bonds_organized_by_donor,
       frame_check_donor_keys,
+      angle_cutoff,
     );
   }
   _collect_bonds(bonds_organized_by_donor, pdb_hbonds, hbonds, hbonds_labels);
