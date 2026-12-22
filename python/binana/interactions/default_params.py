@@ -23,9 +23,13 @@ HYDROPHOBIC_DIST_CUTOFF = 4.0
 HYDROGEN_BOND_DIST_CUTOFF = 4.0
 """float: Donor/acceptor distance cutoff for hydrogen bonds."""
 
-HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF = 40.0
+HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF = 60.0
 """float: Donor-hydrogen-acceptor or donor-halogen-acceptor angle cutoff, in
-degrees, for hydrogen and halogen bonds."""
+degrees, measured as the deviation from a linear arrangement, for hydrogen and
+halogen bonds. 60 degrees of deviation is 120 degrees at the hydrogen, which is
+the floor most tools use, and it matches the liberal 4 angstrom distance cutoff
+above: the previous 40 degrees was stricter than convention on angle while the
+distance stayed looser than convention, so real bent bonds were discarded."""
 
 HYDROGENS_OPTIMIZED = False
 """boolean: Whether the hydrogen atoms of the input structures were optimized

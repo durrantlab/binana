@@ -62,6 +62,14 @@
      windows and never narrows them, since it reckons from a nominal 109 or 120
      degrees while a real donor's hydrogen sits wherever its own neighbors put
      it.
+   - The default `hydrogen_halogen_bond_angle_cutoff` is now 60 degrees rather
+     than 40. It measures the deviation from a linear
+     donor-hydrogen-acceptor arrangement, so 60 admits anything 120 degrees or
+     wider at the hydrogen, which is the floor most tools apply; 40 was
+     stricter than convention on angle while the distance cutoff stayed looser
+     than convention at 4 angstroms, and real bent bonds were discarded. The
+     slack the heavy-atom scoring allows an acceptor is derived from this
+     cutoff, so hydrogen-free structures report more bonds as well.
    - A phenol is now recognized as a hydrogen-bond donor in structures without
      hydrogens. A terminal oxygen counts as a donor only if its carbon is sp3,
      which tells an alcohol from a carbonyl but left every phenol an acceptor

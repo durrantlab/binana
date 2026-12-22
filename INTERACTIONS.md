@@ -98,8 +98,10 @@ Oxygen, nitrogen, and sulfur atoms can act as hydrogen-bond acceptors. Fairly
 liberal cutoffs are implemented in order to accommodate low-resolution crystal
 structures. A hydrogen bond is identified if the hydrogen-bond donor comes
 within `hydrogen_bond_dist_cutoff` angstroms of the hydrogen-bond acceptor, and
-the angle formed between the donor, the hydrogen atom, and the acceptor is no
-greater than `hydrogen_halogen_bond_angle_cutoff` degrees.
+the angle formed between the donor, the hydrogen atom, and the acceptor departs
+from linear by no more than `hydrogen_halogen_bond_angle_cutoff` degrees. At its
+default of 60, that admits any arrangement of 120 degrees or wider at the
+hydrogen, which is the floor most tools apply.
 
 That angle is only meaningful where something fixes the hydrogen's direction.
 An amide or ring NH is held in place by the heavy atoms around it, but a
@@ -286,7 +288,7 @@ AutoDockTools scripts used to generate the input PDBQT files.
 | active_site_flexibility_dist_cutoff | 4.0 Å  | Atom-atom distance cutoff to use when categorizing ligand-adjacent protein atoms according to backbone vs. side chain, as well as alpha helix vs. beta sheet vs. other.
 | hydrophobic_dist_cutoff             | 4.0 Å  | Carbon-carbon distance cutoff for hydrophobics interactions.
 | hydrogen_bond_dist_cutoff           | 4.0 Å  | Donor/acceptor distance cutoff for hydrogen bonds.
-| hydrogen_halogen_bond_angle_cutoff  | 40.0°  | Donor-hydrogen-acceptor or donor-halogen-acceptor angle cutoff, in degrees, for hydrogen and halogen bonds.
+| hydrogen_halogen_bond_angle_cutoff  | 60.0°  | Donor-hydrogen-acceptor or donor-halogen-acceptor angle cutoff, in degrees, measured as the deviation from linear. 60 degrees of deviation is 120 degrees at the hydrogen, the floor most tools use.
 | hydrogens_optimized                 | false  | Whether the hydrogen atoms were optimized in the context of the complex. When false, donors whose hydrogen direction turns about a single bond, such as hydroxyls, are judged on heavy-atom geometry rather than on the measured angle.
 | halogen_bond_dist_cutoff            | 5.5 Å  | Donor/acceptor distance cutoff for halogen bonds.
 | salt_bridge_dist_cutoff             | 5.5 Å  | Charged-moiety/charged-moiety distance cutoff for salt-bridge interactions.
