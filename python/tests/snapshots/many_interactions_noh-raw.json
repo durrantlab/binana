@@ -92,57 +92,6 @@
           "chain": "A",
           "resID": 1,
           "resName": "CHT"
-        }
-      ],
-      "metrics": {
-        "distance": 4.403228947034208
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 25,
-          "atomName": "CG",
-          "chain": "A",
-          "resID": 43,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 26,
-          "atomName": "CD1",
-          "chain": "A",
-          "resID": 43,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 28,
-          "atomName": "NE1",
-          "chain": "A",
-          "resID": 43,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 29,
-          "atomName": "CE2",
-          "chain": "A",
-          "resID": 43,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 27,
-          "atomName": "CD2",
-          "chain": "A",
-          "resID": 43,
-          "resName": "TRP"
-        }
-      ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 2,
-          "atomName": "N1",
-          "chain": "A",
-          "resID": 1,
-          "resName": "CHT"
         },
         {
           "atomIndex": 1,
@@ -168,64 +117,6 @@
         {
           "atomIndex": 9,
           "atomName": "C7",
-          "chain": "A",
-          "resID": 1,
-          "resName": "CHT"
-        }
-      ],
-      "metrics": {
-        "distance": 4.280756595250165
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 29,
-          "atomName": "CE2",
-          "chain": "A",
-          "resID": 43,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 27,
-          "atomName": "CD2",
-          "chain": "A",
-          "resID": 43,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 30,
-          "atomName": "CE3",
-          "chain": "A",
-          "resID": 43,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 32,
-          "atomName": "CZ3",
-          "chain": "A",
-          "resID": 43,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 33,
-          "atomName": "CH2",
-          "chain": "A",
-          "resID": 43,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 31,
-          "atomName": "CZ2",
-          "chain": "A",
-          "resID": 43,
-          "resName": "TRP"
-        }
-      ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 2,
-          "atomName": "N1",
           "chain": "A",
           "resID": 1,
           "resName": "CHT"
@@ -366,57 +257,6 @@
           "chain": "A",
           "resID": 1,
           "resName": "CHT"
-        }
-      ],
-      "metrics": {
-        "distance": 4.1748128341280175
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 389,
-          "atomName": "CG",
-          "chain": "A",
-          "resID": 205,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 390,
-          "atomName": "CD1",
-          "chain": "A",
-          "resID": 205,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 392,
-          "atomName": "NE1",
-          "chain": "A",
-          "resID": 205,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 393,
-          "atomName": "CE2",
-          "chain": "A",
-          "resID": 205,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 391,
-          "atomName": "CD2",
-          "chain": "A",
-          "resID": 205,
-          "resName": "TRP"
-        }
-      ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 2,
-          "atomName": "N1",
-          "chain": "A",
-          "resID": 1,
-          "resName": "CHT"
         },
         {
           "atomIndex": 1,
@@ -442,64 +282,6 @@
         {
           "atomIndex": 9,
           "atomName": "C7",
-          "chain": "A",
-          "resID": 1,
-          "resName": "CHT"
-        }
-      ],
-      "metrics": {
-        "distance": 4.45074514048553
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 393,
-          "atomName": "CE2",
-          "chain": "A",
-          "resID": 205,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 391,
-          "atomName": "CD2",
-          "chain": "A",
-          "resID": 205,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 394,
-          "atomName": "CE3",
-          "chain": "A",
-          "resID": 205,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 396,
-          "atomName": "CZ3",
-          "chain": "A",
-          "resID": 205,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 397,
-          "atomName": "CH2",
-          "chain": "A",
-          "resID": 205,
-          "resName": "TRP"
-        },
-        {
-          "atomIndex": 395,
-          "atomName": "CZ2",
-          "chain": "A",
-          "resID": 205,
-          "resName": "TRP"
-        }
-      ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 2,
-          "atomName": "N1",
           "chain": "A",
           "resID": 1,
           "resName": "CHT"
@@ -6422,43 +6204,6 @@
         {
           "atomIndex": 9,
           "atomName": "C7",
-          "chain": "A",
-          "resID": 1,
-          "resName": "CHT"
-        }
-      ],
-      "metrics": {
-        "distance": 4.4297093301931225
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 46,
-          "atomName": "CG",
-          "chain": "A",
-          "resID": 45,
-          "resName": "ASP"
-        },
-        {
-          "atomIndex": 47,
-          "atomName": "OD1",
-          "chain": "A",
-          "resID": 45,
-          "resName": "ASP"
-        },
-        {
-          "atomIndex": 48,
-          "atomName": "OD2",
-          "chain": "A",
-          "resID": 45,
-          "resName": "ASP"
-        }
-      ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 2,
-          "atomName": "N1",
           "chain": "A",
           "resID": 1,
           "resName": "CHT"

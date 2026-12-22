@@ -131,6 +131,11 @@ def _t_stacking(
                         receptor_aromatic,
                         {
                             "distance": dist,
+                            # The interplanar angle folded into [0, 90], the
+                            # same quantity pi-pi stacking reports. Near 0 for
+                            # parallel rings and so near 90 for an ideal T,
+                            # which is the opposite end of one scale rather
+                            # than a deviation from perpendicular.
                             "angle": min(
                                 fabs(angle_between_planes - 0),
                                 fabs(angle_between_planes - 180),

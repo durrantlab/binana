@@ -186,10 +186,23 @@ def _remove_extra_noh_hydrogen_bonds(
         lig_donor_or_accept = bond_infos[0][1]  # Just pick first (0th) item.
         donor_mol = ligand if lig_donor_or_accept == "DONOR" else receptor
 
-        num_neighbors = donor_atom.number_of_neighbors()
-        if num_neighbors == 0:
+        if donor_atom.number_of_neighbors() == 0:
             donor_mol.create_bond_by_distance(donor_atom)
-            num_neighbors = donor_atom.number_of_neighbors()
+
+        # Everything below reasons about the donor's heavy-atom frame: how many
+        # hydrogens could still fit on it, and where an acceptor would have to
+        # sit relative to its heavy neighbors. Hydrogens must therefore be left
+        # out of the neighbor count and the neighbor coordinates. This matters
+        # when only one of the two input molecules carries hydrogens, since
+        # then the angle check is skipped for both and this pruning runs over
+        # donors that do have their hydrogens: counting those hydrogens as
+        # heavy neighbors drove the budget to zero and put the hydrogen itself
+        # in the list of directions the acceptor had to avoid, so essentially
+        # every bond donated by the protonated molecule was discarded.
+        heavy_neighbor_indices = donor_mol.connected_heavy_atoms(
+            donor_atom.all_atoms_index
+        )
+        num_neighbors = len(heavy_neighbor_indices)
 
         # if donor_atom.residue[-3:] == "ASN" and donor_atom.atom_name.strip() == "ND2":
         # if donor_atom.residue[-3:] == "TRP" and donor_atom.atom_name.strip() == "NE1":
@@ -205,8 +218,7 @@ def _remove_extra_noh_hydrogen_bonds(
             )
 
         donor_neighbor_coors = [
-            donor_mol.all_atoms[i].coordinates
-            for i in donor_atom.indecies_of_atoms_connecting
+            donor_mol.all_atoms[i].coordinates for i in heavy_neighbor_indices
         ]
 
         max_hydrogen_atoms = 0
@@ -215,6 +227,15 @@ def _remove_extra_noh_hydrogen_bonds(
         if donor_atom.element == "N":
             # Note using 3 here, not 4 (neutral).
             max_hydrogen_atoms = 3 - num_neighbors
+
+        if max_hydrogen_atoms < 0:
+            # An over-bonded donor (more heavy neighbors than the element can
+            # carry, which distance-based bonding can produce in a crowded or
+            # mismodeled structure) has no room for a hydrogen at all. Without
+            # this, the negative count reaches the slice below as a count from
+            # the end of the list, which keeps all but the worst bonds instead
+            # of discarding every one of them.
+            max_hydrogen_atoms = 0
 
         # If the number of hydrogen bonds is less than the max number of
         # hydrogens, no need to change anything.

@@ -83,10 +83,11 @@ def _get_all_interactions(parameters):
         pi_padding,
     )
 
-    # The original implementation merged all pi-related interactions into
-    # one. Do that here too for backwards compatibility.
-    for key in all_interacts["cat_pi"]["counts"].keys():
-        all_interacts["pi_pi"]["counts"][key] = all_interacts["cat_pi"]["counts"][key]
+    # The original implementation merged all pi-related interactions into one
+    # dict of counts. That merge used to happen here, and the log's cation-pi
+    # table was its only consumer; the table now reads the cation-pi counts
+    # directly, so the merge is gone. Keeping it would mean the pi-pi counts a
+    # caller sees depend on whether they came through this entry point.
 
     # Now save the files
     _write_main(

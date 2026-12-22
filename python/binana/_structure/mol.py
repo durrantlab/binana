@@ -750,6 +750,15 @@ class Mol:
 
         # N and O can always be acceptors. For halogen bond, C can be donor, but
         # never acceptor, so remove C's.
+        #
+        # "Always" is meant literally and is a known over-call: a nitrogen with
+        # four bonds has no lone pair to accept with, yet it is still offered
+        # here as an acceptor, so a quaternary ammonium or a protonated amine
+        # sitting near a donor can be reported as accepting a hydrogen bond.
+        # Narrowing this would need a reliable neighbor count, which protein
+        # atoms do not have (bonds are never built for them), so the behavior
+        # is left alone and documented rather than half-fixed. It is also what
+        # INTERACTIONS.md describes.
         charaterizations = [["ACCEPTOR", None]] if atom.element != "C" else []
 
         # Might also be donors
@@ -843,6 +852,17 @@ class Mol:
 
     def charges_metals(self, atom_index, atom):
         # Works regardless of added hydrogens
+        #
+        # This list is much shorter than the one metal-coordination detection
+        # uses (see binana/interactions/_metal_coordination.py), so calcium,
+        # copper, nickel and cobalt get coordination bonds but never a positive
+        # charge, and so take part in no salt bridge or cation-pi interaction.
+        # The list is left as it is because it is what INTERACTIONS.md
+        # publishes and widening it would change results for every structure
+        # containing one of those ions. Arsenic is in it although it is not a
+        # metal and is usually covalently bound, which is the same decision
+        # seen from the other side. Whether to reconcile the two lists is a
+        # question for the maintainer rather than a defect to be fixed quietly.
         if atom.element in ["MG", "MN", "RH", "ZN", "FE", "BI", "AS", "AG"]:
             chrg = self.Charged(atom.coordinates, [atom_index], True)
             self.charges.append(chrg)
@@ -1000,10 +1020,19 @@ class Mol:
                 chrg = self.Charged(atom.coordinates, indexes, True)
                 self.charges.append(chrg)
 
-        elif num_neighors == 1 or atom.has_sp3_geometry(self):
+        elif num_neighors < 4 and (num_neighors == 1 or atom.has_sp3_geometry(self)):
             # Hydrogens have not been added. Assume nitrogens bonded to only one
             # atom or ones that could be SP3 hybridized are charged. Case of
             # quartinary amine covered above.
+            #
+            # The neighbor count is what keeps this branch off the quaternary
+            # case the comment above says is already handled. A nitrogen with
+            # four neighbors is tetrahedral, so it also satisfies the sp3 test,
+            # and without the count it picked up a second charge at the same
+            # position: a choline-like ligand analyzed without hydrogens
+            # reported every cation-pi and salt-bridge interaction of that
+            # nitrogen twice. A nitrogen bonded to more than four atoms is
+            # mismodeled or over-bonded by distance, and is left uncharged.
 
             # Exception: Nitrogens in five-membered aromatic rings get flagged
             # as having SP3 geometry, unfortunately. That angle is 108 degrees,
@@ -1036,6 +1065,13 @@ class Mol:
         if atom.number_of_neighbors() == 3:
             # a carboxylate carbon will have three items connected to it.
             oxygens = self.connected_atoms_of_element(atom_index, "O")
+            # Only heavy neighbors are counted, so a carboxylic acid carrying an
+            # explicit hydroxyl hydrogen is still charged here. That is
+            # deliberate: carboxylic acid pKa values sit well below
+            # physiological pH, so the deprotonated form is the right default
+            # even when a protonation tool has placed the hydrogen. Esters and
+            # lactones are unaffected, since their second oxygen has a second
+            # heavy neighbor.
             if len(oxygens) == 2 and (
                 len(self.connected_heavy_atoms(oxygens[0])) == 1
                 and len(self.connected_heavy_atoms(oxygens[1])) == 1
@@ -1205,8 +1241,18 @@ class Mol:
         if real_resname in _alternate_protein_resname["HIS"]:
             # regardless of protonation state, assume it's charged. This based
             # on "The Cation-Pi Interaction," which suggests protonated state
-            # would be stabalized. But let's not consider HIS when doing salt
-            # bridges.
+            # would be stabalized.
+            #
+            # An earlier note here said histidine should be left out of salt
+            # bridges. Nothing has ever implemented that: salt-bridge
+            # detection walks this same list of charges, and INTERACTIONS.md
+            # describes histidine as charged without exempting it. The note is
+            # removed rather than acted on, because a histidine near a
+            # carboxylate is a real interaction whether it is best called a
+            # salt bridge or a charge-assisted hydrogen bond, and because its
+            # pKa near 6 puts a fraction of histidines in the charged state at
+            # physiological pH. Users who want them excluded can filter the
+            # HIS labels out of the reported salt bridges.
             charge_pt = Point(0.0, 0.0, 0.0)
             count = 0.0
             indices = []
@@ -1733,6 +1779,12 @@ class Mol:
         # residue's position on the Ramachandran plot. The published
         # description calls for "the phi and psi angles of each residue"
         # (doi:10.1016/j.jmgm.2011.01.004), which is what this does.
+        # Any residue carrying N, CA, and C takes part here, whether or not its
+        # name is one BINANA recognizes as a protein residue. That is
+        # deliberate: modified residues such as MSE are common in crystal
+        # structures, and excluding them would also cost their two neighbors
+        # their assignments, since phi and psi reach into the residues on
+        # either side.
         residue_keys = []
         residue_backbone = {}
         for atom_index in self.all_atoms.keys():
@@ -1838,6 +1890,15 @@ class Mol:
 
             # A residue of index i is only going to be in an alpha helix its
             # CA is within 6 A of the CA of the residue i + 3
+            #
+            # The partner must be on the same chain. "Three residues away"
+            # describes a position along one polypeptide, so a residue whose
+            # number happens to differ by three in a different chain says
+            # nothing about helical geometry. Without this, any chain pair that
+            # shares a numbering scheme (a homodimer, say) can keep a residue
+            # labeled alpha because a residue of the other chain sits within 6
+            # A of it, which is how an interface looks rather than how a helix
+            # does. The beta criterion below already restricts itself this way.
             for CA_atom_index in ca_list:
                 CA_atom = self.all_atoms[CA_atom_index]
                 if CA_atom.structure == "ALPHA":  # so it's in an alpha helix
@@ -1848,6 +1909,7 @@ class Mol:
                         other_CA_atom = self.all_atoms[other_CA_atom_index]
                         if (
                             other_CA_atom.structure == "ALPHA"
+                            and other_CA_atom.chain == CA_atom.chain
                             and (
                                 (
                                     other_CA_atom.resid - 3 == CA_atom.resid

@@ -11,8 +11,12 @@ def _recurse(pre_commas, data, csv):
     keys = list(data.keys())
     keys.sort()
     for key in keys:
-        key = _sanitize(key)
+        # Sanitizing is for the CSV cell, not for the lookup: a key holding a
+        # comma or a quotation mark used to be rewritten first and then used to
+        # index the dict it came from, which raises rather than escaping
+        # anything.
         val = data[key]
+        key = _sanitize(key)
 
         csv += pre_commas + key
 

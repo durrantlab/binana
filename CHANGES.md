@@ -23,10 +23,33 @@
      considered for T-stacking. With the default angle tolerances this cannot
      change the result, since a pair cannot be within 30° of both parallel and
      perpendicular, but it can once either tolerance is set above 45°.
+   - Hydrogen bonds donated by a molecule that carries hydrogens are no longer
+     discarded when the other molecule does not. Without hydrogens on both
+     sides BINANA infers donors from the heavy-atom frame, and that step was
+     counting explicit hydrogens as heavy neighbors, which left the donor no
+     room for a hydrogen and treated the hydrogen's own direction as one the
+     acceptor had to avoid. Analyses mixing a protonated receptor with an
+     unprotonated ligand, or the reverse, reported almost none of the hydrogen
+     bonds donated by the protonated side.
+   - A quaternary amine in a structure without hydrogens is now charged once
+     rather than twice. It satisfied both the four-neighbor test and the
+     sp3-geometry heuristic, so its cation-pi and salt-bridge interactions were
+     each reported twice.
+   - The alpha-helix criterion, which requires a nearby alpha-labeled residue
+     three positions away, now requires that residue to be on the same chain.
+     Chains that share a numbering scheme, as in a homodimer, could otherwise
+     keep a residue labeled alpha on the strength of a contact across the
+     interface. The beta-sheet criterion already worked this way.
 
 2. Changes to the output files.
    - T-stacking now reports the distance between the two ring centers, as pi-pi
      stacking already did. The previous value could be off by more than 1 Å.
+   - The log's cation-pi table is no longer empty when BINANA is used as a
+     library. It read its counts from the pi-pi tallies, which hold only
+     stacking and T-shaped keys, and was filled only because the command-line
+     entry point copied the cation-pi counts across beforehand. That copy has
+     been removed, so the pi-pi counts a caller sees no longer depend on which
+     entry point produced them. Command-line output is unchanged.
 
 3. Changes to the JavaScript library. These came from constructs the Transcrypt
    transpiler rendered differently than CPython, so they affected only the
@@ -49,6 +72,11 @@
      reported.
    - BINANA now warns when a structure carries no partial charges, since every
      summed electrostatic energy is then zero. PDB files carry no charges.
+   - CSV output no longer fails on a key containing a comma or a quotation
+     mark. The key was rewritten for the CSV cell and then used to index the
+     dictionary it came from.
+   - Removed a `debugger` statement from the web app's worker, which halted the
+     analysis for anyone running with developer tools open.
 
 5. Testing and development.
    - Replaced the `-test` harness with a pytest suite in `python/tests`,
@@ -72,6 +100,14 @@
      that they are zero for PDB input. It also notes that AutoDock atom types
      come from PDBQT files, so close-contact tallies fall back to the element
      for PDB input.
+   - `INTERACTIONS.md` now describes how hydrogen-bond donors and acceptors are
+     inferred when a structure has no hydrogens, and the pruning step that
+     follows. Only the explicit-hydrogen path was documented, though the two
+     paths need not report the same bonds for the same complex.
+   - `INTERACTIONS.md` now states that the nearby residue each secondary
+     structure criterion looks for must be on the same chain, which means a
+     beta strand whose only neighboring strand belongs to another chain, as at
+     many dimer interfaces, is labeled "other."
 
 ## 2.2
 

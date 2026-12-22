@@ -15,6 +15,13 @@ from binana._utils import _math_functions
 _ligand_receptor_dists_cache = {}
 _ligand_receptor_aromatic_dists = None
 
+# What the cached aromatic pairs were computed from. The cache was previously
+# returned whenever it was populated, so a second call with a different cutoff
+# got the first call's pairs, and molecules assembled directly rather than
+# through from_texts or from_files never cleared it at all, which carried one
+# complex's rings into the next.
+_ligand_receptor_aromatic_dists_key = None
+
 # Contains all pi-pi interactions (of all types).
 # pi_interactions = None
 
@@ -123,10 +130,12 @@ def from_files(ligand_filename, receptor_filename, max_cutoff=None):
 def _clear_cache():
     global _ligand_receptor_dists_cache
     global _ligand_receptor_aromatic_dists
+    global _ligand_receptor_aromatic_dists_key
     # global pi_interactions
 
     _ligand_receptor_dists_cache = {}
     _ligand_receptor_aromatic_dists = None
+    _ligand_receptor_aromatic_dists_key = None
     # pi_interactions = None
 
 
@@ -244,11 +253,23 @@ def _get_ligand_receptor_dists(ligand, receptor, max_dist, elements=None):
 
 def _get_ligand_receptor_aromatic_dists(ligand, receptor, pi_pi_general_dist_cutoff):
     global _ligand_receptor_aromatic_dists
+    global _ligand_receptor_aromatic_dists_key
 
-    # Get it from the cache
+    # Get it from the cache, but only when it holds these two molecules at this
+    # cutoff. The molecules are compared by identity rather than by content:
+    # two different Mol objects are two different analyses even if they were
+    # loaded from the same text.
+    key = [ligand, receptor, pi_pi_general_dist_cutoff]
     if _ligand_receptor_aromatic_dists is not None:
-        return _ligand_receptor_aromatic_dists
+        cached = _ligand_receptor_aromatic_dists_key
+        if (
+            cached[0] is ligand
+            and cached[1] is receptor
+            and cached[2] == pi_pi_general_dist_cutoff
+        ):
+            return _ligand_receptor_aromatic_dists
 
+    _ligand_receptor_aromatic_dists_key = key
     _ligand_receptor_aromatic_dists = []
 
     for ligand_aromatic in ligand.aromatic_rings:

@@ -245,9 +245,10 @@ CASES: List[Case] = [
         "description": (
             "Acetylcholinesterase with acetylcholine. The substrate's "
             "quaternary ammonium against the aromatic gorge is the canonical "
-            "cation-pi interaction, and this complex shows six of them, so it "
-            "carries that category rather than leaving it to a single "
-            "interaction elsewhere."
+            "cation-pi interaction, and this complex shows three of them, so "
+            "it carries that category rather than leaving it to a single "
+            "interaction elsewhere. The count was six while that ammonium was "
+            "charged twice over."
         ),
         "ligand_smiles": None,
     },

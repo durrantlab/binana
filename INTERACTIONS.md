@@ -47,9 +47,8 @@ contact receptor atom is more difficult. First, preliminary secondary-structure
 assignments are made based on the phi and psi angles of each residue. Phi
 requires the preceding residue's carbonyl carbon and psi the following
 residue's amide nitrogen, so the first and last residue of every chain cannot
-be placed and are labeled "other. If phi in
-(-145, -35) and psi in (-70, 50), the residue is assumed to be in the alpha-
-helix conformation. If phi in [-180, -40) and psi in (90,180], or phi in
+be placed and are labeled "other." If phi in (-145, -35) and psi in (-70, 50),
+the residue is assumed to be in the alpha-helix conformation. If phi in [-180, -40) and psi in (90,180], or phi in
 [-180,-70) and psi in [-180, -165], the residue is assumed to be in the beta-
 sheet conformation. Otherwise, the secondary structure of the residue is labeled
 "other."
@@ -58,7 +57,8 @@ Inspection of actual alpha-helix structures revealed that the alpha carbon of an
 alpha-helix residue i is generally within 6.0 angstroms of the alpha carbon of
 an alpha-helix residue three residues away (i + 3 or i - 3). Any residue that
 has been preliminarily labeled "alpha helix" that fails to meet this criterion
-is instead labeled "other."
+is instead labeled "other." The partner residue must lie on the same chain,
+since "three residues away" describes a position along a single polypeptide.
 
 This criterion sets the shortest helix BINANA will report, which is six
 consecutive residues. The partner three positions away must itself be labeled
@@ -74,7 +74,9 @@ sheets. Inspection of actual beta strands revealed that the Calpha of a beta-
 sheet residue, i, is typically within 6.0 angstroms of the Calpha of another
 beta-sheet residue, usually on a different strand, when the residues [i - 2, i +
 2] are excluded. Any residue labeled "beta sheet" that does not meet this
-criterion is labeled "other" instead. Additionally, the residues of beta strands
+criterion is labeled "other" instead. BINANA requires that partner to lie on the
+same chain, so a strand whose only neighboring strand belongs to another chain,
+as at the interface of many dimers, is labeled "other." Additionally, the residues of beta strands
 that are less than three residues long are likewise labeled "other," as these
 residues typically belong to loops rather than legitimate strands.
 
@@ -96,11 +98,27 @@ liberal cutoffs are implemented in order to accommodate low-resolution crystal
 structures. A hydrogen bond is identified if the hydrogen-bond donor comes
 within `hydrogen_bond_dist_cutoff` angstroms of the hydrogen-bond acceptor, and
 the angle formed between the donor, the hydrogen atom, and the acceptor is no
-greater than `hydrogen_halogen_bond_angle_cutoff` degrees. BINANA tallies the
-number of hydrogen bonds according to the secondary structure of the receptor
-atom, the side-chain/backbone status of the receptor atom, and the location
-(ligand or receptor) of the hydrogen bond donor. Thus there are twelve possible
-categorizations: alpha-sidechain-ligand, alpha-backbone-ligand, beta-sidechain-
+greater than `hydrogen_halogen_bond_angle_cutoff` degrees.
+
+The description above assumes both input files carry hydrogen atoms. When
+either one does not, BINANA cannot measure that angle, so it infers donors and
+acceptors from heavy atoms alone and reports no angle at all. Oxygen, nitrogen,
+and sulfur remain acceptors. Protein donors are recognized by residue and atom
+name. For other residues, an oxygen or sulfur bound to a single sp3 carbon is
+treated as a hydroxyl or thiol donor, an isolated oxygen as a water, and a
+nitrogen as a donor unless it is a quaternary amine or an sp2 nitrogen already
+bound to three heavy atoms. Because that inference is liberal, the candidate
+bonds are then pruned: each donor keeps only as many as it has room for
+hydrogens, favoring the ones whose donor-acceptor directions sit nearest the
+angles its hybridization implies. The two modes therefore need not report the
+same bonds for the same complex, and adding hydrogens to both files gives the
+more reliable answer. A file pair in which only one molecule has hydrogens is
+handled by this hydrogen-free path for both.
+
+BINANA tallies the number of hydrogen bonds according to the secondary structure
+of the receptor atom, the side-chain/backbone status of the receptor atom, and
+the location (ligand or receptor) of the hydrogen bond donor. Thus there are
+twelve possible categorizations: alpha-sidechain-ligand, alpha-backbone-ligand, beta-sidechain-
 ligand, beta-backbone-ligand, other-sidechain-ligand, other-backbone-ligand,
 alpha-sidechain-receptor, alpha-backbone-receptor, beta-sidechain-receptor,
 beta-backbone-receptor, other-sidechain-receptor, other-backbone-receptor.

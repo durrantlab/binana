@@ -8,12 +8,13 @@ These pin specific answers rather than asserting that a category is merely
 non-empty, because two of them were once wrong in ways that looked plausible:
 amide nitrogens were charged when no hydrogens were present, producing salt
 bridges that do not exist, and aryl amidinium groups were not charged when
-hydrogens were present, hiding salt bridges that do. Snapshots alone would not
-protect against either, since re-recording them would quietly bless whatever
-the code currently does.
+hydrogens were present, hiding salt bridges that do, and a quaternary ammonium
+was charged twice, so its interactions were counted twice. Snapshots alone
+would not protect against any of them, since re-recording them would quietly
+bless whatever the code currently does.
 
-The two complexes here are the ones that exposed the problem, and each
-assertion states the chemistry it rests on.
+The complexes here are the ones that exposed those problems, and each assertion
+states the chemistry it rests on.
 """
 
 from typing import List
@@ -148,6 +149,52 @@ def test_aryl_amidinium_forms_one_salt_bridge(
         + str(sorted(receptor_residues))
         + ", expected trypsin's Asp189"
     )
+
+
+def test_quaternary_ammonium_charged_once(results: ResultCache) -> None:
+    """Asserts acetylcholine's quaternary ammonium carries a single charge.
+
+    A nitrogen with four neighbors is tetrahedral, so it satisfied both the
+    four-neighbor test and the sp3-geometry heuristic meant for structures
+    without hydrogens. It was therefore charged twice, at the same position,
+    and every cation-pi and salt-bridge interaction it takes part in was
+    reported twice. The duplicate is recognizable by its atom list: the
+    four-neighbor test reports the nitrogen together with what it is bonded
+    to, while the heuristic reported the nitrogen alone.
+
+    Args:
+        results: The session-wide analysis cache.
+    """
+
+    data = results.get(get_case("2ACE"), RAW_VARIANT)
+    interactions = data["cationPiInteractions"]
+    assert isinstance(interactions, list)
+
+    groups = [
+        _heavy_atom_names(interaction, "ligandAtoms") for interaction in interactions
+    ]
+
+    lone_nitrogens = [group for group in groups if len(group) == 1]
+    assert not lone_nitrogens, (
+        "2ACE reports cation-pi interactions for "
+        + str(lone_nitrogens)
+        + " on its own, a second charge on a nitrogen already charged as a "
+        + "quaternary ammonium together with its neighbors"
+    )
+
+    assert len(groups) == 3, (
+        "2ACE reports "
+        + str(len(groups))
+        + " cation-pi interactions, expected three: the ammonium against both "
+        + "rings of Trp84 and against Phe330"
+    )
+
+    for group in groups:
+        assert "N1" in group, (
+            "2ACE reports a cation-pi interaction from "
+            + str(group)
+            + ", which does not include acetylcholine's charged nitrogen"
+        )
 
 
 def test_protonation_does_not_change_the_amidinium_partner(

@@ -376,10 +376,16 @@ def _get_t_stacking(pi_pi, output):
     return output
 
 
-def _get_pi_cation(pi_pi, cat_pi, output):
+def _get_pi_cation(cat_pi, output):
+    # The counts come from the cation-pi dict itself. They used to be read out
+    # of the pi-pi dict, which holds only stacking and T-shaped keys, so the
+    # table below was filled only because the command-line entry point copied
+    # the cation-pi counts across first. Anyone calling this module as a
+    # library got the table's header and an empty body while the raw data
+    # underneath listed the interactions.
     pi_cation = []
-    for key in sorted(pi_pi["counts"].keys()):
-        value = pi_pi["counts"][key]
+    for key in sorted(cat_pi["counts"].keys()):
+        value = cat_pi["counts"][key]
         together = key + "_" + str(value)
         if "CATION" in together:
             pi_cation.append(together)
@@ -564,7 +570,7 @@ def collect(
 
     output = _get_pi_stacking(pi_pi, output)
     output = _get_t_stacking(pi_pi, output)
-    output = _get_pi_cation(pi_pi, cat_pi, output)
+    output = _get_pi_cation(cat_pi, output)
     output = _get_salt_bridges(salt_bridges, output)
     output = _get_metal_coordinations(metal_coordinations, output)
 
