@@ -200,8 +200,13 @@ export class PDBMol extends ParentMol {
     let y = parseFloat(pdbLine.substring(38, 46));
     let z = parseFloat(pdbLine.substring(46, 54));
 
-    let lngth = pdbLine.length;
-    let elem = pdbLine.substring(lngth - 4).trim();
+    // Columns 77 and 78, rather than the end of the line: a line can carry a
+    // formal charge in columns 79 and 80, and reading backwards from the end
+    // swept that into the element. Biotin's carboxylate oxygen in 1STP gave
+    // "O1-", which the writer then put one column to the left of where the
+    // element belongs, landing the O in the partial-charge field BINANA reads
+    // as a number.
+    let elem = pdbLine.substring(76, 78).trim();
     if (elem === "") {
       elem = this.elementFromAtomName(pdbLine.substring(12, 16).trim());
     }

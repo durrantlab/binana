@@ -13,6 +13,24 @@ import ExampleLigandPDBQT from "../example/ATP.pdbqt";
 // @ts-ignore
 import ExampleOutputPDBQT from "../example/binana_out.pdbqt";
 
+// The parameter defaults come from the Python library rather than being
+// restated here, so that the app and the package cannot drift apart. They were
+// duplicated, and the app went on offering 40 degrees after the hydrogen-bond
+// angle default became 60. javascript/compile.sh generates this file, so
+// rebuilding the JavaScript updates the defaults too.
+//
+// The transpiled binana.interactions.default_params module exports the same
+// constants and would seem the obvious import, but it pulls in the Transcrypt
+// runtime, which assigns its methods onto Array.prototype. Those assignments
+// are enumerable, so every for...in loop over an array in the app, such as the
+// one over a molecule's frames in ProcessFiles.ts, starts yielding method
+// names. The worker is unaffected, having its own global scope.
+import * as BinanaDefaults from "../DefaultParams.generated";
+
+// Parameters the app has no input for, such as hydrogens_optimized, are
+// deliberately absent below: the worker passes on whatever this object holds,
+// so leaving one out lets the library apply its own default.
+
 declare var Vuex;
 declare var jQuery;
 
@@ -66,23 +84,29 @@ export const enum InteractionColoring {
 export const store = new Vuex.Store({
   state: {
     binanaParams: {
-      // Defaults
-      close_contacts_dist1_cutoff: 2.5,
-      close_contacts_dist2_cutoff: 4.0,
-      electrostatic_dist_cutoff: 4.0,
-      active_site_flexibility_dist_cutoff: 4.0,
-      hydrophobic_dist_cutoff: 4.0,
-      metal_coordination_dist_cutoff: 3.5,
-      hydrogen_bond_dist_cutoff: 4.0,
-      hydrogen_halogen_bond_angle_cutoff: 40.0,
-      halogen_bond_dist_cutoff: 5.5,
-      pi_padding_dist: 0.75,
-      pi_pi_interacting_dist_cutoff: 7.5,
-      pi_stacking_angle_tolerance: 30.0,
-      T_stacking_angle_tolerance: 30.0,
-      T_stacking_closest_dist_cutoff: 5.0,
-      cation_pi_dist_cutoff: 6.0,
-      salt_bridge_dist_cutoff: 5.5,
+      // Keys are the command-line names, since the worker passes each one on
+      // as "-key value"; values come from the library.
+      close_contacts_dist1_cutoff: BinanaDefaults.CLOSE_CONTACTS_DIST1_CUTOFF,
+      close_contacts_dist2_cutoff: BinanaDefaults.CLOSE_CONTACTS_DIST2_CUTOFF,
+      electrostatic_dist_cutoff: BinanaDefaults.ELECTROSTATIC_DIST_CUTOFF,
+      active_site_flexibility_dist_cutoff:
+        BinanaDefaults.ACTIVE_SITE_FLEXIBILITY_DIST_CUTOFF,
+      hydrophobic_dist_cutoff: BinanaDefaults.HYDROPHOBIC_DIST_CUTOFF,
+      metal_coordination_dist_cutoff:
+        BinanaDefaults.METAL_COORDINATION_DIST_CUTOFF,
+      hydrogen_bond_dist_cutoff: BinanaDefaults.HYDROGEN_BOND_DIST_CUTOFF,
+      hydrogen_halogen_bond_angle_cutoff:
+        BinanaDefaults.HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
+      halogen_bond_dist_cutoff: BinanaDefaults.HALOGEN_BOND_DIST_CUTOFF,
+      pi_padding_dist: BinanaDefaults.PI_PADDING_DIST,
+      pi_pi_interacting_dist_cutoff:
+        BinanaDefaults.PI_PI_INTERACTING_DIST_CUTOFF,
+      pi_stacking_angle_tolerance: BinanaDefaults.PI_STACKING_ANGLE_TOLERANCE,
+      T_stacking_angle_tolerance: BinanaDefaults.T_STACKING_ANGLE_TOLERANCE,
+      T_stacking_closest_dist_cutoff:
+        BinanaDefaults.T_STACKING_CLOSEST_DIST_CUTOFF,
+      cation_pi_dist_cutoff: BinanaDefaults.CATION_PI_DIST_CUTOFF,
+      salt_bridge_dist_cutoff: BinanaDefaults.SALT_BRIDGE_DIST_CUTOFF,
     },
     validation: {},
     tabIdx: 0,
