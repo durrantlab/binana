@@ -45,6 +45,25 @@ PDBQT. Five things are then verified.
   judges the charge of a non-protein group differently depending on whether
   hydrogens are present, so the two variants of one complex can legitimately
   disagree. 3PTB is the one case that needs this, and its entry says why.
+- **Canonical interactions.** `_canonical.py` names the interactions each
+  complex is documented as having, one row per contact, and
+  `test_canonical_interactions.py` asserts BINANA finds them. This is the only
+  part of the suite whose expectations come from the literature rather than from
+  the library, which is what lets it notice a contact going missing: 4DFR's
+  methotrexate had no hydrogen bond to Asp27 for as long as the suite existed,
+  and nothing failed, because seven other bonds kept `hydrogenBonds` non-empty.
+  Rows name the receptor residue, since atom indices shift whenever an atom is
+  added upstream, and name a ligand atom only where the published claim is about
+  a particular group. Each row lists the variants it must hold in, as
+  `expect_raw` does for whole categories, because the two forms of a complex can
+  legitimately disagree. A row with no variants records a contact that cannot be
+  checked here and says why: 1VRT's Lys101 at 4.05 angstroms, outside the
+  distance cutoff; 1STP's Trp120, whose contacting copy belongs to a symmetry
+  mate absent from the deposited coordinates; 1HSG's second catalytic
+  aspartate, which would need a carboxylate to donate; 1J91's water-mediated
+  pair, the fixtures having no waters; and 1ERE's Glu353, which is a gap in the
+  library rather than in the data. Those are skipped with their reason rather
+  than asserted absent, so that fixing one does not fail the suite.
 - **Protonation.** For the protonated structures, BINANA must report measured
   hydrogen-bond angles. Without explicit hydrogens it infers hydrogen bonds
   from donor and acceptor geometry alone and reports a null angle, so a
