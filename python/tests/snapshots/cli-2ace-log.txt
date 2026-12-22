@@ -119,10 +119,12 @@ Hydrogen bonds:
    -------------------|--------------------|---------------------|-------
          RECEPTOR     |      BACKBONE      |        ALPHA        |   1   
          RECEPTOR     |      BACKBONE      |        OTHER        |   2   
+         RECEPTOR     |      SIDECHAIN     |        OTHER        |   1   
 
 Raw data:
      A:ACH(998):O7(4150) - A:GLY(118):N(899) - A:GLY(118):N(899)
      A:ACH(998):O7(4150) - A:GLY(119):N(903) - A:GLY(119):N(903)
+     A:ACH(998):O7(4150) - A:SER(200):OG(1533) - A:SER(200):OG(1533)
      A:ACH(998):O7(4150) - A:ALA(201):N(1534) - A:ALA(201):N(1534)
 
 Halogen bonds:
@@ -1653,6 +1655,37 @@ JSON Output:
           "chain": "A",
           "resID": 119,
           "resName": "GLY"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 4150,
+          "atomName": "O7",
+          "chain": "A",
+          "resID": 998,
+          "resName": "ACH"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 2.3039
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1533,
+          "atomName": "OG",
+          "chain": "A",
+          "resID": 200,
+          "resName": "SER"
+        },
+        {
+          "atomIndex": 1533,
+          "atomName": "OG",
+          "chain": "A",
+          "resID": 200,
+          "resName": "SER"
         }
       ]
     },

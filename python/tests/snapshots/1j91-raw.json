@@ -855,7 +855,39 @@
       ]
     }
   ],
-  "hydrogenBonds": [],
+  "hydrogenBonds": [
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 5465,
+          "atomName": "N9",
+          "chain": "A",
+          "resID": 338,
+          "resName": "TBS"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.2944172474050704
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 516,
+          "atomName": "NZ",
+          "chain": "A",
+          "resID": 68,
+          "resName": "LYS"
+        },
+        {
+          "atomIndex": 516,
+          "atomName": "NZ",
+          "chain": "A",
+          "resID": 68,
+          "resName": "LYS"
+        }
+      ]
+    }
+  ],
   "hydrophobicContacts": [
     {
       "ligandAtoms": [

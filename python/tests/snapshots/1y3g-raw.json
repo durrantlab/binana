@@ -2076,6 +2076,68 @@
     {
       "ligandAtoms": [
         {
+          "atomIndex": 2465,
+          "atomName": "O",
+          "chain": "E",
+          "resID": 804,
+          "resName": "AMM"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 2.887566449451858
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1581,
+          "atomName": "NH1",
+          "chain": "E",
+          "resID": 203,
+          "resName": "ARG"
+        },
+        {
+          "atomIndex": 1581,
+          "atomName": "NH1",
+          "chain": "E",
+          "resID": 203,
+          "resName": "ARG"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 2465,
+          "atomName": "O",
+          "chain": "E",
+          "resID": 804,
+          "resName": "AMM"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 2.9423993610657306
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1582,
+          "atomName": "NH2",
+          "chain": "E",
+          "resID": 203,
+          "resName": "ARG"
+        },
+        {
+          "atomIndex": 1582,
+          "atomName": "NH2",
+          "chain": "E",
+          "resID": 203,
+          "resName": "ARG"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
           "atomIndex": 2470,
           "atomName": "N",
           "chain": "E",
@@ -2132,6 +2194,37 @@
           "chain": "E",
           "resID": 112,
           "resName": "ASN"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 2478,
+          "atomName": "OXT",
+          "chain": "E",
+          "resID": 805,
+          "resName": "LEU"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.455427035837971
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1795,
+          "atomName": "ND1",
+          "chain": "E",
+          "resID": 231,
+          "resName": "HIS"
+        },
+        {
+          "atomIndex": 1795,
+          "atomName": "ND1",
+          "chain": "E",
+          "resID": 231,
+          "resName": "HIS"
         }
       ]
     }

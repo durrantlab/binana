@@ -2193,6 +2193,37 @@
       ],
       "metrics": {
         "angle": null,
+        "distance": 3.419065515605105
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 888,
+          "atomName": "OD1",
+          "chain": "E",
+          "resID": 112,
+          "resName": "ASN"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 2448,
+          "atomName": "N",
+          "chain": "E",
+          "resID": 317,
+          "resName": "RDF"
+        },
+        {
+          "atomIndex": 2448,
+          "atomName": "N",
+          "chain": "E",
+          "resID": 317,
+          "resName": "RDF"
+        }
+      ],
+      "metrics": {
+        "angle": null,
         "distance": 3.3689468680880066
       },
       "receptorAtoms": [
@@ -2233,6 +2264,68 @@
           "chain": "E",
           "resID": 203,
           "resName": "ARG"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 2451,
+          "atomName": "O",
+          "chain": "E",
+          "resID": 317,
+          "resName": "RDF"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.14266670202234
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1582,
+          "atomName": "NH2",
+          "chain": "E",
+          "resID": 203,
+          "resName": "ARG"
+        },
+        {
+          "atomIndex": 1582,
+          "atomName": "NH2",
+          "chain": "E",
+          "resID": 203,
+          "resName": "ARG"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 2456,
+          "atomName": "N1",
+          "chain": "E",
+          "resID": 317,
+          "resName": "RDF"
+        },
+        {
+          "atomIndex": 2456,
+          "atomName": "N1",
+          "chain": "E",
+          "resID": 317,
+          "resName": "RDF"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.7414469126261856
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 888,
+          "atomName": "OD1",
+          "chain": "E",
+          "resID": 112,
+          "resName": "ASN"
         }
       ]
     },
@@ -2295,6 +2388,37 @@
           "chain": "E",
           "resID": 111,
           "resName": "ASN"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 2470,
+          "atomName": "OXT",
+          "chain": "E",
+          "resID": 317,
+          "resName": "RDF"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.6432700970419423
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1795,
+          "atomName": "ND1",
+          "chain": "E",
+          "resID": 231,
+          "resName": "HIS"
+        },
+        {
+          "atomIndex": 1795,
+          "atomName": "ND1",
+          "chain": "E",
+          "resID": 231,
+          "resName": "HIS"
         }
       ]
     }

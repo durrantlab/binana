@@ -1293,6 +1293,37 @@
           "resName": "ASN"
         }
       ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 3378,
+          "atomName": "O20",
+          "chain": "H",
+          "resID": 229,
+          "resName": "STR"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.8694923439645135
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 2068,
+          "atomName": "NE1",
+          "chain": "H",
+          "resID": 50,
+          "resName": "TRP"
+        },
+        {
+          "atomIndex": 2068,
+          "atomName": "NE1",
+          "chain": "H",
+          "resID": 50,
+          "resName": "TRP"
+        }
+      ]
     }
   ],
   "hydrophobicContacts": [

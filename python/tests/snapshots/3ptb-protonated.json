@@ -4974,6 +4974,37 @@
           "resName": "ASP"
         }
       ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 9,
+          "atomName": "N2",
+          "chain": "A",
+          "resID": 1,
+          "resName": "BEN"
+        }
+      ],
+      "metrics": {
+        "angle": 64.3152628529586,
+        "distance": 3.041720236971178
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 2482,
+          "atomName": "OG",
+          "chain": "A",
+          "resID": 190,
+          "resName": "SER"
+        },
+        {
+          "atomIndex": 2487,
+          "atomName": "HG",
+          "chain": "A",
+          "resID": 190,
+          "resName": "SER"
+        }
+      ]
     }
   ],
   "hydrophobicContacts": [

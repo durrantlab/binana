@@ -1731,6 +1731,37 @@
           "resName": "TYR"
         }
       ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 917,
+          "atomName": "N2",
+          "chain": "A",
+          "resID": 300,
+          "resName": "BTN"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.043874011847403
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 234,
+          "atomName": "OG",
+          "chain": "A",
+          "resID": 45,
+          "resName": "SER"
+        },
+        {
+          "atomIndex": 234,
+          "atomName": "OG",
+          "chain": "A",
+          "resID": 45,
+          "resName": "SER"
+        }
+      ]
     }
   ],
   "hydrophobicContacts": [

@@ -188,22 +188,35 @@ def _score_angle_deviation_from_sp3_sp2(angle, donor_has_sp3_geometry, allowance
     #     return 10000
     # else:
 
-    # Without an allowance the windows are the hand-picked ones this function
-    # has always used, which is what the acceptor-donor-acceptor angles below
-    # still want: those compare two acceptors with each other rather than with
-    # a hydrogen's direction.
+    # The windows are the hand-picked ones this function has always used. An
+    # allowance can only widen them, never narrow them: it is worked out from a
+    # nominal 109 or 120 degrees, while a real donor's hydrogen sits wherever
+    # its own neighbors put it, which for a ring nitrogen is nearer 126. The
+    # hand-picked bounds carry that empirical slack, so the wider of the two
+    # applies on each side. The acceptor-donor-acceptor angles below pass no
+    # allowance at all, since they compare two acceptors with each other rather
+    # than with a hydrogen's direction.
     if donor_has_sp3_geometry is None:
         diff = min(fabs(109 - angle), fabs(120 - angle))
-        min_angle = 89 if allowance is None else 109 - allowance
-        max_angle = 150 if allowance is None else 120 + allowance
+        min_angle = 89
+        max_angle = 150
+        if allowance is not None:
+            min_angle = min(min_angle, 109 - allowance)
+            max_angle = max(max_angle, 120 + allowance)
     elif donor_has_sp3_geometry == True:
         diff = fabs(109 - angle)
-        min_angle = 89 if allowance is None else 109 - allowance
-        max_angle = 129 if allowance is None else 109 + allowance
+        min_angle = 89
+        max_angle = 129
+        if allowance is not None:
+            min_angle = min(min_angle, 109 - allowance)
+            max_angle = max(max_angle, 109 + allowance)
     else:
         diff = fabs(120 - angle)
-        min_angle = 100 if allowance is None else 120 - allowance
-        max_angle = 150 if allowance is None else 120 + allowance
+        min_angle = 100
+        max_angle = 150
+        if allowance is not None:
+            min_angle = min(min_angle, 120 - allowance)
+            max_angle = max(max_angle, 120 + allowance)
 
     return (diff, angle < min_angle or angle > max_angle)
 

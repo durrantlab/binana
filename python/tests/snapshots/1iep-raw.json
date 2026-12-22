@@ -2779,6 +2779,37 @@
     {
       "ligandAtoms": [
         {
+          "atomIndex": 4484,
+          "atomName": "N21",
+          "chain": "A",
+          "resID": 201,
+          "resName": "STI"
+        },
+        {
+          "atomIndex": 4484,
+          "atomName": "N21",
+          "chain": "A",
+          "resID": 201,
+          "resName": "STI"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 2.995905706126277
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 509,
+          "atomName": "OE2",
+          "chain": "A",
+          "resID": 286,
+          "resName": "GLU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
           "atomIndex": 4500,
           "atomName": "O29",
           "chain": "A",

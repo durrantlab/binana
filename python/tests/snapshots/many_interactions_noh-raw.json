@@ -4153,6 +4153,37 @@
     {
       "ligandAtoms": [
         {
+          "atomIndex": 2,
+          "atomName": "N1",
+          "chain": "A",
+          "resID": 1,
+          "resName": "CHT"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.8187145743037676
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 88,
+          "atomName": "NE1",
+          "chain": "A",
+          "resID": 90,
+          "resName": "TRP"
+        },
+        {
+          "atomIndex": 88,
+          "atomName": "NE1",
+          "chain": "A",
+          "resID": 90,
+          "resName": "TRP"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
           "atomIndex": 14,
           "atomName": "N1",
           "chain": "A",

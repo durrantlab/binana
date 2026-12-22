@@ -1472,6 +1472,37 @@
       ],
       "metrics": {
         "angle": null,
+        "distance": 2.3039138438752444
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1533,
+          "atomName": "OG",
+          "chain": "A",
+          "resID": 200,
+          "resName": "SER"
+        },
+        {
+          "atomIndex": 1533,
+          "atomName": "OG",
+          "chain": "A",
+          "resID": 200,
+          "resName": "SER"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 4150,
+          "atomName": "O7",
+          "chain": "A",
+          "resID": 998,
+          "resName": "ACH"
+        }
+      ],
+      "metrics": {
+        "angle": null,
         "distance": 2.861340420152766
       },
       "receptorAtoms": [

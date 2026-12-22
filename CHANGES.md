@@ -58,7 +58,10 @@
      angle cutoff and the donor-acceptor distance, rather than being a
      hand-picked window that left no slack at all and so rejected bonds the
      angle cutoff would have accepted. Imatinib's amide to Glu286 in 1IEP, at
-     3.00 angstroms, is one that went undetected.
+     3.00 angstroms, is one that went undetected. The derived slack widens those
+     windows and never narrows them, since it reckons from a nominal 109 or 120
+     degrees while a real donor's hydrogen sits wherever its own neighbors put
+     it.
    - `max_cutoff` now prunes by residue rather than by atom, so it is less
      likely to interfere with secondary-structure assignment.
    - Two aromatic rings that are nearly parallel but not stacked are now also

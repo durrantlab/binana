@@ -103,8 +103,10 @@ REMARK
 REMARK Hydrogen bonds:
 REMARK     Location of Donor | Sidechain/Backbone | Secondary Structure | Count 
 REMARK    -------------------|--------------------|---------------------|-------
+REMARK          RECEPTOR     |      SIDECHAIN     |         BETA        |   1   
 REMARK 
 REMARK Raw data:
+REMARK      A:TBS(338):N9(5465) - A:LYS(68):NZ(516) - A:LYS(68):NZ(516)
 REMARK 
 REMARK Halogen bonds:
 REMARK     Location of Donor | Sidechain/Backbone | Secondary Structure | Count 
@@ -1018,7 +1020,39 @@ REMARK         }
 REMARK       ]
 REMARK     }
 REMARK   ],
-REMARK   "hydrogenBonds": [],
+REMARK   "hydrogenBonds": [
+REMARK     {
+REMARK       "ligandAtoms": [
+REMARK         {
+REMARK           "atomIndex": 5465,
+REMARK           "atomName": "N9",
+REMARK           "chain": "A",
+REMARK           "resID": 338,
+REMARK           "resName": "TBS"
+REMARK         }
+REMARK       ],
+REMARK       "metrics": {
+REMARK         "angle": null,
+REMARK         "distance": 3.2944
+REMARK       },
+REMARK       "receptorAtoms": [
+REMARK         {
+REMARK           "atomIndex": 516,
+REMARK           "atomName": "NZ",
+REMARK           "chain": "A",
+REMARK           "resID": 68,
+REMARK           "resName": "LYS"
+REMARK         },
+REMARK         {
+REMARK           "atomIndex": 516,
+REMARK           "atomName": "NZ",
+REMARK           "chain": "A",
+REMARK           "resID": 68,
+REMARK           "resName": "LYS"
+REMARK         }
+REMARK       ]
+REMARK     }
+REMARK   ],
 REMARK   "hydrophobicContacts": [
 REMARK     {
 REMARK       "ligandAtoms": [
@@ -2433,6 +2467,9 @@ ATOM     16 CD1  HYD A 174      -8.035   4.858   3.517                       C
 ATOM     17  C7  HYD A 338     -11.775   3.340   2.736                       C
 ATOM     18 CG2  HYD A  53     -15.338   3.190   2.153                       C
 TER
+ATOM      1  N9  HBN A 338     -11.491   1.207   2.812                       N
+ATOM      2  NZ  HBN A  68     -12.164  -2.009   2.572                       N
+ATOM      3  NZ  HBN A  68     -12.164  -2.009   2.572                       N
 TER
 ATOM      1  C3  HAL A 338     -12.055   4.643   2.296                       C
 ATOM      2 BR13 HAL A 338     -12.556   4.912   0.487                      BR

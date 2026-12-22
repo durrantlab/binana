@@ -103,8 +103,10 @@ Active-site flexibility:
 Hydrogen bonds:
     Location of Donor | Sidechain/Backbone | Secondary Structure | Count 
    -------------------|--------------------|---------------------|-------
+         RECEPTOR     |      SIDECHAIN     |         BETA        |   1   
 
 Raw data:
+     A:TBS(338):N9(5465) - A:LYS(68):NZ(516) - A:LYS(68):NZ(516)
 
 Halogen bonds:
     Location of Donor | Sidechain/Backbone | Secondary Structure | Count 
@@ -1018,7 +1020,39 @@ JSON Output:
       ]
     }
   ],
-  "hydrogenBonds": [],
+  "hydrogenBonds": [
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 5465,
+          "atomName": "N9",
+          "chain": "A",
+          "resID": 338,
+          "resName": "TBS"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.2944
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 516,
+          "atomName": "NZ",
+          "chain": "A",
+          "resID": 68,
+          "resName": "LYS"
+        },
+        {
+          "atomIndex": 516,
+          "atomName": "NZ",
+          "chain": "A",
+          "resID": 68,
+          "resName": "LYS"
+        }
+      ]
+    }
+  ],
   "hydrophobicContacts": [
     {
       "ligandAtoms": [
