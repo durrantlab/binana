@@ -221,9 +221,12 @@ CANONICAL: Dict[str, List[CanonicalInteraction]] = {
             "resname": "SER",
             "resid": 88,
             "insertion_code": "",
-            "ligand_atoms": [],
+            "ligand_atoms": ["O11"],
             "variants": _BOTH,
-            "basis": "The valerate region bonded to Ser88.",
+            "basis": "The valerate carboxylate to the Ser88 hydroxyl, 2.69 "
+            "angstroms. Ser88 and Asn49 hold the carboxylate at the mouth of "
+            "the pocket and contribute more than any other residues of the "
+            "first shell.",
         },
         {
             "category": "hydrogenBonds",
@@ -231,11 +234,12 @@ CANONICAL: Dict[str, List[CanonicalInteraction]] = {
             "resname": "THR",
             "resid": 90,
             "insertion_code": "",
-            "ligand_atoms": [],
+            "ligand_atoms": ["S1"],
             "variants": _BOTH,
-            "basis": "The valerate region bonded to Thr90. BINANA credits the "
-            "thiophene sulfur rather than a carboxylate oxygen, so the row "
-            "names the residue only.",
+            "basis": "The Thr90 hydroxyl donating to the sulfur of biotin's "
+            "tetrahydrothiophene ring, an OH to S hydrogen bond worth about a "
+            "twentieth of the binding energy. Neither valerate oxygen is "
+            "within 5 angstroms of this residue, so the row names the sulfur.",
         },
         {
             "category": "hydrophobicContacts",
