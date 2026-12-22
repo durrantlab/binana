@@ -113,6 +113,12 @@
      produces the same output every run. It also formats the compiled library
      with a pinned version of Prettier, the layout the committed library
      already had, so it now requires Node.js.
+   - `docs/compile/compile.sh` now stops at the first error and replaces the
+     built documentation only after a successful build. Previously a failed
+     build still deleted the old documentation and could install output left
+     over from an earlier run. It calls Sphinx directly, so it no longer needs
+     a Makefile or a particular conda environment; `BINANA_DOCS_PYTHON` can
+     name the Python to use.
    - Removed an unused function (`planrity`) from
      `binana/_utils/_math_functions.py`.
    - Added `python/tests/test_pdb_records.py`, which pins how residue numbers,
