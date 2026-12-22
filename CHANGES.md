@@ -75,6 +75,10 @@
      of the carbon-halogen bond, and surveys put the carbon-halogen-acceptor
      angle near 165 degrees. The older parameter keeps its name for
      compatibility and now applies to hydrogen bonds alone.
+   - The protonated forms of aspartate and glutamate, ASH and GLH, are now
+     recognized as hydrogen-bond donors in structures without hydrogens. Only
+     the second carboxyl oxygen of each is, OD2 and OE2, where AMBER and PDB2PQR
+     put the acid hydrogen. ASP and GLU remain acceptors only.
    - A phenol is now recognized as a hydrogen-bond donor in structures without
      hydrogens. A terminal oxygen counts as a donor only if its carbon is sp3,
      which tells an alcohol from a carbonyl but left every phenol an acceptor

@@ -37,6 +37,14 @@ _protein_hydro_bond_donors = [
     [["TYR"], ["OH"]],
     [["TRP"], ["NE1"]],
     [["CYS"], ["SG"]],
+    # The protonated forms of the two acids, which carry an acid hydrogen and
+    # so can donate. Only the second oxygen of each is listed, since that is
+    # where AMBER and PDB2PQR put that hydrogen (HD2 on OD2, HE2 on OE2);
+    # listing both would let one acid hydrogen donate from either oxygen and
+    # so report a bond twice. ASP and GLU are deliberately absent: a
+    # deprotonated carboxylate accepts only.
+    [["ASH"], ["OD2"]],
+    [["GLH"], ["OE2"]],
 ]
 
 # The subset of the donors above whose hydrogen direction is set by a

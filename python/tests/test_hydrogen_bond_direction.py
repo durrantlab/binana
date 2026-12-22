@@ -595,6 +595,8 @@ _PROTEIN_DONORS = [
     ("HIS", "ND1", "N", False),
     ("SER", "N", "N", False),
     ("TYR", "OG", "O", False),
+    ("ASH", "OD2", "O", False),
+    ("GLH", "OE2", "O", False),
 ]
 
 
@@ -614,6 +616,72 @@ def test_protein_donor_rotatability(
     molecule = _single_atom(atom_name, element, resname)
     atom = molecule.all_atoms[list(molecule.all_atoms.keys())[0]]
     assert molecule.donor_direction_is_rotatable(atom) == rotatable
+
+
+def _protonated_acid(resname: str, donor_name: str, other_name: str) -> str:
+    """Builds a protonated acid residue whose donor oxygen faces the ligand.
+
+    Args:
+        resname: ASH or GLH.
+        donor_name: The oxygen carrying the acid hydrogen.
+        other_name: The residue's other carboxyl oxygen.
+
+    Returns:
+        The receptor structure, as PDB text, with no hydrogens.
+    """
+
+    donor = (-2.7, 0.0, 0.0)
+    records = [
+        _atom_record(1, "N", (-5.4, 2.5, 0.0), "N", resname, "R", 25, False),
+        _atom_record(2, "CA", (-4.9, 1.1, 0.0), "C", resname, "R", 25, False),
+        _atom_record(3, "C", (-5.5, 0.4, 1.2), "C", resname, "R", 25, False),
+        _atom_record(4, "O", (-6.7, 0.2, 1.3), "O", resname, "R", 25, False),
+        _atom_record(5, "CB", (-4.4, 2.0, 1.0), "C", resname, "R", 25, False),
+        _atom_record(6, "CG", (-3.6, 1.2, 0.0), "C", resname, "R", 25, False),
+        _atom_record(7, other_name, (-3.3, 2.0, -0.9), "O", resname, "R", 25, False),
+        _atom_record(8, donor_name, donor, "O", resname, "R", 25, False),
+    ]
+    return "\n".join(records) + "\nEND\n"
+
+
+# The protonated and charged forms of each acid, and whether the named oxygen
+# can donate a hydrogen bond when no hydrogens are present to read.
+_ACID_DONORS = [
+    ("ASH", "OD2", "OD1", True),
+    ("ASP", "OD2", "OD1", False),
+    ("GLH", "OE2", "OE1", True),
+    ("GLU", "OE2", "OE1", False),
+]
+
+
+@pytest.mark.parametrize("resname,donor_name,other_name,donates", _ACID_DONORS)
+def test_protonated_acids_donate_without_hydrogens(
+    resname: str, donor_name: str, other_name: str, donates: bool
+) -> None:
+    """Checks that only the protonated form of an acid is read as a donor.
+
+    ASH and GLH are recognized residue names, but neither had an entry among
+    the protein donors, so a receptor prepared with a protonated catalytic acid
+    could not donate at all without hydrogens. Only the second oxygen of each is
+    a donor, since that is where AMBER and PDB2PQR put the acid hydrogen.
+
+    Args:
+        resname: The residue name under test.
+        donor_name: The oxygen carrying the acid hydrogen.
+        other_name: The residue's other carboxyl oxygen.
+        donates: Whether a bond is expected.
+    """
+
+    receptor_text = _protonated_acid(resname, donor_name, other_name)
+    found = _hydrogen_bonds(_ligand(), receptor_text)
+
+    assert (len(found) == 1) == donates, (
+        resname
+        + ": expected "
+        + ("one hydrogen bond" if donates else "none")
+        + ", got "
+        + str(len(found))
+    )
 
 
 def test_ligand_hydroxyl_is_rotatable() -> None:

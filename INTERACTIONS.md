@@ -122,10 +122,12 @@ rather than a no-op.
 When a molecule carries no hydrogens at all, BINANA cannot measure the angle
 for any of its donors, so it infers donors and acceptors from heavy atoms alone
 and reports no angle. Oxygen, nitrogen, and sulfur remain acceptors. Protein
-donors are recognized by residue and atom name. For other residues, an oxygen
-or sulfur bound to a single sp3 carbon is treated as a hydroxyl or thiol donor,
-an isolated oxygen as a water, and a nitrogen as a donor unless it is a
-quaternary amine or an sp2 nitrogen already bound to three heavy atoms. Because
+donors are recognized by residue and atom name, which includes the protonated
+forms of the two acids, ASH and GLH, but not ASP or GLU. For other residues, an
+oxygen or sulfur bound to a single sp3 carbon is treated as a hydroxyl or thiol
+donor, a phenol by its aromatic carbon and bond length, an isolated oxygen as a
+water, and a nitrogen as a donor unless it is a quaternary amine or an sp2
+nitrogen already bound to three heavy atoms. Because
 that inference is liberal, the candidate bonds are then pruned: each donor
 keeps only as many as it can carry hydrogens, favoring the ones whose
 donor-acceptor directions sit nearest the angles its hybridization implies.
