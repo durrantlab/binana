@@ -53,22 +53,23 @@
      candidate bonds than hydrogens keeps a contact of 2.6 angstroms or less
      ahead of a longer one its hydrogen points at.
    - Heavy-atom geometry now accumulates the penalties it charges a candidate
-     bond for sitting too near another of the same donor's bonds. Each pair was
-     overwriting the running score rather than adding to it, so only the last
-     pair counted and a rejection could be erased by a later one. A donor could
-     therefore keep two acceptors no two of its hydrogens could reach, such as
-     both oxygens of one carboxylate. Benzamidine's N2 no longer bonds both
-     oxygens of Asp189 in 3PTB, and the inhibitor amine in 1TLP no longer bonds
-     both Asn112 and Ala113, whose oxygens are 50 degrees apart as seen from
-     it. Where a donor with one hydrogen reaches two equivalent acceptors, the
-     shortest contact now decides: indinavir's hydroxyl in 1HSG is reported to
-     the catalytic aspartate of chain B rather than that of chain A.
-   - A donor now keeps at most one hydrogen bond per hydrogen atom. Nothing
-     previously tied a bond to a particular hydrogen, so a donor could spend
-     one of them on two acceptors and leave another idle, which counted a
-     single contact once for each oxygen of a carboxylate. The bond nearest
-     linear is the one kept. A genuine bidentate arrangement, in which each
-     oxygen takes a hydrogen of its own, is unaffected.
+     bond for sitting too near another of the same donor's bonds. Each pair
+     overwrote the running score instead of adding to it, so only the last pair
+     scored counted, and a rejection could be undone by a pair scored after it.
+     A donor could keep two acceptors that no two of its hydrogens could reach,
+     such as both oxygens of one carboxylate. Benzamidine's N2 no longer bonds
+     both oxygens of Asp189 in 3PTB, and the inhibitor's amine nitrogen in 1TLP
+     no longer bonds both Asn112 OD1 and Ala113 O, which sit 50 degrees apart as
+     measured at that nitrogen. Where a donor with one hydrogen reaches two
+     equivalent acceptors, the shortest contact is kept: indinavir's hydroxyl in
+     1HSG is reported to the catalytic aspartate of chain B rather than chain A.
+   - A donor now keeps at most one hydrogen bond per hydrogen atom. The number
+     of hydrogens already limited how many bonds a donor kept, but nothing tied
+     a bond to a particular hydrogen, so one hydrogen could be credited with
+     bonds to two acceptors, such as both oxygens of one carboxylate. Of the
+     bonds credited to a hydrogen, the one nearest linear is kept. Two
+     acceptors that each take a different hydrogen of the donor, as in a
+     bidentate arrangement, both keep their bonds.
    - Heavy-atom geometry no longer requires an acceptor to sit exactly where a
      hydrogen would. How far it may deviate is derived from the hydrogen-bond
      angle cutoff and the donor-acceptor distance, rather than being a
