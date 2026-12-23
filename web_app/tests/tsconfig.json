@@ -25,6 +25,7 @@
     },
     "include": [
         "./*.ts",
+        "../src/UI/PDBText.ts",
         "../src/UI/FileLoaderSystem/Mols/PDBMol.ts",
         "../src/UI/FileLoaderSystem/Mols/ParentMol.ts"
     ]

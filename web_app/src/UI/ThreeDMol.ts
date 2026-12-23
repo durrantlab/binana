@@ -5,6 +5,11 @@
 import * as BINANAInterface from "../BINANAInterface";
 import { store } from "../Vue/Store";
 import { PROTEIN_RESNAMES } from "./FileLoaderSystem/Mols/ParentMol";
+import { keepOnlyFirstFrame, pdbqtToPDB } from "./PDBText";
+
+// Re-exported from their new home, so that anything importing them from
+// here goes on working.
+export { elementFromAtomName, pdbqtToPDB } from "./PDBText";
 
 declare var $3Dmol;
 declare var jQuery;
@@ -175,7 +180,7 @@ let methodsFunctions = {
 
       let modelContent = origModelContent;
       if (ext === "pdbqt") {
-        modelContent = pdbqtToPDB(origModelContent, this.$store);
+        modelContent = pdbqtToPDB(origModelContent);
         ext = "pdb";
         this.$store.commit("setVar", {
           name: typeStr + "Contents",
@@ -213,18 +218,18 @@ let methodsFunctions = {
         }
 
         let firstFrame = keepOnlyFirstFrame(modelContent);
-        if (firstFrame[0]) {
+        if (firstFrame.changed) {
           // So it changed.
           this.$store.commit("setVar", {
             name: typeStr + "Contents",
-            val: firstFrame[1],
+            val: firstFrame.text,
           });
 
-          if (firstFrame[2] > 1) {
+          if (firstFrame.frameCount > 1) {
             // Had more than one frame...
             this.$store.commit("openModal", {
               title: "Multiple Models!",
-              body: `<p>The selected input file contains ${firstFrame[2].toString()} molecular models. Keeping only the first one.</p>`,
+              body: `<p>The selected input file contains ${firstFrame.frameCount.toString()} molecular models. Keeping only the first one.</p>`,
             });
           }
         }
@@ -661,20 +666,6 @@ export function setup(): void {
   });
 }
 
-/**
- * Given an atom name, returns the name of the element.
- * @param  {string} atomName  The atom name.
- * @returns string  The name of the element.
- */
-export function elementFromAtomName(atomName: string): string {
-  atomName = atomName.trim().replace(/[0-9]/g, "").substr(0, 2).toUpperCase();
-  if (["BR", "CL", "ZN", "MG", "AU", "MN", "FE"].indexOf(atomName) !== -1) {
-    return atomName;
-  } else {
-    return atomName.substring(0, 1);
-  }
-}
-
 /** The fields of a 3Dmol.js atom that residue labels and grouping read. */
 export interface I3DMolAtom {
   index: number;
@@ -692,36 +683,6 @@ export interface I3DMolAtom {
  */
 export function insertionCode(atom: I3DMolAtom): string {
   return atom["icode"] === undefined ? "" : atom["icode"].trim();
-}
-
-/**
- * Converts a pdbqt string to pdb.
- * @param  {string}           pdbqtTxt  The pdbqt text.
- * @param  {any=undefined}    store?    A VueX store object.
- * @returns string  The pdb text.s
- */
-export function pdbqtToPDB(pdbqtTxt: string, store?: any): string {
-  let lines: string[] = pdbqtTxt.split("\n");
-
-  lines = lines.map((l) => l.replace(/^HETATM/g, "ATOM  "));
-  lines = lines.map((l) => (l === "END" ? "ENDMDL" : l));
-  lines = lines.filter((l) => {
-    if (l.substring(0, 4) === "ATOM" || l === "ENDMDL") {
-      return true;
-    }
-    return false;
-  });
-
-  // Get the element names
-  let elements = lines.map((l) => elementFromAtomName(l.substring(11, 17)));
-
-  lines = lines.map((l, i) => {
-    return l.substring(0, 77) + elements[i];
-  });
-
-  pdbqtTxt = lines.join("\n");
-
-  return pdbqtTxt;
 }
 
 /**
@@ -806,24 +767,4 @@ function mol3DToPDB(mol: any): string {
   }
 
   return pdbTxt;
-}
-
-/**
- * Determines (and corrects) if a file has more than one molecular model.
- * @param  {string} pdbTxt  The pdb text contained in the file.
- * @returns *  An array containing [changed (bool), first-frame PDB text,
- *             number of frames detected.]
- */
-function keepOnlyFirstFrame(pdbTxt: string): any {
-  pdbTxt = pdbTxt + "\n";
-  let pdbTxtParts = pdbTxt
-    .replace("\nEND\n", "\nENDMDL\n")
-    .split("\nENDMDL\n")
-    .filter((p) => p !== "" && p !== "\n");
-  let newPDBTxt = pdbTxtParts[0];
-  return [
-    newPDBTxt !== pdbTxt && pdbTxtParts.length > 1,
-    newPDBTxt,
-    pdbTxtParts.length,
-  ];
 }

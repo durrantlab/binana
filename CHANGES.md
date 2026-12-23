@@ -198,6 +198,16 @@
      scientific notation. It had been cut to fit its column, which dropped
      digits: 1.23e14 printed as 1230000000000.
    - Removed a `debugger` statement from the web app's worker.
+   - The web app now counts every model of a file whose models are separated by
+     `END` records, rather than only the first two. The message naming how many
+     models were found had been built from a substitution that replaces one
+     occurrence, so a file of three reported two. Which model is kept was
+     correct either way.
+   - The web app now reads a file with Windows line endings. Its model
+     separators were matched by comparing whole lines, and a trailing carriage
+     return left `ENDMDL` unrecognized, so every model of such a file was merged
+     into one and analyzed superimposed. A record padded with trailing blanks
+     is recognized too.
    - The web app now treats a line that is exactly `END` as a separator between
      frames, as it already treated `MODEL` and `ENDMDL`. A file of concatenated
      PDB blocks, which RDKit's `MolToPDBBlock` writes with no `MODEL` or
