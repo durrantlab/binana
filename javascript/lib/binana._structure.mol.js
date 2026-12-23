@@ -801,6 +801,11 @@ export var Mol = __class__("Mol", [object], {
           "C",
           1.888,
         ]);
+        var distance = self.update_distance(element1, element2, distance, [
+          "B",
+          "C",
+          1.58,
+        ]);
       } else if (__in__("O", elems)) {
         var distance = self.update_distance(element1, element2, distance, [
           "O",
@@ -831,6 +836,11 @@ export var Mol = __class__("Mol", [object], {
           "SI",
           "O",
           1.631,
+        ]);
+        var distance = self.update_distance(element1, element2, distance, [
+          "B",
+          "O",
+          1.36,
         ]);
       } else if (__in__("N", elems)) {
         var distance = self.update_distance(element1, element2, distance, [
@@ -872,6 +882,11 @@ export var Mol = __class__("Mol", [object], {
           "SI",
           "N",
           1.743,
+        ]);
+        var distance = self.update_distance(element1, element2, distance, [
+          "B",
+          "N",
+          1.4,
         ]);
       } else if (__in__("S", elems)) {
         var distance = self.update_distance(element1, element2, distance, [
@@ -1038,6 +1053,8 @@ export var Mol = __class__("Mol", [object], {
           self._is_phenol_oxygen(atom, neighbor)
         ) {
           charaterizations.append(["DONOR", atom]);
+        } else if (self._terminal_oxygen_keeps_its_proton(atom, neighbor)) {
+          charaterizations.append(["DONOR", atom]);
         }
       } else if (atom.element == "O" && num_neighbors == 0) {
         charaterizations.append(["DONOR", atom]);
@@ -1132,6 +1149,44 @@ export var Mol = __class__("Mol", [object], {
         return false;
       }
       if (!self.atom_in_aromatic_ring(neighbor.all_atoms_index)) {
+        return false;
+      }
+      return atom.coordinates.dist_to(neighbor.coordinates) > 1.3;
+    });
+  },
+  get _terminal_oxygen_keeps_its_proton() {
+    return __get__(this, function (self, atom, neighbor) {
+      if (atom.element != "O") {
+        return false;
+      }
+      if (neighbor.element == "SI") {
+        return true;
+      }
+      if (neighbor.element == "B") {
+        return true;
+      }
+      if (neighbor.element == "N") {
+        return self._nitrogen_bound_oxygen_is_hydroxyl(atom, neighbor);
+      }
+      return false;
+    });
+  },
+  get _nitrogen_bound_oxygen_is_hydroxyl() {
+    return __get__(this, function (self, atom, neighbor) {
+      var neighbor_index = int(neighbor.all_atoms_index);
+      for (var other_index of self.connected_heavy_atoms(neighbor_index)) {
+        if (int(other_index) == int(atom.all_atoms_index)) {
+          continue;
+        }
+        var other = self.all_atoms[other_index];
+        if (other.element != "O") {
+          continue;
+        }
+        if (len(self.connected_heavy_atoms(other_index)) == 1) {
+          return false;
+        }
+      }
+      if (self.atom_in_aromatic_ring(neighbor_index)) {
         return false;
       }
       return atom.coordinates.dist_to(neighbor.coordinates) > 1.3;

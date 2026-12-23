@@ -340,12 +340,11 @@ def test_every_case_with_claims_is_covered() -> None:
     Not every case needs a row, but the gap is worth stating rather than
     leaving to be rediscovered. METAL, METAL2, MANY_INTERACTIONS, and
     MANY_INTERACTIONS_NOH are synthetic or assembled cases with no literature
-    to cite, and 1DBB, 1Y3G, and 3EML's neighbors are covered by other tests.
+    to cite, which leaves nothing for a row to be named from. Every deposited
+    complex now carries claims.
     """
 
     expected_without_claims = [
-        "1dbb",
-        "1y3g",
         "many_interactions",
         "many_interactions_noh",
         "metal",

@@ -132,7 +132,13 @@ PDBQT. Five things are then verified.
   ring atom are sp2, and that a hydrogen bond donated by one is scored against
   the sp2 ideal angle rather than discarded. The rings are built by hand, with
   the angle each assertion needs, since the measured angle is what matters
-  rather than any particular ligand.
+  rather than any particular ligand. Six more cases in that module pin which
+  terminal oxygens are read as donors where no hydrogens are present: a
+  silanol, a boronic acid, and a hydroxamic acid's N-hydroxyl donate, while a
+  nitro group, an aromatic N-oxide, and a nitroso group do not. Each is built
+  to isolate the rule that decides it, so the nitro group's bonds are stretched
+  past the length that rejects a nitroso, leaving the second terminal oxygen as
+  the only thing that can reject it.
 - **Hydrogen direction.** `test_hydrogen_bond_direction.py` covers which
   hydrogen-bond donors have to point their hydrogen at the acceptor. A donor
   whose hydrogens the surrounding heavy atoms hold in place, such as an amide or

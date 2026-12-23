@@ -627,3 +627,205 @@ def test_an_amine_nitrogen_still_donates() -> None:
     """
 
     assert "DONOR" in _nitrogen_roles(_nitrile_text(1.47))["N1"]
+
+
+def _oxygen_roles(text: str) -> Dict[str, List[str]]:
+    """Reports what each oxygen of a structure is read as.
+
+    The donor rules for the groups below turn on the oxygen's own neighbor, so
+    reading the roles directly says which rule fired, where a reported bond
+    would also depend on the geometry of whatever acceptor was placed opposite.
+
+    Args:
+        text: The structure, as PDB text.
+
+    Returns:
+        Donor and acceptor roles, by atom name.
+    """
+
+    molecule = _load(text)
+    roles: Dict[str, List[str]] = {}
+    for index in molecule.all_atoms.keys():
+        atom = molecule.all_atoms[index]
+        if atom.element != "O":
+            continue
+        with contextlib.redirect_stdout(io.StringIO()):
+            found = molecule.is_hbond_donor_acceptor(atom, True)
+        roles[atom.atom_name.strip()] = sorted([entry[0] for entry in found])
+    return roles
+
+
+def test_a_silanol_donates_without_hydrogens() -> None:
+    """Asserts a hydroxyl on silicon is read as a donor.
+
+    A terminal oxygen counted as a donor only on carbon, so a silanol was an
+    acceptor and nothing more. Its pKa is near 11, and silicon forms no
+    trigonal silanone, so a terminal oxygen on silicon can only be a hydroxyl.
+    The silanediol in 1Y3G reaches the catalytic Glu143 of thermolysin at 2.76
+    angstroms, which is the interaction it was designed to make, and none of it
+    was reported.
+    """
+
+    text = (
+        "\n".join(
+            [
+                _hetatm(1, "SI1", (0.0, 0.0, 0.0), "SI", "LIG", "L"),
+                _hetatm(2, "O1", (1.63, 0.0, 0.0), "O", "LIG", "L"),
+                _hetatm(3, "C1", (-0.94, 1.63, 0.0), "C", "LIG", "L"),
+                _hetatm(4, "C2", (-0.94, -1.63, 0.0), "C", "LIG", "L"),
+            ]
+        )
+        + "\nEND\n"
+    )
+
+    assert (
+        "DONOR" in _oxygen_roles(text)["O1"]
+    ), "A silanol oxygen was read as an acceptor only"
+
+
+def _boronic_acid_text() -> str:
+    """Builds an arylboronic acid, whose two hydroxyls both carry a proton.
+
+    Returns:
+        The ligand's PDB text.
+    """
+
+    records = [
+        _hetatm(1, "B1", (0.0, 0.0, 0.0), "B", "LIG", "L"),
+        _hetatm(2, "O1", (1.36, 0.0, 0.0), "O", "LIG", "L"),
+        _hetatm(3, "O2", (-0.68, 1.18, 0.0), "O", "LIG", "L"),
+        _hetatm(4, "C1", (-0.79, -1.37, 0.0), "C", "LIG", "L"),
+        _hetatm(5, "C2", (-2.30, -1.40, 0.0), "C", "LIG", "L"),
+    ]
+    return "\n".join(records) + "\nEND\n"
+
+
+def test_a_boronic_acid_hydroxyl_donates_without_hydrogens() -> None:
+    """Asserts both oxygens of a boronic acid are read as donors.
+
+    Boron had no bond lengths at all, so nothing bonded to it and its
+    hydroxyls, left with no neighbors, were read as waters. With the bonds
+    built they are hydroxyls on boron, whose pKa is near 9. Two terminal
+    oxygens on one neighbor mark a carboxylate's delocalized anion, which is
+    why that shape says nothing here: a boronic acid holds both protons.
+    """
+
+    text = _boronic_acid_text()
+    molecule = _load(text)
+    boron = [
+        molecule.all_atoms[index]
+        for index in molecule.all_atoms.keys()
+        if molecule.all_atoms[index].element == "B"
+    ][0]
+
+    assert boron.number_of_neighbors() == 3, (
+        "Boron bonded to "
+        + str(boron.number_of_neighbors())
+        + " atoms rather than its two oxygens and one carbon"
+    )
+
+    roles = _oxygen_roles(text)
+    for name in ["O1", "O2"]:
+        assert "DONOR" in roles[name], "A boronic acid hydroxyl was read as " + str(
+            roles[name]
+        )
+
+
+def _n_hydroxyl_text(nitrogen_oxygen_distance: float) -> str:
+    """Builds a hydroxamic acid, whose nitrogen carries a hydroxyl.
+
+    Args:
+        nitrogen_oxygen_distance: The nitrogen-oxygen bond length, which is
+            what separates an N-hydroxyl from a nitroso group.
+
+    Returns:
+        The ligand's PDB text.
+    """
+
+    records = [
+        _hetatm(1, "N1", (0.0, 0.0, 0.0), "N", "LIG", "L"),
+        _hetatm(2, "O1", (nitrogen_oxygen_distance, 0.0, 0.0), "O", "LIG", "L"),
+        _hetatm(3, "C1", (-0.72, -1.26, 0.0), "C", "LIG", "L"),
+        _hetatm(4, "O2", (-0.12, -2.33, 0.0), "O", "LIG", "L"),
+        _hetatm(5, "C2", (-2.22, -1.26, 0.0), "C", "LIG", "L"),
+    ]
+    return "\n".join(records) + "\nEND\n"
+
+
+def test_a_hydroxamic_acid_oxygen_donates_without_hydrogens() -> None:
+    """Asserts an N-hydroxyl is read as a donor and its carbonyl is not.
+
+    Hydroxamates are the classic zinc binders, and the N-hydroxyl's pKa near 9
+    leaves it protonated. The carbonyl oxygen two bonds away is the control: it
+    hangs off an sp2 carbon and still accepts only.
+    """
+
+    roles = _oxygen_roles(_n_hydroxyl_text(1.40))
+
+    assert "DONOR" in roles["O1"], "An N-hydroxyl oxygen was read as " + str(
+        roles["O1"]
+    )
+    assert roles["O2"] == [
+        "ACCEPTOR"
+    ], "The hydroxamic acid's carbonyl oxygen was read as " + str(roles["O2"])
+
+
+def test_a_nitroso_oxygen_does_not_donate() -> None:
+    """Asserts a double-bonded oxygen on nitrogen is still acceptor only.
+
+    A nitroso group has the shape of an N-hydroxyl and no hydrogen. Its 1.21
+    angstrom bond separates it from the 1.40 of a real one, the same kind of
+    test the phenol and nitrile rules use.
+    """
+
+    assert _oxygen_roles(_n_hydroxyl_text(1.21))["O1"] == [
+        "ACCEPTOR"
+    ], "A nitroso oxygen was read as a donor"
+
+
+def test_a_nitro_oxygen_does_not_donate() -> None:
+    """Asserts neither oxygen of a nitro group is read as a donor.
+
+    A nitro group is the delocalized anion this rule exists to exclude, and
+    what excludes it is the second terminal oxygen on the same nitrogen. The
+    bonds here are stretched to 1.35 angstroms, past the length that rejects a
+    nitroso group, so that the sibling oxygen is what has to do the work.
+    """
+
+    text = (
+        "\n".join(
+            [
+                _hetatm(1, "N1", (0.0, 0.0, 0.0), "N", "LIG", "L"),
+                _hetatm(2, "O1", (1.35, 0.0, 0.0), "O", "LIG", "L"),
+                _hetatm(3, "O2", (-0.68, 1.17, 0.0), "O", "LIG", "L"),
+                _hetatm(4, "C1", (-0.73, -1.26, 0.0), "C", "LIG", "L"),
+                _hetatm(5, "C2", (-2.24, -1.26, 0.0), "C", "LIG", "L"),
+            ]
+        )
+        + "\nEND\n"
+    )
+
+    roles = _oxygen_roles(text)
+    for name in ["O1", "O2"]:
+        assert roles[name] == ["ACCEPTOR"], "A nitro oxygen was read as " + str(
+            roles[name]
+        )
+
+
+def test_an_aromatic_n_oxide_oxygen_does_not_donate() -> None:
+    """Asserts the oxygen of an aromatic N-oxide is acceptor only.
+
+    A pyridine N-oxide puts a lone terminal oxygen on a nitrogen at a bond
+    length a hydroxyl would pass, and it carries no hydrogen. Ring membership
+    is what rejects it, as it does for the pyridine nitrogen itself.
+    """
+
+    text = _planar_ring_text(
+        [("N1", "N"), ("C2", "C"), ("C3", "C"), ("C4", "C"), ("C5", "C"), ("C6", "C")],
+        _SIX_RING_RADIUS,
+        [("O1", "O", 1.35, 0.0)],
+    )
+
+    assert _oxygen_roles(text)["O1"] == [
+        "ACCEPTOR"
+    ], "An aromatic N-oxide oxygen was read as a donor"

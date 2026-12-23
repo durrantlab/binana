@@ -63,6 +63,22 @@
      measured at that nitrogen. Where a donor with one hydrogen reaches two
      equivalent acceptors, the shortest contact is kept: indinavir's hydroxyl in
      1HSG is reported to the catalytic aspartate of chain B rather than chain A.
+   - A terminal oxygen is now recognized as a hydrogen-bond donor in
+     structures without hydrogens when its single heavy neighbor is silicon or
+     boron, or a nitrogen carrying a hydroxyl. Previously only carbon
+     qualified, as an alcohol or a phenol, so a silanol, a boronic acid and a
+     hydroxamic acid were acceptors and nothing more. What decides the question
+     is whether the neighbor can spread a negative charge over equivalent
+     oxygens, which would make the group an anion at physiological pH;
+     phosphates, phosphonates, sulfonates and sulfates still do, and still
+     accept only. The silanediol in 1Y3G now donates to the catalytic Glu143 of
+     thermolysin at 2.76 angstroms. A nitro group, an aromatic N-oxide and a
+     nitroso group are excluded by, respectively, the second terminal oxygen on
+     the nitrogen, ring membership, and a nitrogen-oxygen bond near 1.21
+     angstroms against a hydroxyl's 1.40.
+   - Boron now has bond lengths, so atoms bond to it. It had none, which left
+     every boron unbonded and a boronic acid's hydroxyls looking like isolated
+     water molecules.
    - A donor now keeps at most one hydrogen bond per hydrogen atom. The number
      of hydrogens already limited how many bonds a donor kept, but nothing tied
      a bond to a particular hydrogen, so one hydrogen could be credited with

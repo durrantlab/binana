@@ -2081,6 +2081,37 @@
           "chain": "E",
           "resID": 804,
           "resName": "AMM"
+        },
+        {
+          "atomIndex": 2460,
+          "atomName": "O1",
+          "chain": "E",
+          "resID": 804,
+          "resName": "AMM"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 3.0761809114549807
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1293,
+          "atomName": "OE2",
+          "chain": "E",
+          "resID": 166,
+          "resName": "GLU"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 2460,
+          "atomName": "O1",
+          "chain": "E",
+          "resID": 804,
+          "resName": "AMM"
         }
       ],
       "metrics": {
@@ -2101,6 +2132,37 @@
           "chain": "E",
           "resID": 231,
           "resName": "HIS"
+        }
+      ]
+    },
+    {
+      "ligandAtoms": [
+        {
+          "atomIndex": 2461,
+          "atomName": "O2",
+          "chain": "E",
+          "resID": 804,
+          "resName": "AMM"
+        },
+        {
+          "atomIndex": 2461,
+          "atomName": "O2",
+          "chain": "E",
+          "resID": 804,
+          "resName": "AMM"
+        }
+      ],
+      "metrics": {
+        "angle": null,
+        "distance": 2.763349778801084
+      },
+      "receptorAtoms": [
+        {
+          "atomIndex": 1118,
+          "atomName": "OE1",
+          "chain": "E",
+          "resID": 143,
+          "resName": "GLU"
         }
       ]
     },

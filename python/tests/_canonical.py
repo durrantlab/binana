@@ -797,4 +797,124 @@ CANONICAL: Dict[str, List[CanonicalInteraction]] = {
             "waters, so no water-mediated interaction can be asserted here.",
         },
     ],
+    "1y3g": [
+        {
+            "category": "metalCoordinations",
+            "chain": "E",
+            "resname": "ZN",
+            "resid": 321,
+            "insertion_code": "",
+            "ligand_atoms": ["O1"],
+            "variants": _RAW_ONLY,
+            "basis": "One silanol oxygen within bonding distance of the "
+            "catalytic zinc, at 1.93 angstroms, which is the claim the "
+            "structure was solved to make: a silanediol stands in for the "
+            "hydrated carbonyl of the tetrahedral transition state. The second "
+            "oxygen stays 3.28 angstroms away, as the published comparison "
+            "with the phosphonamidate inhibitor describes.",
+        },
+        {
+            "category": "hydrogenBonds",
+            "chain": "E",
+            "resname": "GLU",
+            "resid": 143,
+            "insertion_code": "",
+            "ligand_atoms": ["O2"],
+            "variants": _RAW_ONLY,
+            "basis": "The other silanol oxygen donating to the catalytic "
+            "glutamate at 2.76 angstroms, the proton transfer a "
+            "transition-state analogue exists to imitate. It went unreported "
+            "until a terminal oxygen on silicon was recognized as a hydroxyl; "
+            "the donor rule required its neighbor to be a carbon.",
+        },
+        {
+            "category": "hydrogenBonds",
+            "chain": "E",
+            "resname": "HIS",
+            "resid": 231,
+            "insertion_code": "",
+            "ligand_atoms": ["O1"],
+            "variants": _RAW_ONLY,
+            "basis": "The zinc-bound oxygen to His231 at 2.55 angstroms, part "
+            "of the oxyanion network that thermolysin holds a tetrahedral "
+            "intermediate with, alongside Glu143 and Tyr157.",
+        },
+        {
+            "category": "hydrogenBonds",
+            "chain": "E",
+            "resname": "ARG",
+            "resid": 203,
+            "insertion_code": "",
+            "ligand_atoms": [],
+            "variants": _RAW_ONLY,
+            "basis": "The inhibitor carbonyl bound by both guanidinium "
+            "nitrogens of Arg203, at 2.89 and 2.94 angstroms, which thermolysin "
+            "inhibitor complexes show in common.",
+        },
+        {
+            "category": "hydrogenBonds",
+            "chain": "E",
+            "resname": "ASN",
+            "resid": 112,
+            "insertion_code": "",
+            "ligand_atoms": [],
+            "variants": _RAW_ONLY,
+            "basis": "The C-terminal leucine's backbone amide and carbonyl to "
+            "Asn112, at 3.29 and 2.85 angstroms, the other pair common to "
+            "thermolysin inhibitor complexes. The leucine occupies the S1' "
+            "subsite, which is why the inhibitor is deposited as three linked "
+            "residues.",
+        },
+    ],
+    "1dbb": [
+        {
+            "category": "hydrogenBonds",
+            "chain": "L",
+            "resname": "HIS",
+            "resid": 27,
+            "insertion_code": "D",
+            "ligand_atoms": ["O3"],
+            "variants": _RAW_ONLY,
+            "basis": "Progesterone's C3 keto oxygen to His L27d at 3.11 "
+            "angstroms, one of the two hydrogen bonds that orient the steroid "
+            "in an otherwise hydrophobic pocket. The residue exists only "
+            "through an insertion code, so this row also pins that codes reach "
+            "the output on deposited data.",
+        },
+        {
+            "category": "hydrogenBonds",
+            "chain": "H",
+            "resname": "ASN",
+            "resid": 35,
+            "insertion_code": "",
+            "ligand_atoms": ["O20"],
+            "variants": _RAW_ONLY,
+            "basis": "The C20 keto oxygen to Asn H35 at 3.17 angstroms. Asn "
+            "H35 is the hallmark residue of the antibody family and hydrogen "
+            "bonds to the C17 or C20 keto group in every DB3 steroid complex.",
+        },
+        {
+            "category": "hydrophobicContacts",
+            "chain": "H",
+            "resname": "TRP",
+            "resid": 50,
+            "insertion_code": "",
+            "ligand_atoms": [],
+            "variants": _RAW_ONLY,
+            "basis": "Trp H50, one face of the tryptophan sandwich that holds "
+            "the B, C and D rings; the steroid's two methyl groups face it.",
+        },
+        {
+            "category": "hydrophobicContacts",
+            "chain": "H",
+            "resname": "TRP",
+            "resid": 100,
+            "insertion_code": "",
+            "ligand_atoms": [],
+            "variants": _RAW_ONLY,
+            "basis": "Trp H100, the other face. Its indole occupies the pocket "
+            "in the unliganded antibody and swings aside to admit the steroid, "
+            "which is what the open and closed forms of this site are.",
+        },
+    ],
 }

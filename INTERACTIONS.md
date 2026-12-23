@@ -130,7 +130,14 @@ water, and a nitrogen as a donor unless it is a quaternary amine, an sp2
 nitrogen already bound to three heavy atoms, a pyridine-type nitrogen with two
 neighbors in a six-membered aromatic ring, or a nitrile, recognized by its short
 bond to carbon. A ring nitrogen next to a carbonyl carbon, as in uracil, is a
-donor despite the pyridine rule. Because
+donor despite the pyridine rule. A terminal oxygen also donates when its
+neighbor is silicon or boron, as in a silanol or a boronic acid, or a nitrogen
+carrying a hydroxyl, as in a hydroxamic acid; what these have in common is a
+neighbor that cannot spread a negative charge over equivalent oxygens and so
+leaves the proton in place. Phosphates, phosphonates, sulfonates and sulfates
+can, and accept only. A nitro group, an aromatic N-oxide and a nitroso group
+are not hydroxyls, and are told apart by the second terminal oxygen on the
+nitrogen, by ring membership, and by the nitrogen-oxygen bond length. Because
 that inference is liberal, the candidate bonds are then pruned: each donor
 keeps only as many as it can carry hydrogens, favoring the ones whose
 donor-acceptor directions sit nearest the angles its hybridization implies.

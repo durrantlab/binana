@@ -634,6 +634,14 @@ class Mol:
             distance = self.update_distance(
                 element1, element2, distance, ["SI", "C", 1.888]
             )
+
+            # Boron, which had no entry at all, so nothing bonded to it: a
+            # boronic acid's hydroxyls came out as isolated oxygens and were
+            # read as waters. Representative lengths, as above: trimethylborane
+            # for B-C, a boronic acid for B-O, an aminoborane for B-N.
+            distance = self.update_distance(
+                element1, element2, distance, ["B", "C", 1.58]
+            )
         elif "O" in elems:
             distance = self.update_distance(
                 element1, element2, distance, ["O", "O", 1.469]
@@ -655,6 +663,9 @@ class Mol:
 
             distance = self.update_distance(
                 element1, element2, distance, ["SI", "O", 1.631]
+            )
+            distance = self.update_distance(
+                element1, element2, distance, ["B", "O", 1.36]
             )
         elif "N" in elems:
             distance = self.update_distance(
@@ -680,6 +691,9 @@ class Mol:
             )
             distance = self.update_distance(
                 element1, element2, distance, ["SI", "N", 1.743]
+            )
+            distance = self.update_distance(
+                element1, element2, distance, ["B", "N", 1.40]
             )
         elif "S" in elems:
             distance = self.update_distance(
@@ -836,8 +850,13 @@ class Mol:
             elif neighbor.element == "C" and self._is_phenol_oxygen(atom, neighbor):
                 charaterizations.append(["DONOR", atom])
 
+            elif self._terminal_oxygen_keeps_its_proton(atom, neighbor):
+                charaterizations.append(["DONOR", atom])
+
             # Note that phosphates, sulfonates, etc., always considered
-            # deprotonated (not donors).
+            # deprotonated (not donors). See
+            # _terminal_oxygen_keeps_its_proton for why those stay out while
+            # silanols, boronic acids and hydroxamic acids do not.
 
         elif atom.element == "O" and num_neighbors == 0:
             # Water
@@ -975,6 +994,97 @@ class Mol:
         # A phenol's carbon-oxygen bond runs near 1.36 angstroms and a
         # carbonyl's near 1.23, so the midpoint separates them with room for
         # coordinate error on either side.
+        return atom.coordinates.dist_to(neighbor.coordinates) > 1.3
+
+    def _terminal_oxygen_keeps_its_proton(self, atom, neighbor):
+        """Reports whether a terminal oxygen on a non-carbon holds a hydrogen.
+
+        A terminal oxygen was a donor only on carbon, as an alcohol or a
+        phenol, so every other hydroxyl was an acceptor and nothing more. What
+        decides the question is not the element but whether the neighbor can
+        spread a negative charge over equivalent oxygens, which makes the group
+        an anion at physiological pH. Silicon and boron cannot, so their
+        hydroxyls keep their protons: a silanol's pKa is near 11 and a boronic
+        acid's near 9. 1Y3G's silanediol donates to the catalytic Glu143 at
+        2.76 angstroms, the interaction the inhibitor was designed to make, and
+        none of it was reported.
+
+        Phosphates, phosphonates, sulfonates, sulfates and their arsenic and
+        selenium analogues stay out. Sulfonate and sulfate are anions well
+        below pH 7, and while a phosphonate's second pKa does sit near 7.5, its
+        oxygens are equivalent by resonance and nothing in the heavy atoms says
+        which of them holds the proton. That is the same line the azole
+        tautomers are left on: this reads covalent structure, not protonation
+        states.
+
+        Args:
+            atom (binana._structure.atom.Atom): The terminal oxygen.
+            neighbor (binana._structure.atom.Atom): Its only heavy neighbor,
+                already known not to be a carbon that donates.
+
+        Returns:
+            boolean: True if the oxygen carries a hydrogen.
+        """
+
+        if atom.element != "O":
+            # The sulfur analogues of these groups are rare, and the bond
+            # lengths this test turns on were not chosen with them in mind.
+            return False
+
+        if neighbor.element == "SI":
+            # Silicon forms no trigonal silanone, so a terminal oxygen on it is
+            # a silanol and cannot be anything else. No bond-length test is
+            # needed, unlike the phenol case.
+            return True
+
+        if neighbor.element == "B":
+            # A boronic acid carries two terminal oxygens and both hold a
+            # proton, so the shape that marks a carboxylate means nothing here.
+            return True
+
+        if neighbor.element == "N":
+            return self._nitrogen_bound_oxygen_is_hydroxyl(atom, neighbor)
+
+        return False
+
+    def _nitrogen_bound_oxygen_is_hydroxyl(self, atom, neighbor):
+        """Reports whether a terminal oxygen on a nitrogen is an N-hydroxyl.
+
+        A hydroxamic acid's N-hydroxyl has a pKa near 9, and hydroxamates are
+        the classic zinc binders, so this shape is worth recognizing; oximes
+        and hydroxylamines are the same arrangement. Three other groups put a
+        terminal oxygen on a nitrogen and none of them donates, and all three
+        are settled by the covalent structure. A nitro group's nitrogen bears a
+        second terminal oxygen, which is the delocalized anion this rule is
+        meant to exclude. An N-oxide's nitrogen sits in an aromatic ring. And a
+        nitroso group's double bond runs near 1.21 angstroms against the single
+        bond's 1.40, so the midpoint separates them with room for coordinate
+        error either way.
+
+        Args:
+            atom (binana._structure.atom.Atom): The terminal oxygen.
+            neighbor (binana._structure.atom.Atom): Its only heavy neighbor,
+                already known to be a nitrogen.
+
+        Returns:
+            boolean: True if the oxygen carries a hydroxyl hydrogen.
+        """
+
+        neighbor_index = int(neighbor.all_atoms_index)
+
+        for other_index in self.connected_heavy_atoms(neighbor_index):
+            if int(other_index) == int(atom.all_atoms_index):
+                continue
+            other = self.all_atoms[other_index]
+            if other.element != "O":
+                continue
+            if len(self.connected_heavy_atoms(other_index)) == 1:
+                # A second terminal oxygen on the same nitrogen: a nitro group.
+                return False
+
+        if self.atom_in_aromatic_ring(neighbor_index):
+            return False
+
         return atom.coordinates.dist_to(neighbor.coordinates) > 1.3
 
     def _nitrogen_cannot_donate(self, atom_index, atom):
