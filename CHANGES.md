@@ -182,6 +182,21 @@
      scientific notation. It had been cut to fit its column, which dropped
      digits: 1.23e14 printed as 1230000000000.
    - Removed a `debugger` statement from the web app's worker.
+   - The web app now treats a line that is exactly `END` as a separator between
+     frames, as it already treated `MODEL` and `ENDMDL`. A file of concatenated
+     PDB blocks, which RDKit's `MolToPDBBlock` writes with no `MODEL` or
+     `ENDMDL` records, loaded as one frame holding every block's atoms, and
+     BINANA analyzed them superimposed. Such a file now loads as several frames,
+     so the app keeps the first and reports how many it found, as it does for a
+     file using `MODEL` and `ENDMDL`. `ENDROOT` and `ENDBRANCH`, which appear
+     throughout a PDBQT torsion tree, are unaffected.
+   - The web app reads an atom's element from columns 77 and 78 rather than
+     from the last characters of the line. A line carrying a formal charge in
+     columns 79 and 80 gave an element such as `O1-`, which the writer then
+     placed one column to the left of the element field, putting the letter in
+     the partial-charge columns, where BINANA read it as a number and failed.
+     Biotin's carboxylate oxygen in 1STP is such a line, and no structure whose
+     file carries a formal charge could be analyzed.
 
 5. Testing and development.
    - Replaced the `-test` harness with a pytest suite in `python/tests`,

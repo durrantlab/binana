@@ -60,8 +60,15 @@ export class PDBMol extends ParentMol {
     // If true, remove alternate locations.
     let removeAltLocs = params.removeAltLocs;
 
-    // Get the frames
-    let frames = fileContents.split(/^(MODEL\s+?\d+?\s+?|^ENDMDL\s+?)/gm);
+    // Get the frames. A line that is exactly END separates frames too: a file
+    // of concatenated PDB blocks, as RDKit's MolToPDBBlock writes them, has no
+    // MODEL or ENDMDL records at all, and without this every block's atoms
+    // land in one frame and are analyzed superimposed. The anchors matter,
+    // since PDBQT torsion trees are full of ENDROOT and ENDBRANCH lines, which
+    // separate nothing.
+    let frames = fileContents.split(
+      /^(MODEL\s+?\d+?\s+?|^ENDMDL\s*?$|^END\s*?$)/gm,
+    );
 
     for (let frame of frames) {
       // Key only key atoms
