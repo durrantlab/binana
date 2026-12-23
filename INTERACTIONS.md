@@ -186,8 +186,8 @@ receptor. First, charged functional groups are identified and labeled with a
 representative point to denote their location. For non-protein residues, BINANA
 searches for common functional groups or atoms that are known to be charged.
 Atoms containing the following names are assumed to be metal cations: MG, MN,
-RH, ZN, FE, BI, AS, AG. The identifying coordinate is centered on the metal
-cation itself. These cations take part in cation-pi interactions but not in
+RH, ZN, FE, BI, AS, AG, CA, CU, NI, CO. The identifying coordinate is centered
+on the metal cation itself. These cations take part in cation-pi interactions but not in
 salt bridges: a lone ion near a charged group is making a coordination bond,
 which BINANA reports under metal coordinations, measured from the ion to the
 coordinating atom rather than to the center of a group. Sp3-hybridized amines (which could pick up a hydrogen atom) and

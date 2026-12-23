@@ -281,6 +281,10 @@ export var charged_metal_elements = [
   "BI",
   "AS",
   "AG",
+  "CA",
+  "CU",
+  "NI",
+  "CO",
 ];
 
 //# sourceMappingURL=binana._structure.consts.map

@@ -254,3 +254,88 @@ def test_protonation_does_not_change_the_amidinium_partner(
         + " with them; adding hydrogens should not change whether this salt "
         + "bridge is detected"
     )
+
+
+def _benzene_over_a_metal(element: str) -> str:
+    """Builds a benzene ring with a lone ion above its center.
+
+    Hand-built because no fixture holds one of the newly charged ions anywhere
+    near its ligand: the calciums in 1TLP and 1Y3G are structural, the nearest
+    sitting 9 angstroms from the ligand.
+
+    Args:
+        element: The ion's element symbol, in the element column.
+
+    Returns:
+        The receptor's PDB text, holding the ion alone.
+    """
+
+    return (
+        "HETATM    1  "
+        + element.ljust(3)
+        + " "
+        + element.rjust(3)
+        + " A 401       0.000   0.000   3.500"
+        + "  1.00  0.00          "
+        + element.rjust(2)
+        + "\nEND\n"
+    )
+
+
+def _benzene_ligand() -> str:
+    """Builds a planar benzene ring in the z = 0 plane, centered on the origin.
+
+    Returns:
+        The ligand's PDB text.
+    """
+
+    import math
+
+    records = []
+    for index in range(6):
+        angle = math.radians(60.0 * index)
+        records.append(
+            "HETATM"
+            + "%5d" % (index + 1)
+            + "  C"
+            + str(index + 1)
+            + "  LIG L 301    "
+            + "%8.3f%8.3f%8.3f" % (1.39 * math.cos(angle), 1.39 * math.sin(angle), 0.0)
+            + "  1.00  0.00           C"
+        )
+    return "\n".join(records) + "\nEND\n"
+
+
+@pytest.mark.parametrize("element", ["ZN", "CA", "CU", "NI", "CO"])
+def test_a_metal_ion_over_a_ring_is_a_cation_pi_interaction(element: str) -> None:
+    """Asserts each charged metal takes part in cation-pi interactions.
+
+    Metal-coordination detection recognizes 76 elements while only these carry
+    a charge, so an ion outside the shorter list could coordinate but never sit
+    over a ring as a cation. Calcium, copper, nickel and cobalt were added to
+    close the part of that gap a deposited structure is likely to contain.
+
+    Args:
+        element: The ion's element symbol.
+    """
+
+    import contextlib
+    import io
+
+    import binana
+
+    with contextlib.redirect_stdout(io.StringIO()):
+        ligand, receptor = binana.load_ligand_receptor.from_texts(
+            _benzene_ligand(), _benzene_over_a_metal(element)
+        )
+        interactions = binana.interactions.get_all_interactions(ligand, receptor)
+        data = binana.output.dictionary.collect_all(interactions)
+
+    found = data["cationPiInteractions"]
+    assert isinstance(found, list)
+    assert len(found) == 1, (
+        element
+        + " over a benzene ring gave "
+        + str(len(found))
+        + " cation-pi interactions rather than one"
+    )

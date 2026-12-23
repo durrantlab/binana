@@ -204,6 +204,13 @@
      files carry hydrogen atoms, since the library treats the option as a
      mistake when neither molecule has any; it is also cleared before a run
      that would otherwise send it for a structure without them.
+   - Calcium, copper, nickel and cobalt now carry a positive charge, so they
+     take part in cation-pi interactions. Metal-coordination detection
+     recognizes 76 elements while only eight carried a charge, so those four
+     could make a coordination bond but never sit over a ring as a cation. No
+     fixture changes, the calciums in 1TLP and 1Y3G being structural ions 9 or
+     more angstroms from the ligand. As before, a lone metal ion near a charged
+     group is reported as a coordination bond rather than a salt bridge.
    - `hydrogen_halogen_bond_angle_cutoff` is now `hydrogen_bond_angle_cutoff`,
      and the constant `HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF` is now
      `HYDROGEN_BOND_ANGLE_CUTOFF`. It stopped applying to halogen bonds when

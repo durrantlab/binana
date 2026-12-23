@@ -182,15 +182,17 @@ two_leter_atom_names = [
 # excludes them: a lone metal ion close to a charged group is a coordination
 # bond, which binana.interactions.get_metal_coordinations already reports with
 # the better geometry, so counting it again as a salt bridge says nothing new.
-# This list is much shorter than the one metal-coordination detection uses (see
-# binana/interactions/_metal_coordination.py), so calcium, copper, nickel and
-# cobalt get coordination bonds but never a positive charge, and so take no
-# part in cation-pi interactions either. The list is left as it is because it is
-# what INTERACTIONS.md publishes and widening it would change results for every
-# structure containing one of those ions. Arsenic is in it although it is not a
-# metal and is usually covalently bound, which is the same decision seen from
-# the other side. Whether to reconcile the two lists is a question for the
-# maintainer rather than a defect to be fixed quietly.
+# Still shorter than the list metal-coordination detection uses (see
+# binana/interactions/_metal_coordination.py), which holds 76 elements. The ions
+# a structure is actually likely to carry near a ligand are here: calcium,
+# copper, nickel and cobalt were added because an ion that can make a
+# coordination bond should also be able to make a cation-pi interaction, and
+# those four are common enough in metalloenzymes for the gap to matter. The rest
+# of that longer list is left out deliberately, most of it being elements no
+# deposited structure puts in a binding site. Arsenic is here although it is not
+# a metal and is usually covalently bound, which is the same kind of
+# inconsistency seen from the other side; it is kept because removing it would
+# change results for structures that have it.
 charged_metal_elements = [
     "MG",
     "MN",
@@ -200,4 +202,8 @@ charged_metal_elements = [
     "BI",
     "AS",
     "AG",
+    "CA",
+    "CU",
+    "NI",
+    "CO",
 ]
