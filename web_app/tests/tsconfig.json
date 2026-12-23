@@ -1,0 +1,31 @@
+{
+    // A build of its own, rather than the app's: the app targets es5 modules
+    // for webpack, while Node needs commonjs it can require directly. Only the
+    // modules under test are compiled, so a test run does not depend on the
+    // browser-only code (3Dmol, Vue, localforage) the rest of the app imports.
+    "compilerOptions": {
+        "outDir": "../.test-build/",
+        // Without this the layout of the output depends on which files happen
+        // to be included, and newer tsc refuses to guess it.
+        "rootDir": "../",
+        // Off explicitly: the app's own build leaves it off, and newer tsc
+        // turns it on by default, which the existing sources do not satisfy.
+        "strict": false,
+        // Declaration files are not checked, and none is loaded unless a
+        // source asks for it. TypeScript 3.9's own lib.dom.d.ts does not
+        // typecheck against the WebGL declarations that 3Dmol brings in, which
+        // has nothing to do with the modules under test; the app's build never
+        // notices because webpack's loader does not check them either.
+        "skipLibCheck": true,
+        "types": [],
+        "module": "commonjs",
+        "target": "es2017",
+        "noImplicitAny": false,
+        "sourceMap": true
+    },
+    "include": [
+        "./*.ts",
+        "../src/UI/FileLoaderSystem/Mols/PDBMol.ts",
+        "../src/UI/FileLoaderSystem/Mols/ParentMol.ts"
+    ]
+}

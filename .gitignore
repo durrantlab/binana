@@ -40,3 +40,4 @@ ligand_receptor_output.csv
 ligand_receptor_output.json
 test.pdb
 web_app.tmp
+.test-build
