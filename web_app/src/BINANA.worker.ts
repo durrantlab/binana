@@ -30,7 +30,12 @@ self.onmessage = function (e) {
     const binanaParamName = binanaParamNames[i];
     const paramVal = binanaParams[binanaParamName];
     params.push("-" + binanaParamName);
-    params.push(paramVal);
+    // A boolean goes as a word. Every value is read as a number where it looks
+    // like one, and a boolean does: float(True) is 1.0, which the library then
+    // rejects for naming neither true nor false.
+    params.push(
+      typeof paramVal === "boolean" ? (paramVal ? "true" : "false") : paramVal,
+    );
   }
 
   binana["run"](params);

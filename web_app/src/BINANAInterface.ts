@@ -153,6 +153,23 @@ export function setup(view: any, recep: any, lig: any) {
 export function start(pdbtxt: string, ligtxt: string): void {
   let binanaParams = Store.store.state["binanaParams"];
 
+  // The library raises when hydrogens_optimized is set and neither molecule
+  // has hydrogen atoms, and an exception in the worker never answers, leaving
+  // the app waiting. The option can be checked while a protonated file is
+  // loaded and then outlived it, so it is cleared here rather than only
+  // disabled in the form.
+  if (
+    binanaParams["hydrogens_optimized"] === true &&
+    !(
+      Store.store.state["receptorHasHydrogens"] === true &&
+      Store.store.state["ligandHasHydrogens"] === true
+    )
+  ) {
+    binanaParams = Object.assign({}, binanaParams, {
+      hydrogens_optimized: false,
+    });
+  }
+
   jQuery("body").addClass("waiting");
 
   Store.store.commit("setVar", {

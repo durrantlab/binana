@@ -27,9 +27,10 @@ import ExampleOutputPDBQT from "../example/binana_out.pdbqt";
 // names. The worker is unaffected, having its own global scope.
 import * as BinanaDefaults from "../DefaultParams.generated";
 
-// Parameters the app has no input for, such as hydrogens_optimized, are
-// deliberately absent below: the worker passes on whatever this object holds,
-// so leaving one out lets the library apply its own default.
+// Parameters the app has no input for are deliberately absent below: the
+// worker passes on whatever this object holds, so leaving one out lets the
+// library apply its own default. The output paths and the receptor and ligand
+// names are the ones left out, the worker setting those itself.
 
 declare var Vuex;
 declare var jQuery;
@@ -98,6 +99,8 @@ export const store = new Vuex.Store({
       hydrogen_halogen_bond_angle_cutoff:
         BinanaDefaults.HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
       halogen_bond_dist_cutoff: BinanaDefaults.HALOGEN_BOND_DIST_CUTOFF,
+      halogen_bond_angle_cutoff: BinanaDefaults.HALOGEN_BOND_ANGLE_CUTOFF,
+      hydrogens_optimized: BinanaDefaults.HYDROGENS_OPTIMIZED,
       pi_padding_dist: BinanaDefaults.PI_PADDING_DIST,
       pi_pi_interacting_dist_cutoff:
         BinanaDefaults.PI_PI_INTERACTING_DIST_CUTOFF,

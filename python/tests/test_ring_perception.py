@@ -130,11 +130,14 @@ def _hetatm(serial: int, atom: _Atom) -> str:
     """
 
     name, element, xyz = atom
+    # A four-character name fills columns 13 to 16 with no leading space, which
+    # is how a calcium ion ("CA  ") is told from an alpha carbon (" CA ").
+    # Shorter names are indented by one.
     return (
         "HETATM"
         + "%5d" % serial
         + " "
-        + (" " + name.ljust(3))
+        + (name if len(name) > 3 else " " + name.ljust(3))
         + " LIG L 301    "
         + "%8.3f%8.3f%8.3f" % xyz
         + "  1.00  0.00"
@@ -455,3 +458,22 @@ def test_fixture_ligand_rings(case: Case, variant: str) -> None:
         + ", expected "
         + str(expected)
     )
+
+
+def test_a_four_character_atom_name_keeps_its_columns() -> None:
+    """Asserts the record builder above places a long atom name correctly.
+
+    Four-character names fill columns 13 to 16 with no leading space. Indenting
+    one by a space pushes its last character into the alternate-location column
+    and shifts the element right, so the atom would load under a truncated
+    name. The rings here are named with three characters or fewer, which is why
+    this pins the helper rather than any behavior of the library.
+    """
+
+    molecule = _load_atoms([("HD21", "H", (0.0, 0.0, 0.0))])
+    names = [
+        molecule.all_atoms[index].atom_name.strip()
+        for index in molecule.all_atoms.keys()
+    ]
+
+    assert names == ["HD21"], "The atom loaded as " + str(names)

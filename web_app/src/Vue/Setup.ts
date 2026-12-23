@@ -3,6 +3,7 @@
 // details. Copyright 2021 Jacob D. Durrant.
 
 import * as NumericInput from "../UI/Forms/NumericInput";
+import * as BooleanInput from "../UI/Forms/BooleanInput";
 import * as BINANAParams from "../UI/Tabs/BINANAParams";
 import * as StartOver from "../UI/Tabs/StartOver";
 import * as FormGroup from "../UI/Forms/FormGroup";
@@ -32,6 +33,7 @@ export function setup(): void {
   FormGroup.setup();
   ThreeDMol.setup();
   NumericInput.setup();
+  BooleanInput.setup();
   setupMolLoader();
   BINANAParams.setup();
   StartOver.setup();

@@ -15,6 +15,8 @@ from typing import List
 
 import build_fixtures
 
+from _util import JSONDict
+
 
 def _record(
     serial: int,
@@ -199,3 +201,57 @@ def test_only_the_first_model_is_read() -> None:
     kept = build_fixtures._first_model_atoms(text)
 
     assert _x_coordinates(kept) == [1.0], "Atoms were read from a second model"
+
+
+def test_canonical_claims_are_checked_while_building() -> None:
+    """Asserts the builder reports a documented contact a rebuild would lose.
+
+    The category claims only say that something was detected, so losing the one
+    contact a complex is cited for leaves the build looking clean. The builder
+    checks the canonical rows through the same matcher the suite uses, which is
+    what this exercises; the rows themselves are asserted in
+    test_canonical_interactions.py.
+    """
+
+    from _cases import RAW_VARIANT, get_case
+    from _canonical import claims_for
+
+    case = get_case("1iep")
+    claims = claims_for("1iep", RAW_VARIANT)
+    assert claims, "1IEP should carry canonical rows for the raw variant"
+
+    claim = claims[0]
+
+    # One reported interaction per row, since several rows of a case can name
+    # the same category and each has to find its own residue.
+    satisfied: JSONDict = {}
+    for interaction in claims:
+        entry = {
+            "receptorAtoms": [
+                {
+                    "chain": interaction["chain"],
+                    "resName": interaction["resname"],
+                    "resID": interaction["resid"],
+                    "insertionCode": interaction["insertion_code"],
+                    "atomName": "N",
+                }
+            ],
+            "ligandAtoms": [
+                {"atomName": name} for name in interaction["ligand_atoms"] or ["C1"]
+            ],
+        }
+        satisfied.setdefault(interaction["category"], []).append(entry)
+
+    assert (
+        build_fixtures._missing_canonical_claims(case, {RAW_VARIANT: satisfied}) == []
+    ), "A row whose residue is present was reported missing"
+
+    # The same analysis with that category emptied, which is how the loss of a
+    # single documented contact looks when others keep the category populated.
+    emptied = {claim["category"]: []}
+    missing = build_fixtures._missing_canonical_claims(case, {RAW_VARIANT: emptied})
+
+    assert len(missing) == len(
+        claims
+    ), "Expected every raw-variant row to be reported, got " + str(missing)
+    assert missing[0].startswith(RAW_VARIANT + ": " + claim["category"]), missing[0]

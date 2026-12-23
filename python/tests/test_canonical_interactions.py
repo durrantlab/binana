@@ -19,9 +19,15 @@ from typing import List, Optional, Tuple
 
 import pytest
 
-from _canonical import CANONICAL, CanonicalInteraction
+from _canonical import (
+    CANONICAL,
+    CanonicalInteraction,
+    claim_is_detected,
+    describe_claim,
+    describe_residue,
+)
 from _cases import CASES, LIST_CATEGORIES, Case, case_id, case_variants, get_case
-from _util import JSONDict, JSONValue
+from _util import JSONDict
 from conftest import ResultCache
 
 
@@ -80,87 +86,6 @@ def _row_id(
         + interaction["insertion_code"]
     )
     return "-".join(parts)
-
-
-def _describe_residue(interaction: CanonicalInteraction) -> str:
-    """Names the receptor residue a row is about.
-
-    Args:
-        interaction: The row.
-
-    Returns:
-        A string such as "A:GLU(286)".
-    """
-
-    if not interaction["chain"]:
-        return (
-            interaction["resname"]
-            + "("
-            + str(interaction["resid"])
-            + interaction["insertion_code"]
-            + ") in any chain"
-        )
-
-    return (
-        interaction["chain"]
-        + ":"
-        + interaction["resname"]
-        + "("
-        + str(interaction["resid"])
-        + interaction["insertion_code"]
-        + ")"
-    )
-
-
-def _atom_names(atoms: JSONValue) -> List[str]:
-    """Collects the names of a side's atoms.
-
-    Args:
-        atoms: The ligandAtoms or receptorAtoms list of one interaction.
-
-    Returns:
-        Atom names, stripped of padding.
-    """
-
-    names = []
-    if isinstance(atoms, list):
-        for atom in atoms:
-            if isinstance(atom, dict):
-                names.append(str(atom.get("atomName", "")).strip())
-    return names
-
-
-def _matches_residue(atoms: JSONValue, interaction: CanonicalInteraction) -> bool:
-    """Reports whether any of a side's atoms is in the row's residue.
-
-    Args:
-        atoms: The receptorAtoms list of one interaction.
-        interaction: The row.
-
-    Returns:
-        True if the residue appears.
-    """
-
-    if not isinstance(atoms, list):
-        return False
-
-    for atom in atoms:
-        if not isinstance(atom, dict):
-            continue
-        # A row naming no chain is satisfied by any copy of the residue, which
-        # is how a claim about a symmetric pair is stated: the literature names
-        # the pair rather than one of its halves.
-        if interaction["chain"]:
-            if str(atom.get("chain", "")).strip() != interaction["chain"]:
-                continue
-        if str(atom.get("resName", "")).strip() != interaction["resname"]:
-            continue
-        if atom.get("resID") != interaction["resid"]:
-            continue
-        code = str(atom.get("insertionCode", "")).strip()
-        if code == interaction["insertion_code"]:
-            return True
-    return False
 
 
 def _found_partners(data: JSONDict, interaction: CanonicalInteraction) -> List[str]:
@@ -229,9 +154,8 @@ def test_canonical_interaction_is_detected(
     """
 
     data = results.get(case, variant)
-    entries = data.get(interaction["category"])
 
-    assert isinstance(entries, list), (
+    assert isinstance(data.get(interaction["category"]), list), (
         interaction["category"]
         + " is missing from the output for "
         + case_id(case)
@@ -239,29 +163,15 @@ def test_canonical_interaction_is_detected(
         + variant
     )
 
-    for entry in entries:
-        if not isinstance(entry, dict):
-            continue
-        if not _matches_residue(entry.get("receptorAtoms"), interaction):
-            continue
-        if not interaction["ligand_atoms"]:
-            return
-        for name in _atom_names(entry.get("ligandAtoms")):
-            if name in interaction["ligand_atoms"]:
-                return
-
-    wanted = _describe_residue(interaction)
-    if interaction["ligand_atoms"]:
-        wanted = wanted + " with ligand atom " + "/".join(interaction["ligand_atoms"])
+    if claim_is_detected(data, interaction):
+        return
 
     raise AssertionError(
         case_id(case)
         + " "
         + variant
         + ": expected "
-        + interaction["category"]
-        + " with "
-        + wanted
+        + describe_claim(interaction)
         + ", but the reported partners are "
         + (", ".join(_found_partners(data, interaction)) or "none")
         + ". The claim: "
@@ -296,10 +206,10 @@ def test_unassertable_interaction_is_recorded(
         "An unassertable row must say why: "
         + pdb_id
         + " "
-        + _describe_residue(interaction)
+        + describe_residue(interaction)
     )
     pytest.skip(
-        pdb_id + " " + _describe_residue(interaction) + ": " + interaction["basis"]
+        pdb_id + " " + describe_residue(interaction) + ": " + interaction["basis"]
     )
 
 
@@ -320,7 +230,7 @@ def test_canonical_table_is_well_formed() -> None:
         available = case_variants(case)
 
         for interaction in CANONICAL[pdb_id]:
-            where = pdb_id + " " + _describe_residue(interaction)
+            where = pdb_id + " " + describe_residue(interaction)
 
             assert interaction["category"] in LIST_CATEGORIES, (
                 where + ": " + interaction["category"] + " is not an interaction list"

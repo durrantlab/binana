@@ -26,12 +26,14 @@ on the day it starts working.
 
 The table lives beside _cases.py rather than inside a test module so that
 build_fixtures.py can check the same claims while building, as it already does
-for `expect`.
+for `expect`. The three functions at the end of this file are what both of them
+use, so that a row is matched the same way wherever it is checked.
 """
 
 from typing import Dict, List
 
 from _cases import PDBQT_VARIANT, PROTONATED_VARIANT, RAW_VARIANT
+from _util import JSONDict, JSONValue
 
 try:
     from typing import TypedDict
@@ -918,3 +920,143 @@ CANONICAL: Dict[str, List[CanonicalInteraction]] = {
         },
     ],
 }
+
+
+def claims_for(pdb_id: str, variant: str) -> List[CanonicalInteraction]:
+    """Lists the rows a given variant of a complex must satisfy.
+
+    Args:
+        pdb_id: The case identifier, lowercase, as CANONICAL keys it.
+        variant: The variant being checked.
+
+    Returns:
+        The rows naming that variant, which is empty for a case with no rows
+        and for one whose rows are all unassertable.
+    """
+
+    found = []
+    for interaction in CANONICAL.get(pdb_id, []):
+        if variant in interaction["variants"]:
+            found.append(interaction)
+    return found
+
+
+def describe_residue(interaction: CanonicalInteraction) -> str:
+    """Names the receptor residue a row is about.
+
+    Args:
+        interaction: The row.
+
+    Returns:
+        A string such as "A:GLU(286)", or the residue alone where the row names
+        no chain.
+    """
+
+    residue = (
+        interaction["resname"]
+        + "("
+        + str(interaction["resid"])
+        + interaction["insertion_code"]
+        + ")"
+    )
+    if not interaction["chain"]:
+        return residue + " in any chain"
+    return interaction["chain"] + ":" + residue
+
+
+def describe_claim(interaction: CanonicalInteraction) -> str:
+    """Names what a row asks for, for a failure message or a build report.
+
+    Args:
+        interaction: The row.
+
+    Returns:
+        A string such as "hydrogenBonds with A:GLU(286)".
+    """
+
+    described = interaction["category"] + " with " + describe_residue(interaction)
+    if interaction["ligand_atoms"]:
+        described = (
+            described + " and ligand atom " + "/".join(interaction["ligand_atoms"])
+        )
+    return described
+
+
+def _atom_names(atoms: JSONValue) -> List[str]:
+    """Collects the names of one side's atoms.
+
+    Args:
+        atoms: The ligandAtoms or receptorAtoms list of one interaction.
+
+    Returns:
+        Atom names, stripped of padding.
+    """
+
+    names = []
+    if isinstance(atoms, list):
+        for atom in atoms:
+            if isinstance(atom, dict):
+                names.append(str(atom.get("atomName", "")).strip())
+    return names
+
+
+def _matches_residue(atoms: JSONValue, interaction: CanonicalInteraction) -> bool:
+    """Reports whether any of a side's atoms is in the row's residue.
+
+    Args:
+        atoms: The receptorAtoms list of one interaction.
+        interaction: The row.
+
+    Returns:
+        True if the residue appears.
+    """
+
+    if not isinstance(atoms, list):
+        return False
+
+    for atom in atoms:
+        if not isinstance(atom, dict):
+            continue
+        # A row naming no chain is satisfied by any copy of the residue, which
+        # is how a claim about a symmetric pair is stated: the literature names
+        # the pair rather than one of its halves.
+        if interaction["chain"]:
+            if str(atom.get("chain", "")).strip() != interaction["chain"]:
+                continue
+        if str(atom.get("resName", "")).strip() != interaction["resname"]:
+            continue
+        if atom.get("resID") != interaction["resid"]:
+            continue
+        code = str(atom.get("insertionCode", "")).strip()
+        if code == interaction["insertion_code"]:
+            return True
+    return False
+
+
+def claim_is_detected(data: JSONDict, interaction: CanonicalInteraction) -> bool:
+    """Reports whether one analysis holds the interaction a row names.
+
+    Args:
+        data: The output of binana.output.dictionary.collect_all().
+        interaction: The row.
+
+    Returns:
+        True if the row's category holds an interaction with its residue, and
+        with one of its ligand atoms where it names any.
+    """
+
+    entries = data.get(interaction["category"])
+    if not isinstance(entries, list):
+        return False
+
+    for entry in entries:
+        if not isinstance(entry, dict):
+            continue
+        if not _matches_residue(entry.get("receptorAtoms"), interaction):
+            continue
+        if not interaction["ligand_atoms"]:
+            return True
+        for name in _atom_names(entry.get("ligandAtoms")):
+            if name in interaction["ligand_atoms"]:
+                return True
+    return False

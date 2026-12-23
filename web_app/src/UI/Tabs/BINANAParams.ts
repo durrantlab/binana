@@ -74,6 +74,16 @@ let computedFunctions = {
     return legendItems;
   },
 
+  bothHaveHydrogens(): boolean {
+    // The library treats hydrogens_optimized as a mistake when neither
+    // molecule has hydrogens, and the option means nothing for a molecule
+    // without them, so it is offered only when both files carry them.
+    return (
+      this.$store.state["receptorHasHydrogens"] === true &&
+      this.$store.state["ligandHasHydrogens"] === true
+    );
+  },
+
   missingHydrogensWarning(): string {
     let receptorHasHydrogens = this.$store.state["receptorHasHydrogens"];
     let ligandHasHydrogens = this.$store.state["ligandHasHydrogens"];
@@ -554,6 +564,28 @@ export function setup(): void {
                                             donor comes within this number of angstroms of the halogen-bond
                                             acceptor." placeholder="$store.state.halogen_bond_dist_cutoff"
                                         ></numeric-input>
+                                        <numeric-input
+                                            label="Halogen Bond Angle Cutoff"
+                                            id="halogen_bond_angle_cutoff"
+                                            description="A halogen bond is identified if the angle formed
+                                            between the carbon, the halogen, and the acceptor departs from
+                                            linear by no more than this number of degrees. A halogen bond is
+                                            far more directional than a hydrogen bond, so this cutoff is
+                                            stricter." placeholder="$store.state.halogen_bond_angle_cutoff"
+                                        ></numeric-input>
+                                        <boolean-input
+                                            label="Hydrogens Optimized"
+                                            id="hydrogens_optimized"
+                                            checkboxLabel="The hydrogen atoms were optimized in the context of the complex"
+                                            description="By default, the angle at a hydroxyl, thiol, ammonium,
+                                            or water hydrogen is not required to be near linear, because a tool
+                                            that adds hydrogens to an isolated molecule orients those
+                                            arbitrarily. Check this if the hydrogens were optimized in the
+                                            complex, by minimization or a hydrogen-bond network optimizer, and
+                                            every donor will be held to the measured angle."
+                                            :disabled="!bothHaveHydrogens"
+                                            disabledMsg="Available once both files contain hydrogen atoms."
+                                        ></boolean-input>
                                         <div class="learnMoreLink"><b-link href="#" @click="moreDetails">(Learn more about advanced parameters)</b-link></div>
                                     </b-card>
 

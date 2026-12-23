@@ -54,6 +54,11 @@ from _cases import (  # noqa: E402
     get_case,
     meta_path,
 )
+from _canonical import (  # noqa: E402
+    claim_is_detected,
+    claims_for,
+    describe_claim,
+)
 from _util import (  # noqa: E402
     JSONDict,
     element_from_pdb_line,
@@ -160,6 +165,7 @@ class BuildReport(TypedDict):
     receptor_residues: int
     populated: Dict[str, List[str]]
     missing_claims: List[str]
+    missing_canonical: List[str]
     cation_pi: Dict[str, Tuple[int, int]]
     message: str
 
@@ -1220,6 +1226,31 @@ def _tool_versions() -> Dict[str, str]:
     return versions
 
 
+def _missing_canonical_claims(case: Case, analyses: Dict[str, JSONDict]) -> List[str]:
+    """Lists the documented interactions a freshly built fixture fails to show.
+
+    A category claim only says that something was detected, so a rebuild can
+    quietly lose the one contact a complex is cited for and still look fine.
+    The canonical table names those contacts, and this checks the same rows the
+    suite asserts, through the same matcher, while the structures are still in
+    hand.
+
+    Args:
+        case: The complex being built.
+        analyses: One analysis per variant built.
+
+    Returns:
+        One "variant: claim" entry per row not satisfied, in variant order.
+    """
+
+    missing: List[str] = []
+    for variant in sorted(analyses.keys()):
+        for interaction in claims_for(case_id(case), variant):
+            if not claim_is_detected(analyses[variant], interaction):
+                missing.append(variant + ": " + describe_claim(interaction))
+    return missing
+
+
 def _build_case(
     case: Case, radii: Sequence[float], flank: int, force_download: bool, write: bool
 ) -> BuildReport:
@@ -1249,6 +1280,7 @@ def _build_case(
         "receptor_residues": 0,
         "populated": {},
         "missing_claims": [],
+        "missing_canonical": [],
         "cation_pi": {},
         "message": "",
     }
@@ -1418,9 +1450,12 @@ def _build_case(
                 missing.append(variant + ": " + category)
     report["missing_claims"] = missing
 
-    if missing:
+    report["missing_canonical"] = _missing_canonical_claims(case, analyses)
+
+    unmet = missing + report["missing_canonical"]
+    if unmet:
         report["status"] = "claims unmet"
-        report["message"] = "did not detect " + ", ".join(missing)
+        report["message"] = "did not detect " + ", ".join(unmet)
 
     if not write:
         return report
@@ -1666,6 +1701,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                     "receptor_residues": 0,
                     "populated": {},
                     "missing_claims": list(case["expect"]),
+                    "missing_canonical": [],
                     "cation_pi": {},
                     "message": str(error),
                 }

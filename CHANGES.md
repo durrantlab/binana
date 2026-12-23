@@ -198,6 +198,15 @@
      scientific notation. It had been cut to fit its column, which dropped
      digits: 1.23e14 printed as 1230000000000.
    - Removed a `debugger` statement from the web app's worker.
+   - The web app now offers inputs for `halogen_bond_angle_cutoff` and
+     `hydrogens_optimized`, which had no fields and so always took the
+     library's defaults. The second is a checkbox, offered only while both
+     files carry hydrogen atoms, since the library treats the option as a
+     mistake when neither molecule has any; it is also cleared before a run
+     that would otherwise send it for a structure without them.
+   - The web app's worker now sends a boolean parameter as the word "true" or
+     "false". Values are read as numbers where they look like numbers, and a
+     boolean does, so one arrived as 1.0 and was rejected.
    - The web app now counts every model of a file whose models are separated by
      `END` records, rather than only the first two. The message naming how many
      models were found had been built from a substitution that replaces one
