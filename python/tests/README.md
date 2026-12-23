@@ -54,13 +54,18 @@ PDBQT. Five things are then verified.
   and nothing failed, because seven other bonds kept `hydrogenBonds` non-empty.
   Rows name the receptor residue, since atom indices shift whenever an atom is
   added upstream, and name a ligand atom only where the published claim is about
-  a particular group. Each row lists the variants it must hold in, as
+  a particular group. A row leaves the chain empty where the literature names a
+  symmetric pair rather than one of its halves, which 1HSG's catalytic aspartate
+  dyad is: indinavir's hydroxyl contacts both, only one of them can be credited
+  with its single hydrogen, and which one is not something a structure without
+  hydrogens settles. Each row lists the variants it must hold in, as
   `expect_raw` does for whole categories, because the two forms of a complex can
   legitimately disagree. A row with no variants records a contact that cannot be
   checked here and says why: 1VRT's Lys101 at 4.05 angstroms, outside the
   distance cutoff; 1STP's Trp120, whose contacting copy belongs to a symmetry
-  mate absent from the deposited coordinates; 1HSG's second catalytic
-  aspartate, which would need a carboxylate to donate; and 1J91's
+  mate absent from the deposited coordinates; the half of 1HSG's dyad contact
+  in which the aspartate donates, which would need a carboxylate to donate; and
+  1J91's
   water-mediated pair, the fixtures having no waters. Those are skipped with
   their reason rather than asserted absent, so that fixing one does not fail
   the suite. 1ERE's Glu353 began as a fifth such row and is now asserted in
@@ -156,7 +161,11 @@ PDBQT. Five things are then verified.
   one bond at a time: an amide whose H1 reaches two acceptors, both inside the
   cutoff and scoring alike on heavy-atom geometry, keeps only the one nearest
   linear, while two acceptors that take a hydrogen each, as the oxygens of a
-  carboxylate do in a bidentate arrangement, keep both bonds.
+  carboxylate do in a bidentate arrangement, keep both bonds. One more covers
+  the other side of that: an amine with room for two hydrogens, offered three
+  acceptors of which two sit 28 degrees apart as seen from the nitrogen, keeps
+  the nearer of that pair and the one clear of both, since no two N-H bonds
+  could reach acceptors that close together.
 - **Ring perception.** `test_ring_perception.py` checks which rings of a
   non-protein molecule are perceived as aromatic, on fused and bridged systems.
   Hand-built naphthalene, indole, tetralin, and norbornane, all without

@@ -92,6 +92,15 @@ def _describe_residue(interaction: CanonicalInteraction) -> str:
         A string such as "A:GLU(286)".
     """
 
+    if not interaction["chain"]:
+        return (
+            interaction["resname"]
+            + "("
+            + str(interaction["resid"])
+            + interaction["insertion_code"]
+            + ") in any chain"
+        )
+
     return (
         interaction["chain"]
         + ":"
@@ -138,8 +147,12 @@ def _matches_residue(atoms: JSONValue, interaction: CanonicalInteraction) -> boo
     for atom in atoms:
         if not isinstance(atom, dict):
             continue
-        if str(atom.get("chain", "")).strip() != interaction["chain"]:
-            continue
+        # A row naming no chain is satisfied by any copy of the residue, which
+        # is how a claim about a symmetric pair is stated: the literature names
+        # the pair rather than one of its halves.
+        if interaction["chain"]:
+            if str(atom.get("chain", "")).strip() != interaction["chain"]:
+                continue
         if str(atom.get("resName", "")).strip() != interaction["resname"]:
             continue
         if atom.get("resID") != interaction["resid"]:

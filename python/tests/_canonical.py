@@ -46,7 +46,9 @@ class CanonicalInteraction(TypedDict):
     # interactions, such as "hydrogenBonds".
     category: str
 
-    # The receptor residue, as it appears in BINANA's output.
+    # The receptor residue, as it appears in BINANA's output. An empty chain
+    # means any chain satisfies the row, for a claim the literature makes about
+    # a symmetric pair of residues rather than about one of them.
     chain: str
     resname: str
     resid: int
@@ -284,14 +286,20 @@ CANONICAL: Dict[str, List[CanonicalInteraction]] = {
     "1hsg": [
         {
             "category": "hydrogenBonds",
-            "chain": "A",
+            "chain": "",
             "resname": "ASP",
             "resid": 25,
             "insertion_code": "",
             "ligand_atoms": [],
             "variants": _ALL_THREE,
-            "basis": "Indinavir's hydroxyl to the catalytic Asp25 of chain A, "
-            "the transition-state mimic at the heart of the design.",
+            "basis": "Indinavir's hydroxyl to the catalytic aspartate dyad, "
+            "the transition-state mimic at the heart of the design. The row "
+            "names no chain because the published claim does not: the hydroxyl "
+            "contacts both aspartates, and which of them receives its hydrogen "
+            "is not settled by a 2.0 angstrom structure with no hydrogens in "
+            "the model. BINANA can credit that one hydrogen to one of them, "
+            "and reports Asp25 of chain A where a placed hydrogen points at it "
+            "and of chain B where distance decides.",
         },
         {
             "category": "hydrogenBonds",
@@ -325,17 +333,20 @@ CANONICAL: Dict[str, List[CanonicalInteraction]] = {
         },
         {
             "category": "hydrogenBonds",
-            "chain": "B",
+            "chain": "",
             "resname": "ASP",
             "resid": 25,
             "insertion_code": "",
             "ligand_atoms": [],
             "variants": _NOT_ASSERTABLE,
-            "basis": "The hydroxyl bridges both aspartates of the catalytic "
-            "dyad, but the second interaction needs one of them protonated, "
-            "and BINANA never treats a carboxylate as a hydrogen-bond donor: "
-            "not by name in the hydrogen-free path, and not with hydrogens, "
-            "since the protonation leaves it charged.",
+            "basis": "The other half of that pair, in which the aspartate "
+            "donates to the hydroxyl rather than accepting from it. The dyad "
+            "is monoprotonated, with pKa values near 3.5 and 6.0, so one of "
+            "the two carboxylates carries a proton, but BINANA never treats a "
+            "carboxylate as a hydrogen-bond donor: not by name in the "
+            "hydrogen-free path, and not with hydrogens, since the protonation "
+            "leaves it charged. Both halves are one contact in the literature, "
+            "which is why the row above names no chain either.",
         },
     ],
     "1ere": [

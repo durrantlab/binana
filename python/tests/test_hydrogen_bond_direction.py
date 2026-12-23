@@ -23,6 +23,8 @@ from typing import TYPE_CHECKING, List, Optional, Tuple
 
 import pytest
 
+from _util import JSONValue
+
 if TYPE_CHECKING:
     from binana._structure.mol import Mol
 
@@ -524,6 +526,68 @@ def _lysine(hydrogen_offsets: List[Tuple[str, Coordinate]]) -> str:
     return "\n".join(records) + "\nEND\n"
 
 
+def _hydrogen_bond_entries(
+    ligand_text: str, receptor_text: str, hydrogens_optimized: Optional[bool] = None
+) -> List[JSONValue]:
+    """Runs an analysis and returns its hydrogen bonds as reported.
+
+    The helpers below each read something different out of these entries, so
+    the analysis itself is in one place.
+
+    Args:
+        ligand_text: The ligand structure.
+        receptor_text: The receptor structure.
+        hydrogens_optimized: Passed through to the analysis.
+
+    Returns:
+        The hydrogenBonds entries of the output dictionary.
+    """
+
+    import binana
+
+    with contextlib.redirect_stdout(io.StringIO()):
+        ligand, receptor = binana.load_ligand_receptor.from_texts(
+            ligand_text, receptor_text
+        )
+        interactions = binana.interactions.get_all_interactions(
+            ligand, receptor, hydrogens_optimized=hydrogens_optimized
+        )
+        data = binana.output.dictionary.collect_all(interactions)
+
+    bonds = data["hydrogenBonds"]
+    assert isinstance(bonds, list)
+    return bonds
+
+
+def _acceptor_residues(ligand_text: str, receptor_text: str) -> List[int]:
+    """Reports which receptor residues accepted a bond, by residue number.
+
+    The hydrogen's name identifies a bond only where the donor carries
+    hydrogens; without them every bond names the donor heavy atom, so a test
+    about which of several acceptors was kept has to look at the other side.
+
+    Args:
+        ligand_text: The ligand structure.
+        receptor_text: The receptor structure.
+
+    Returns:
+        The residue numbers of the receptor atoms in each bond, in order.
+    """
+
+    residues = []
+    for bond in _hydrogen_bond_entries(ligand_text, receptor_text):
+        assert isinstance(bond, dict)
+        atoms = bond["receptorAtoms"]
+        assert isinstance(atoms, list)
+        for atom in atoms:
+            assert isinstance(atom, dict)
+            resid = atom["resID"]
+            assert isinstance(resid, int)
+            if resid not in residues:
+                residues.append(resid)
+    return sorted(residues)
+
+
 def _hydrogen_bonds(
     ligand_text: str, receptor_text: str, hydrogens_optimized: Optional[bool] = None
 ) -> List[Tuple[str, Optional[float]]]:
@@ -542,19 +606,7 @@ def _hydrogen_bonds(
         donating side is the one credited with two atoms.
     """
 
-    import binana
-
-    with contextlib.redirect_stdout(io.StringIO()):
-        ligand, receptor = binana.load_ligand_receptor.from_texts(
-            ligand_text, receptor_text
-        )
-        interactions = binana.interactions.get_all_interactions(
-            ligand, receptor, hydrogens_optimized=hydrogens_optimized
-        )
-        data = binana.output.dictionary.collect_all(interactions)
-
-    bonds = data["hydrogenBonds"]
-    assert isinstance(bonds, list)
+    bonds = _hydrogen_bond_entries(ligand_text, receptor_text, hydrogens_optimized)
 
     found = []
     for bond in bonds:
@@ -1078,6 +1130,57 @@ def test_frame_check_still_rejects_an_impossible_acceptor() -> None:
     receptor_text = "\n".join(_backbone_acceptor(1, 10, acceptor)) + "\nEND\n"
 
     assert _hydrogen_bonds(ligand_text, receptor_text) == []
+
+
+def _amine_ligand() -> str:
+    """Builds a primary amine with no hydrogens, which may carry two of them.
+
+    A donor with room for two hydrogens is what makes a pair of acceptors
+    compete: with room for one the budget alone decides, whatever the angle
+    between them.
+
+    Returns:
+        The ligand structure, as PDB text.
+    """
+
+    records = [
+        _atom_record(1, "N1", (0.0, 0.0, 0.0), "N", "LIG", "L", 1, True),
+        _atom_record(2, "C1", (1.47, 0.0, 0.0), "C", "LIG", "L", 1, True),
+        _atom_record(3, "C2", (1.99, 1.42, 0.0), "C", "LIG", "L", 1, True),
+    ]
+    return "\n".join(records) + "\nEND\n"
+
+
+def test_two_acceptors_too_close_together_cannot_both_be_kept() -> None:
+    """Acceptors 28 degrees apart at the donor cannot take a hydrogen each.
+
+    The amine has room for two hydrogens, so its budget allows two bonds, but
+    two of these three acceptors sit 28 degrees apart as seen from the
+    nitrogen, where two N-H bonds would be near 109. The longer of that pair is
+    rejected and the third bond, well clear of both, is kept. This is
+    benzamidine's N2 against the two oxygens of Asp189 in 3PTB, which were
+    reported as two bonds. The rejection has to survive the scoring of the
+    pairs that follow it, which is where it used to be overwritten: the
+    acceptor written first here is the one rejected, so a later pair is scored
+    after its rejection rather than before.
+    """
+
+    crowded = _direction_from_bond(109.0, 30.0, 3.3)
+    nearer = _direction_from_bond(109.0, 0.0, 2.9)
+    apart = _direction_from_bond(109.0, 180.0, 2.9)
+
+    receptor_text = (
+        "\n".join(
+            _backbone_acceptor(1, 10, crowded)
+            + _backbone_acceptor(6, 20, nearer)
+            + _backbone_acceptor(11, 30, apart)
+        )
+        + "\nEND\n"
+    )
+
+    # Residue 10 holds the crowded acceptor, 20 the nearer one it conflicts
+    # with, and 30 the one clear of both.
+    assert _acceptor_residues(_amine_ligand(), receptor_text) == [20, 30]
 
 
 def test_optimized_hydrogens_without_any_hydrogens_is_an_error() -> None:

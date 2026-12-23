@@ -478,9 +478,7 @@ export var _remove_extra_noh_hydrogen_bonds = function (
       scores_and_bond_infs.append([bad_score, bond_inf]);
     }
     for (var idx1 = 0; idx1 < len(scores_and_bond_infs) - 1; idx1++) {
-      var __left0__ = scores_and_bond_infs[idx1];
-      var score1 = __left0__[0];
-      var bond_inf1 = __left0__[1];
+      var bond_inf1 = scores_and_bond_infs[idx1][1];
       var acceptor1 = _select_acceptor(
         bond_inf1[3].coordinates,
         bond_inf1[2].coordinates,
@@ -488,9 +486,7 @@ export var _remove_extra_noh_hydrogen_bonds = function (
       );
       var dist1 = bond_inf1[5];
       for (var idx2 = idx1 + 1; idx2 < len(scores_and_bond_infs); idx2++) {
-        var __left0__ = scores_and_bond_infs[idx2];
-        var score2 = __left0__[0];
-        var bond_inf2 = __left0__[1];
+        var bond_inf2 = scores_and_bond_infs[idx2][1];
         var acceptor2 = _select_acceptor(
           bond_inf2[3].coordinates,
           bond_inf2[2].coordinates,
@@ -507,12 +503,14 @@ export var _remove_extra_noh_hydrogen_bonds = function (
         var catastrophic = __left0__[1];
         if (dist1 > dist2) {
           scores_and_bond_infs[idx1][0] =
-            score1 + (catastrophic ? 10000 : bad_score);
-          scores_and_bond_infs[idx2][0] = score2 + bad_score;
+            scores_and_bond_infs[idx1][0] + (catastrophic ? 10000 : bad_score);
+          scores_and_bond_infs[idx2][0] =
+            scores_and_bond_infs[idx2][0] + bad_score;
         } else {
           scores_and_bond_infs[idx2][0] =
-            score2 + (catastrophic ? 10000 : bad_score);
-          scores_and_bond_infs[idx1][0] = score1 + bad_score;
+            scores_and_bond_infs[idx2][0] + (catastrophic ? 10000 : bad_score);
+          scores_and_bond_infs[idx1][0] =
+            scores_and_bond_infs[idx1][0] + bad_score;
         }
       }
     }

@@ -408,8 +408,15 @@ def _remove_extra_noh_hydrogen_bonds(
         # Now go through all donor-acceptor-donor angles. Flag pairs of hydrogen
         # bonds that are too small. Should be 109 if neighbor is sp3, or 120 if
         # sp2.
+        # Each pair's penalty is added to whatever the two bonds have already
+        # been charged, which means reading the score at the moment of the
+        # write rather than once per candidate: a copy taken before the inner
+        # loop goes stale as soon as the first pair is scored, and writing it
+        # back discards every penalty but the last. A catastrophic 10000 was
+        # being erased that way by any later pair, which is what let one donor
+        # keep both oxygens of a carboxylate.
         for idx1 in range(len(scores_and_bond_infs) - 1):
-            score1, bond_inf1 = scores_and_bond_infs[idx1]
+            bond_inf1 = scores_and_bond_infs[idx1][1]
             acceptor1 = _select_acceptor(
                 bond_inf1[3].coordinates,  # ligand
                 bond_inf1[2].coordinates,  #  receptor
@@ -417,7 +424,7 @@ def _remove_extra_noh_hydrogen_bonds(
             )
             dist1 = bond_inf1[5]
             for idx2 in range(idx1 + 1, len(scores_and_bond_infs)):
-                score2, bond_inf2 = scores_and_bond_infs[idx2]
+                bond_inf2 = scores_and_bond_infs[idx2][1]
                 acceptor2 = _select_acceptor(
                     bond_inf2[3].coordinates,  # ligand
                     bond_inf2[2].coordinates,  #  receptor
@@ -437,15 +444,19 @@ def _remove_extra_noh_hydrogen_bonds(
                 # If catastrophic, penalize only one. Otherwise, penalize both.
                 # Use distance to decide.
                 if dist1 > dist2:
-                    scores_and_bond_infs[idx1][0] = score1 + (
+                    scores_and_bond_infs[idx1][0] = scores_and_bond_infs[idx1][0] + (
                         10000 if catastrophic else bad_score
                     )
-                    scores_and_bond_infs[idx2][0] = score2 + bad_score
+                    scores_and_bond_infs[idx2][0] = (
+                        scores_and_bond_infs[idx2][0] + bad_score
+                    )
                 else:
-                    scores_and_bond_infs[idx2][0] = score2 + (
+                    scores_and_bond_infs[idx2][0] = scores_and_bond_infs[idx2][0] + (
                         10000 if catastrophic else bad_score
                     )
-                    scores_and_bond_infs[idx1][0] = score1 + bad_score
+                    scores_and_bond_infs[idx1][0] = (
+                        scores_and_bond_infs[idx1][0] + bad_score
+                    )
 
         # Remove any with catastrophic scores.
         scores_and_bond_infs = [

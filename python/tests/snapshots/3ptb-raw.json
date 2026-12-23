@@ -995,37 +995,6 @@
       ],
       "metrics": {
         "angle": null,
-        "distance": 3.508731537179782
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 1252,
-          "atomName": "OD1",
-          "chain": "A",
-          "resID": 189,
-          "resName": "ASP"
-        }
-      ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 1640,
-          "atomName": "N2",
-          "chain": "A",
-          "resID": 1,
-          "resName": "BEN"
-        },
-        {
-          "atomIndex": 1640,
-          "atomName": "N2",
-          "chain": "A",
-          "resID": 1,
-          "resName": "BEN"
-        }
-      ],
-      "metrics": {
-        "angle": null,
         "distance": 2.8724912532503892
       },
       "receptorAtoms": [
