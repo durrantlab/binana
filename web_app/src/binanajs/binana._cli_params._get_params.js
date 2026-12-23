@@ -175,6 +175,9 @@ export var CommandLineParameters = __class__(
     __module__: __name__,
     get is_num() {
       return __get__(this, function (self, num) {
+        if (num === true || num === false) {
+          return num;
+        }
         try {
           return float(num);
         } catch (__except0__) {

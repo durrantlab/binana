@@ -52,6 +52,15 @@ Class CommmandLineParameters
 
 class CommandLineParameters:
     def is_num(self, num):
+        # A boolean is already what it needs to be. Without this it goes
+        # through float(), which turns True into 1.0, and the boolean
+        # parameters below then reject it for naming neither true nor false.
+        # A caller passing a real boolean rather than the word is reasonable,
+        # and the JavaScript library is handed one whenever the value comes
+        # from a checkbox.
+        if num is True or num is False:
+            return num
+
         try:
             return float(num)
         except ValueError:

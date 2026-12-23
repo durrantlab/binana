@@ -204,9 +204,13 @@
      files carry hydrogen atoms, since the library treats the option as a
      mistake when neither molecule has any; it is also cleared before a run
      that would otherwise send it for a structure without them.
+   - A parameter whose value is a boolean is now read as one. Every value was
+     passed through `float()` where it looked like a number, and a boolean
+     does, so `True` became 1.0 and the true/false parameters rejected it for
+     naming neither. The words "true" and "false" worked, and still do.
    - The web app's worker now sends a boolean parameter as the word "true" or
-     "false". Values are read as numbers where they look like numbers, and a
-     boolean does, so one arrived as 1.0 and was rejected.
+     "false", which the library accepted before the change above and accepts
+     now.
    - The web app now counts every model of a file whose models are separated by
      `END` records, rather than only the first two. The message naming how many
      models were found had been built from a substitution that replaces one

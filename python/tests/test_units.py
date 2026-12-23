@@ -671,3 +671,39 @@ def test_energies_too_long_for_the_column_use_scientific_notation() -> None:
     assert (
         " 1234567890123 " in output
     ), "An energy that fits is no longer printed as it was"
+
+
+def test_a_boolean_parameter_takes_a_boolean_as_well_as_a_word() -> None:
+    """Asserts a true/false option accepts either spelling of its value.
+
+    Every value is read as a number where it looks like one, and a boolean
+    does: float(True) is 1.0, which the boolean parameters then rejected for
+    naming neither true nor false. The web app's checkbox is the caller that
+    hands over a real boolean, but so would anyone calling binana.run with one.
+    """
+
+    from binana._cli_params._get_params import CommandLineParameters
+
+    arguments = ["run_binana.py", "-receptor", "receptor.pdb", "-ligand", "ligand.pdb"]
+
+    for value in [True, "true"]:
+        parameters = CommandLineParameters(arguments + ["-hydrogens_optimized", value])
+        assert parameters.params["hydrogens_optimized"] is True, (
+            "hydrogens_optimized given as "
+            + repr(value)
+            + " came out as "
+            + repr(parameters.params["hydrogens_optimized"])
+        )
+
+    for value in [False, "false"]:
+        parameters = CommandLineParameters(arguments + ["-hydrogens_optimized", value])
+        assert parameters.params["hydrogens_optimized"] is False, (
+            "hydrogens_optimized given as "
+            + repr(value)
+            + " came out as "
+            + repr(parameters.params["hydrogens_optimized"])
+        )
+
+    # A number still reads as a number, which is what everything else is.
+    numeric = CommandLineParameters(arguments + ["-halogen_bond_angle_cutoff", "40"])
+    assert numeric.params["halogen_bond_angle_cutoff"] == 40.0
