@@ -544,6 +544,33 @@ export var _remove_extra_noh_hydrogen_bonds = function (
     bonds_organized_by_donor[donor_key] = kept;
   }
 };
+export var _remove_bifurcated_hydrogen_bonds = function (
+  bonds_organized_by_donor,
+) {
+  for (var donor_key of bonds_organized_by_donor.py_keys()) {
+    var unshared = [];
+    var best_by_hydrogen = dict({});
+    for (var bond_inf of bonds_organized_by_donor[donor_key]) {
+      var center_key = bond_inf[4].string_id();
+      var angle = bond_inf[6];
+      if (center_key == donor_key || angle === null) {
+        unshared.append(bond_inf);
+      } else if (!__in__(center_key, best_by_hydrogen)) {
+        best_by_hydrogen[center_key] = bond_inf;
+      } else if (angle < best_by_hydrogen[center_key][6]) {
+        best_by_hydrogen[center_key] = bond_inf;
+      }
+    }
+    var kept = [];
+    for (var bond_inf of unshared) {
+      kept.append(bond_inf);
+    }
+    for (var center_key of best_by_hydrogen.py_keys()) {
+      kept.append(best_by_hydrogen[center_key]);
+    }
+    bonds_organized_by_donor[donor_key] = kept;
+  }
+};
 export var _get_hydrogen_or_halogen_bonds = function (
   ligand,
   receptor,
@@ -740,6 +767,7 @@ export var _get_hydrogen_or_halogen_bonds = function (
       frame_check_donor_keys,
       angle_cutoff,
     );
+    _remove_bifurcated_hydrogen_bonds(bonds_organized_by_donor);
   }
   _collect_bonds(bonds_organized_by_donor, pdb_hbonds, hbonds, hbonds_labels);
   return dict({ counts: hbonds, mol: pdb_hbonds, labels: hbonds_labels });

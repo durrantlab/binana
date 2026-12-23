@@ -463,6 +463,57 @@ def _remove_extra_noh_hydrogen_bonds(
         bonds_organized_by_donor[donor_key] = kept
 
 
+def _remove_bifurcated_hydrogen_bonds(bonds_organized_by_donor):
+    """Leaves each hydrogen atom at most one of the bonds credited to it.
+
+    A donor keeps as many bonds as it has hydrogens, but nothing above ties a
+    bond to a particular one of them, so a donor with two hydrogens and two
+    acceptors could spend the same hydrogen on both and leave the other idle.
+    Where the acceptors are the two oxygens of one carboxylate this counts one
+    contact twice: in 3PTB, benzamidine's N1 reached both oxygens of Asp189 and
+    so did N2, four bonds where the published geometry is two. Keeping one bond
+    per hydrogen tells that from a real bidentate arrangement, which uses a
+    different hydrogen for each oxygen and so survives untouched.
+
+    The hydrogen nearest linear wins, the angle being the only evidence that
+    distinguishes the bonds of one hydrogen. Donors with no hydrogens present
+    are left alone, since their bonds are decided by heavy-atom geometry in
+    _remove_extra_noh_hydrogen_bonds instead.
+
+    Args:
+        bonds_organized_by_donor (dict): Bond tuples keyed by the donor's
+            string_id, modified in place.
+    """
+
+    for donor_key in bonds_organized_by_donor.keys():
+        unshared = []
+        best_by_hydrogen = {}
+
+        for bond_inf in bonds_organized_by_donor[donor_key]:
+            center_key = bond_inf[4].string_id()
+            angle = bond_inf[6]
+
+            # A bond whose center atom is the donor itself was found without
+            # hydrogens and has no angle to judge, so it competes for nothing
+            # and is kept as it stands.
+            if center_key == donor_key or angle is None:
+                unshared.append(bond_inf)
+            elif center_key not in best_by_hydrogen:
+                best_by_hydrogen[center_key] = bond_inf
+            elif angle < best_by_hydrogen[center_key][6]:
+                best_by_hydrogen[center_key] = bond_inf
+
+        # Appended rather than concatenated with +, which Transcrypt renders as
+        # JavaScript's + on two arrays, giving a string.
+        kept = []
+        for bond_inf in unshared:
+            kept.append(bond_inf)
+        for center_key in best_by_hydrogen.keys():
+            kept.append(best_by_hydrogen[center_key])
+
+        bonds_organized_by_donor[donor_key] = kept
+
+
 def _get_hydrogen_or_halogen_bonds(
     ligand,
     receptor,
@@ -705,6 +756,10 @@ def _get_hydrogen_or_halogen_bonds(
             frame_check_donor_keys,
             angle_cutoff,
         )
+
+        # After that pruning rather than before it, so the bonds competing for
+        # a donor's hydrogens are the ones the frame check has already allowed.
+        _remove_bifurcated_hydrogen_bonds(bonds_organized_by_donor)
 
     _collect_bonds(bonds_organized_by_donor, pdb_hbonds, hbonds, hbonds_labels)
 

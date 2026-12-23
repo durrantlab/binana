@@ -141,6 +141,13 @@ complex, and adding hydrogens to both files gives the more reliable answer.
 Each molecule of a pair in which only one carries hydrogens is judged on its
 own terms.
 
+Where hydrogens are present, a donor keeps at most one bond per hydrogen atom.
+Neither the angle cutoff nor the pruning above ties a bond to a particular
+hydrogen, so a donor with two of them could spend the same one twice and leave
+the other idle, counting a single contact once for each oxygen of a
+carboxylate. The bond nearest linear is the one kept. A genuine bidentate
+arrangement, in which each oxygen takes a hydrogen of its own, is unaffected.
+
 BINANA tallies the number of hydrogen bonds according to the secondary structure
 of the receptor atom, the side-chain/backbone status of the receptor atom, and
 the location (ligand or receptor) of the hydrogen bond donor. Thus there are

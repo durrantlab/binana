@@ -9497,37 +9497,6 @@
           "chain": "A",
           "resID": 161,
           "resName": "MTX"
-        },
-        {
-          "atomIndex": 35,
-          "atomName": "H34",
-          "chain": "A",
-          "resID": 161,
-          "resName": "MTX"
-        }
-      ],
-      "metrics": {
-        "angle": 53.8147403766191,
-        "distance": 3.400561571270253
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 406,
-          "atomName": "OD2",
-          "chain": "A",
-          "resID": 27,
-          "resName": "ASP"
-        }
-      ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 3,
-          "atomName": "NA2",
-          "chain": "A",
-          "resID": 161,
-          "resName": "MTX"
         }
       ],
       "metrics": {
@@ -9579,37 +9548,6 @@
           "chain": "A",
           "resID": 5,
           "resName": "ILE"
-        }
-      ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 6,
-          "atomName": "NA4",
-          "chain": "A",
-          "resID": 161,
-          "resName": "MTX"
-        },
-        {
-          "atomIndex": 37,
-          "atomName": "H36",
-          "chain": "A",
-          "resID": 161,
-          "resName": "MTX"
-        }
-      ],
-      "metrics": {
-        "angle": 47.71454171183527,
-        "distance": 3.9896632689990237
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 88,
-          "atomName": "N",
-          "chain": "A",
-          "resID": 6,
-          "resName": "ALA"
         }
       ]
     },
@@ -9688,68 +9626,6 @@
       "metrics": {
         "angle": 21.6802689765955,
         "distance": 2.571658414331106
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 902,
-          "atomName": "NH1",
-          "chain": "A",
-          "resID": 57,
-          "resName": "ARG"
-        },
-        {
-          "atomIndex": 914,
-          "atomName": "HH12",
-          "chain": "A",
-          "resID": 57,
-          "resName": "ARG"
-        }
-      ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 27,
-          "atomName": "O1",
-          "chain": "A",
-          "resID": 161,
-          "resName": "MTX"
-        }
-      ],
-      "metrics": {
-        "angle": 50.532869178749934,
-        "distance": 3.4816567895184556
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 903,
-          "atomName": "NH2",
-          "chain": "A",
-          "resID": 57,
-          "resName": "ARG"
-        },
-        {
-          "atomIndex": 916,
-          "atomName": "HH22",
-          "chain": "A",
-          "resID": 57,
-          "resName": "ARG"
-        }
-      ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 28,
-          "atomName": "O2",
-          "chain": "A",
-          "resID": 161,
-          "resName": "MTX"
-        }
-      ],
-      "metrics": {
-        "angle": 51.72863562809741,
-        "distance": 3.381942193474042
       },
       "receptorAtoms": [
         {

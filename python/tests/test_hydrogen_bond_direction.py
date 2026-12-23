@@ -975,6 +975,50 @@ def test_two_long_contacts_are_decided_by_the_hydrogen() -> None:
     assert angle < 40.0
 
 
+def test_one_hydrogen_makes_only_one_bond() -> None:
+    """One hydrogen reaching two acceptors is credited with one bond.
+
+    The amide nitrogen has two hydrogens, so its budget allows two bonds, but
+    both acceptors here are reached through H1: the second sits 47 degrees off
+    that hydrogen's axis, inside the cutoff, while H2 points away from it.
+    Both acceptors are the same angle from the donor's carbon and so score
+    alike on heavy-atom geometry, differing only in rotation about that bond.
+    This is the arrangement of a carboxylate's two oxygens, which benzamidine
+    was credited with bonding twice over from each of its nitrogens in 3PTB.
+    """
+
+    pointed_at = _direction_from_bond(120.5, 0.0, 2.9)
+    off_axis = _direction_from_bond(120.5, 40.0, 3.3)
+    receptor_text = _two_acceptor_receptor(pointed_at, off_axis)
+
+    found = _hydrogen_bonds(_amide_ligand(), receptor_text)
+
+    assert len(found) == 1
+    assert found[0][0] == "H1"
+    angle = found[0][1]
+    assert angle is not None
+    assert angle < 5.0
+
+
+def test_two_hydrogens_can_each_make_their_own_bond() -> None:
+    """A genuine bidentate pair keeps both of its bonds.
+
+    The two acceptors sit on the axes of different hydrogens, which is what
+    separates a real bidentate arrangement from one hydrogen counted twice.
+    Asp189 and benzamidine in 3PTB, and Arg57 and methotrexate in 4DFR, are
+    this case rather than the one above.
+    """
+
+    first = _direction_from_bond(120.5, 0.0, 2.9)
+    second = _direction_from_bond(120.5, 180.0, 2.9)
+    receptor_text = _two_acceptor_receptor(first, second)
+
+    found = _hydrogen_bonds(_amide_ligand(), receptor_text)
+
+    assert len(found) == 2
+    assert sorted(name for name, angle in found) == ["H1", "H2"]
+
+
 def test_acceptor_allowance_follows_the_angle_cutoff() -> None:
     """The slack at the donor is derived from the one at the hydrogen.
 

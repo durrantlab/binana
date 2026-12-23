@@ -52,6 +52,12 @@
      kept without reference to heavy-atom geometry; and a donor with more
      candidate bonds than hydrogens keeps a contact of 2.6 angstroms or less
      ahead of a longer one its hydrogen points at.
+   - A donor now keeps at most one hydrogen bond per hydrogen atom. Nothing
+     previously tied a bond to a particular hydrogen, so a donor could spend
+     one of them on two acceptors and leave another idle, which counted a
+     single contact once for each oxygen of a carboxylate. The bond nearest
+     linear is the one kept. A genuine bidentate arrangement, in which each
+     oxygen takes a hydrogen of its own, is unaffected.
    - Heavy-atom geometry no longer requires an acceptor to sit exactly where a
      hydrogen would. How far it may deviate is derived from the hydrogen-bond
      angle cutoff and the donor-acceptor distance, rather than being a

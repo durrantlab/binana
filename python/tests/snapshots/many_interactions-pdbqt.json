@@ -6461,37 +6461,6 @@
         }
       ],
       "metrics": {
-        "angle": 54.038686234933934,
-        "distance": 2.7975793107613574
-      },
-      "receptorAtoms": [
-        {
-          "atomIndex": 284,
-          "atomName": "OD1",
-          "chain": "A",
-          "resID": 157,
-          "resName": "ASP"
-        }
-      ]
-    },
-    {
-      "ligandAtoms": [
-        {
-          "atomIndex": 14,
-          "atomName": "N1",
-          "chain": "A",
-          "resID": 1,
-          "resName": "CHT"
-        },
-        {
-          "atomIndex": 16,
-          "atomName": "H1",
-          "chain": "A",
-          "resID": 1,
-          "resName": "CHT"
-        }
-      ],
-      "metrics": {
         "angle": 16.087842801376098,
         "distance": 2.6500811308335455
       },
@@ -6516,7 +6485,7 @@
         }
       ],
       "metrics": {
-        "angle": 52.23482368071103,
+        "angle": 52.23482368071106,
         "distance": 3.0883751391306076
       },
       "receptorAtoms": [
@@ -6547,7 +6516,7 @@
         }
       ],
       "metrics": {
-        "angle": 35.51562311681741,
+        "angle": 35.51562311681738,
         "distance": 2.9006795755477723
       },
       "receptorAtoms": [
@@ -8844,7 +8813,7 @@
         }
       ],
       "metrics": {
-        "angle": 78.27859758856768,
+        "angle": 78.27859758856769,
         "distance": 5.127736572797008
       },
       "receptorAtoms": [

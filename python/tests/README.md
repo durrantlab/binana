@@ -152,7 +152,11 @@ PDBQT. Five things are then verified.
   donor-acceptor distance: the derivation itself, an acceptor 96 degrees from an
   sp2 donor's carbonyl carbon, which is imatinib's Glu286 geometry and which the
   old hand-picked window rejected, and one at 50 degrees, which no hydrogen
-  could reach and which is still rejected.
+  could reach and which is still rejected. Two more pin that a hydrogen carries
+  one bond at a time: an amide whose H1 reaches two acceptors, both inside the
+  cutoff and scoring alike on heavy-atom geometry, keeps only the one nearest
+  linear, while two acceptors that take a hydrogen each, as the oxygens of a
+  carboxylate do in a bidentate arrangement, keep both bonds.
 - **Ring perception.** `test_ring_perception.py` checks which rings of a
   non-protein molecule are perceived as aromatic, on fused and bridged systems.
   Hand-built naphthalene, indole, tetralin, and norbornane, all without
