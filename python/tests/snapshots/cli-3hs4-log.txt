@@ -10,8 +10,8 @@ Command-line parameters used:
          electrostatic_dist_cutoff      |             4.0            
          halogen_bond_angle_cutoff      |             40.0           
           halogen_bond_dist_cutoff      |             5.5            
+         hydrogen_bond_angle_cutoff     |             60.0           
          hydrogen_bond_dist_cutoff      |             4.0            
-     hydrogen_halogen_bond_angle_cutoff |             60.0           
             hydrogens_optimized         |            False           
           hydrophobic_dist_cutoff       |             4.0            
        metal_coordination_dist_cutoff   |             3.5            

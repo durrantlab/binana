@@ -23,15 +23,20 @@ HYDROPHOBIC_DIST_CUTOFF = 4.0
 HYDROGEN_BOND_DIST_CUTOFF = 4.0
 """float: Donor/acceptor distance cutoff for hydrogen bonds."""
 
-HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF = 60.0
+HYDROGEN_BOND_ANGLE_CUTOFF = 60.0
 """float: Donor-hydrogen-acceptor angle cutoff, in degrees, measured as the
 deviation from a linear arrangement. 60 degrees of deviation is 120 degrees at
 the hydrogen, which is the floor most tools use, and it matches the liberal 4
 angstrom distance cutoff above: the previous 40 degrees was stricter than
 convention on angle while the distance stayed looser than convention, so real
-bent bonds were discarded. The name keeps its reference to halogen bonds, which
-once shared this cutoff, so that existing scripts and command lines carry on
-working; halogen bonds now use HALOGEN_BOND_ANGLE_CUTOFF instead."""
+bent bonds were discarded. Halogen bonds once shared this cutoff and now use
+HALOGEN_BOND_ANGLE_CUTOFF instead."""
+
+HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF = HYDROGEN_BOND_ANGLE_CUTOFF
+"""float: The former name of HYDROGEN_BOND_ANGLE_CUTOFF, from when hydrogen and
+halogen bonds shared one cutoff. Kept so that code importing it carries on
+working, and so that the command line can go on accepting the matching
+parameter name."""
 
 HALOGEN_BOND_ANGLE_CUTOFF = 40.0
 """float: Donor-halogen-acceptor angle cutoff, in degrees, measured as the

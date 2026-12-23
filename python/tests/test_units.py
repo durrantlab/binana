@@ -707,3 +707,88 @@ def test_a_boolean_parameter_takes_a_boolean_as_well_as_a_word() -> None:
     # A number still reads as a number, which is what everything else is.
     numeric = CommandLineParameters(arguments + ["-halogen_bond_angle_cutoff", "40"])
     assert numeric.params["halogen_bond_angle_cutoff"] == 40.0
+
+
+def test_the_former_angle_cutoff_name_still_works() -> None:
+    """Asserts -hydrogen_halogen_bond_angle_cutoff is honored, with a warning.
+
+    The parameter was renamed when halogen bonds gained their own cutoff, and
+    the old name is in released documentation and in users' scripts. It sets
+    the same value, says once that it has moved, and is not reported among the
+    unrecognized arguments. It is deliberately not a key of params, so that the
+    log's parameter table lists the cutoff once rather than twice.
+    """
+
+    import contextlib
+    import io
+
+    from binana._cli_params._get_params import CommandLineParameters
+
+    arguments = ["run_binana.py", "-receptor", "receptor.pdb", "-ligand", "ligand.pdb"]
+
+    current = CommandLineParameters(arguments + ["-hydrogen_bond_angle_cutoff", "45"])
+    assert current.params["hydrogen_bond_angle_cutoff"] == 45.0
+    assert current.error.strip() == "", "The current name was reported as unused"
+
+    warnings = io.StringIO()
+    with contextlib.redirect_stdout(warnings):
+        former = CommandLineParameters(
+            arguments + ["-hydrogen_halogen_bond_angle_cutoff", "45"]
+        )
+
+    assert former.params["hydrogen_bond_angle_cutoff"] == 45.0, (
+        "The former name set "
+        + repr(former.params["hydrogen_bond_angle_cutoff"])
+        + " rather than 45.0"
+    )
+    assert (
+        former.error.strip() == ""
+    ), "The former name was reported as unused: " + repr(former.error)
+    assert "renamed" in warnings.getvalue(), "Using the former name said nothing"
+    assert "hydrogen_halogen_bond_angle_cutoff" not in former.params, (
+        "The former name became a parameter of its own, which would list the "
+        "cutoff twice in the log"
+    )
+
+
+def test_giving_both_angle_cutoff_names_is_an_error() -> None:
+    """Asserts the library refuses a call that passes a cutoff under both names.
+
+    One of them would otherwise win silently, and which one is an implementation
+    detail rather than something a caller could reason about.
+    """
+
+    import contextlib
+    import io
+
+    import binana
+
+    ligand_text = (
+        "ATOM      1  O   LIG X   1       0.000   0.000   0.000"
+        + "  1.00  0.00           O\n"
+    )
+    receptor_text = (
+        "ATOM      2  N   ASN A   1       2.800   0.000   0.000"
+        + "  1.00  0.00           N\n"
+    )
+
+    with contextlib.redirect_stdout(io.StringIO()):
+        ligand, receptor = binana.load_ligand_receptor.from_texts(
+            ligand_text, receptor_text
+        )
+
+    failed = ""
+    try:
+        with contextlib.redirect_stdout(io.StringIO()):
+            binana.interactions.get_all_interactions(
+                ligand,
+                receptor,
+                hydrogen_bond_angle_cutoff=45,
+                hydrogen_halogen_bond_angle_cutoff=45,
+            )
+    except Exception as error:
+        failed = str(error)
+
+    assert "hydrogen_bond_angle_cutoff" in failed, "Passing both names raised " + repr(
+        failed
+    )

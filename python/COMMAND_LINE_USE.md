@@ -94,12 +94,16 @@ Though we recommend using program defaults, the following command-line tags can
 also be specified: `-close_contacts_dist1_cutoff` `-close_contacts_dist2_cutoff`
 `-electrostatic_dist_cutoff` `-active_site_flexibility_dist_cutoff`
 `-hydrophobic_dist_cutoff` `-hydrogen_bond_dist_cutoff`
-`-hydrogen_halogen_bond_angle_cutoff` `-halogen_bond_dist_cutoff`
+`-hydrogen_bond_angle_cutoff` `-halogen_bond_dist_cutoff`
 `-pi_padding_dist` `-pi_pi_interacting_dist_cutoff`
 `-pi_stacking_angle_tolerance` `-T_stacking_angle_tolerance`
 `-T_stacking_closest_dist_cutoff` `-cation_pi_dist_cutoff`
 `-salt_bridge_dist_cutoff` `-metal_coordination_dist_cutoff`
 `-halogen_bond_angle_cutoff` `-hydrogens_optimized`
+
+`-hydrogen_bond_angle_cutoff` was called
+`-hydrogen_halogen_bond_angle_cutoff` when hydrogen and halogen bonds shared
+one cutoff. The former name still works, and says so when used.
 
 For example, if you want to tell BINANA to detect only hydrogen bonds where the
 donor and acceptor are less than 3.0 angstroms distant, run:
@@ -110,7 +114,7 @@ python3 run_binana.py -receptor /path/to/receptor.pdbqt -ligand /path/to/ligand.
 
 The `-hydrogens_optimized` tag takes `true` or `false` rather than a number. By
 default BINANA requires a hydrogen bond's donor-hydrogen-acceptor angle to meet
-`-hydrogen_halogen_bond_angle_cutoff` only for donors whose hydrogens the
+`-hydrogen_bond_angle_cutoff` only for donors whose hydrogens the
 surrounding heavy atoms hold in place, because the orientation a hydroxyl or
 similar rotatable group received from a tool that protonated the molecule in
 isolation says nothing about the complex. If you optimized the hydrogens in the

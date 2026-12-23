@@ -10,8 +10,8 @@ REMARK         close_contacts_dist2_cutoff     |             4.0
 REMARK          electrostatic_dist_cutoff      |             4.0            
 REMARK          halogen_bond_angle_cutoff      |             40.0           
 REMARK           halogen_bond_dist_cutoff      |             5.5            
+REMARK          hydrogen_bond_angle_cutoff     |             60.0           
 REMARK          hydrogen_bond_dist_cutoff      |             4.0            
-REMARK      hydrogen_halogen_bond_angle_cutoff |             60.0           
 REMARK             hydrogens_optimized         |            False           
 REMARK           hydrophobic_dist_cutoff       |             4.0            
 REMARK        metal_coordination_dist_cutoff   |             3.5            

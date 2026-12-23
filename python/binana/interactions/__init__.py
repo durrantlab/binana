@@ -15,7 +15,7 @@ from binana.interactions.default_params import (
     CLOSE_CONTACTS_DIST1_CUTOFF,
     CLOSE_CONTACTS_DIST2_CUTOFF,
     ELECTROSTATIC_DIST_CUTOFF,
-    HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
+    HYDROGEN_BOND_ANGLE_CUTOFF,
     HYDROGEN_BOND_DIST_CUTOFF,
     HALOGEN_BOND_DIST_CUTOFF,
     HALOGEN_BOND_ANGLE_CUTOFF,
@@ -278,7 +278,7 @@ def get_hydrogen_bonds(
         dist_cutoff (float, optional): The distance cutoff. Defaults to
             HYDROGEN_BOND_DIST_CUTOFF.
         angle_cutoff (float, optional): The angle cutoff. Defaults to
-            HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF.
+            HYDROGEN_BOND_ANGLE_CUTOFF.
         hydrogens_optimized (boolean, optional): Whether the hydrogen atoms
             were optimized in the context of the complex. If True, the measured
             donor-hydrogen-acceptor angle must satisfy angle_cutoff for every
@@ -297,7 +297,7 @@ def get_hydrogen_bonds(
     """
 
     dist_cutoff = _set_default(dist_cutoff, HYDROGEN_BOND_DIST_CUTOFF)
-    angle_cutoff = _set_default(angle_cutoff, HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF)
+    angle_cutoff = _set_default(angle_cutoff, HYDROGEN_BOND_ANGLE_CUTOFF)
     hydrogens_optimized = _set_default(hydrogens_optimized, HYDROGENS_OPTIMIZED)
 
     return _hydrogen_halogen_bonds.get_hydrogen_bonds(
@@ -599,7 +599,7 @@ def get_all_interactions(
     active_site_flexibility_dist_cutoff=None,
     hydrophobic_dist_cutoff=None,
     hydrogen_bond_dist_cutoff=None,
-    hydrogen_halogen_bond_angle_cutoff=None,
+    hydrogen_bond_angle_cutoff=None,
     halogen_bond_dist_cutoff=None,
     halogen_bond_angle_cutoff=None,
     pi_pi_general_dist_cutoff=None,
@@ -611,6 +611,7 @@ def get_all_interactions(
     metal_coordination_dist_cutoff=None,
     pi_padding=None,
     hydrogens_optimized=None,
+    hydrogen_halogen_bond_angle_cutoff=None,
 ):
     """A single function to identify and characterize all BINANA-supported
     protein/ligand interactions. Output is formatted like this::
@@ -649,10 +650,10 @@ def get_all_interactions(
             cutoff. Defaults to HYDROPHOBIC_DIST_CUTOFF.
         hydrogen_bond_dist_cutoff (float, optional): The hydrogen-bond distance
             cutoff. Defaults to HYDROGEN_BOND_DIST_CUTOFF.
-        hydrogen_halogen_bond_angle_cutoff (float, optional): The hydrogen-bond
+        hydrogen_bond_angle_cutoff (float, optional): The hydrogen-bond
             angle cutoff, as a deviation from linear. Defaults to
-            HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF. The name is kept for
-            compatibility; halogen bonds take the parameter below.
+            HYDROGEN_BOND_ANGLE_CUTOFF. Halogen bonds take the parameter
+            below.
         halogen_bond_dist_cutoff (float, optional): The halogen-bond distance
             cutoff. Defaults to HALOGEN_BOND_DIST_CUTOFF.
         halogen_bond_angle_cutoff (float, optional): The halogen-bond angle
@@ -685,6 +686,10 @@ def get_all_interactions(
             every hydrogen-bond donor. If False, donors whose hydrogen
             direction turns about a single bond, such as hydroxyls, are judged
             on heavy-atom geometry instead. Defaults to HYDROGENS_OPTIMIZED.
+        hydrogen_halogen_bond_angle_cutoff (float, optional): The former name
+            of hydrogen_bond_angle_cutoff, from when hydrogen and halogen bonds
+            shared one cutoff. Still honored, with a warning; giving both names
+            is an error.
 
     Returns:
         dict: Contains the atom tallies ("counts"), binana._structure.mol.Mol
@@ -710,8 +715,26 @@ def get_all_interactions(
     hydrogen_bond_dist_cutoff = _set_default(
         hydrogen_bond_dist_cutoff, HYDROGEN_BOND_DIST_CUTOFF
     )
-    hydrogen_halogen_bond_angle_cutoff = _set_default(
-        hydrogen_halogen_bond_angle_cutoff, HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF
+    if hydrogen_halogen_bond_angle_cutoff is not None:
+        # The former name of this parameter, from when hydrogen and halogen
+        # bonds shared one cutoff. Honored rather than ignored, since it is in
+        # released documentation, but a caller passing both has contradicted
+        # itself and is told so rather than having one silently win.
+        if hydrogen_bond_angle_cutoff is not None:
+            raise Exception(
+                "Both hydrogen_bond_angle_cutoff and its former name "
+                + "hydrogen_halogen_bond_angle_cutoff were given. Pass only "
+                + "hydrogen_bond_angle_cutoff."
+            )
+        print(
+            "WARNING: hydrogen_halogen_bond_angle_cutoff has been renamed to "
+            + "hydrogen_bond_angle_cutoff, since halogen bonds now take "
+            + "halogen_bond_angle_cutoff. The former name still works."
+        )
+        hydrogen_bond_angle_cutoff = hydrogen_halogen_bond_angle_cutoff
+
+    hydrogen_bond_angle_cutoff = _set_default(
+        hydrogen_bond_angle_cutoff, HYDROGEN_BOND_ANGLE_CUTOFF
     )
     halogen_bond_angle_cutoff = _set_default(
         halogen_bond_angle_cutoff, HALOGEN_BOND_ANGLE_CUTOFF
@@ -754,7 +777,7 @@ def get_all_interactions(
         ligand,
         receptor,
         hydrogen_bond_dist_cutoff,
-        hydrogen_halogen_bond_angle_cutoff,
+        hydrogen_bond_angle_cutoff,
         hydrogens_optimized,
     )
 

@@ -11,7 +11,7 @@ from binana.interactions.default_params import (
     CLOSE_CONTACTS_DIST1_CUTOFF,
     CLOSE_CONTACTS_DIST2_CUTOFF,
     ELECTROSTATIC_DIST_CUTOFF,
-    HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
+    HYDROGEN_BOND_ANGLE_CUTOFF,
     HYDROGEN_BOND_DIST_CUTOFF,
     HALOGEN_BOND_DIST_CUTOFF,
     HALOGEN_BOND_ANGLE_CUTOFF,
@@ -44,6 +44,15 @@ from os import sep
 import binana
 sep = "/"
 ?"""
+
+# Parameters that have been renamed, mapped from the former name to the
+# current one. The former name goes on working, since it appears in released
+# documentation and in scripts, but it is not a key of params: a renamed
+# parameter should not show up twice in the log's parameter table.
+_RENAMED_PARAMETERS = {
+    "hydrogen_halogen_bond_angle_cutoff": "hydrogen_bond_angle_cutoff",
+}
+
 
 """
 Class CommmandLineParameters
@@ -113,9 +122,7 @@ class CommandLineParameters:
         )
         self.params["hydrophobic_dist_cutoff"] = HYDROPHOBIC_DIST_CUTOFF
         self.params["hydrogen_bond_dist_cutoff"] = HYDROGEN_BOND_DIST_CUTOFF
-        self.params["hydrogen_halogen_bond_angle_cutoff"] = (
-            HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF
-        )
+        self.params["hydrogen_bond_angle_cutoff"] = HYDROGEN_BOND_ANGLE_CUTOFF
         self.params["halogen_bond_dist_cutoff"] = HALOGEN_BOND_DIST_CUTOFF
         self.params["halogen_bond_angle_cutoff"] = HALOGEN_BOND_ANGLE_CUTOFF
         self.params["hydrogens_optimized"] = HYDROGENS_OPTIMIZED
@@ -154,10 +161,25 @@ class CommandLineParameters:
                     continue
 
                 value = self.is_num(parameters[index + 1])
+
+                former_name = ""
+                if key in _RENAMED_PARAMETERS:
+                    former_name = key
+                    key = _RENAMED_PARAMETERS[key]
+
                 if key in list(self.params.keys()):
                     self.params[key] = value
                     parameters[index] = ""
                     parameters[index + 1] = ""
+                    if former_name != "":
+                        print(
+                            "WARNING: The -"
+                            + former_name
+                            + " parameter has been renamed to -"
+                            + key
+                            + ", since halogen bonds now take their own angle "
+                            + "cutoff. The former name still works."
+                        )
 
         self.params["hydrogens_optimized"] = self._as_boolean(
             "hydrogens_optimized", self.params["hydrogens_optimized"]

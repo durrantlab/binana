@@ -96,8 +96,7 @@ export const store = new Vuex.Store({
       metal_coordination_dist_cutoff:
         BinanaDefaults.METAL_COORDINATION_DIST_CUTOFF,
       hydrogen_bond_dist_cutoff: BinanaDefaults.HYDROGEN_BOND_DIST_CUTOFF,
-      hydrogen_halogen_bond_angle_cutoff:
-        BinanaDefaults.HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
+      hydrogen_bond_angle_cutoff: BinanaDefaults.HYDROGEN_BOND_ANGLE_CUTOFF,
       halogen_bond_dist_cutoff: BinanaDefaults.HALOGEN_BOND_DIST_CUTOFF,
       halogen_bond_angle_cutoff: BinanaDefaults.HALOGEN_BOND_ANGLE_CUTOFF,
       hydrogens_optimized: BinanaDefaults.HYDROGENS_OPTIMIZED,

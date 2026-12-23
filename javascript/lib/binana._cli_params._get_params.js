@@ -148,8 +148,8 @@ import {
   HALOGEN_BOND_ANGLE_CUTOFF,
   HALOGEN_BOND_DIST_CUTOFF,
   HYDROGENS_OPTIMIZED,
+  HYDROGEN_BOND_ANGLE_CUTOFF,
   HYDROGEN_BOND_DIST_CUTOFF,
-  HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
   HYDROPHOBIC_DIST_CUTOFF,
   LIGAND,
   METAL_COORDINATION_DIST_CUTOFF,
@@ -168,6 +168,9 @@ import {
 } from "./binana.interactions.default_params.js";
 var __name__ = "binana._cli_params._get_params";
 export var sep = "/";
+export var _RENAMED_PARAMETERS = dict({
+  hydrogen_halogen_bond_angle_cutoff: "hydrogen_bond_angle_cutoff",
+});
 export var CommandLineParameters = __class__(
   "CommandLineParameters",
   [object],
@@ -221,8 +224,7 @@ export var CommandLineParameters = __class__(
           ACTIVE_SITE_FLEXIBILITY_DIST_CUTOFF;
         self.params["hydrophobic_dist_cutoff"] = HYDROPHOBIC_DIST_CUTOFF;
         self.params["hydrogen_bond_dist_cutoff"] = HYDROGEN_BOND_DIST_CUTOFF;
-        self.params["hydrogen_halogen_bond_angle_cutoff"] =
-          HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF;
+        self.params["hydrogen_bond_angle_cutoff"] = HYDROGEN_BOND_ANGLE_CUTOFF;
         self.params["halogen_bond_dist_cutoff"] = HALOGEN_BOND_DIST_CUTOFF;
         self.params["halogen_bond_angle_cutoff"] = HALOGEN_BOND_ANGLE_CUTOFF;
         self.params["hydrogens_optimized"] = HYDROGENS_OPTIMIZED;
@@ -256,10 +258,25 @@ export var CommandLineParameters = __class__(
               continue;
             }
             var value = self.is_num(parameters[index + 1]);
+            var former_name = "";
+            if (__in__(key, _RENAMED_PARAMETERS)) {
+              var former_name = key;
+              var key = _RENAMED_PARAMETERS[key];
+            }
             if (__in__(key, list(self.params.py_keys()))) {
               self.params[key] = value;
               parameters[index] = "";
               parameters[index + 1] = "";
+              if (former_name != "") {
+                print(
+                  "WARNING: The -" +
+                    former_name +
+                    " parameter has been renamed to -" +
+                    key +
+                    ", since halogen bonds now take their own angle " +
+                    "cutoff. The former name still works.",
+                );
+              }
             }
           }
         }

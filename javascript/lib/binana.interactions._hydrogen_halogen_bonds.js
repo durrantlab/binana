@@ -155,8 +155,8 @@ import {
   HALOGEN_BOND_ANGLE_CUTOFF,
   HALOGEN_BOND_DIST_CUTOFF,
   HYDROGENS_OPTIMIZED,
+  HYDROGEN_BOND_ANGLE_CUTOFF,
   HYDROGEN_BOND_DIST_CUTOFF,
-  HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
 } from "./binana.interactions.default_params.js";
 import { _set_default } from "./binana._utils.shim.js";
 var __name__ = "binana.interactions._hydrogen_halogen_bonds";
@@ -610,10 +610,7 @@ export var _get_hydrogen_or_halogen_bonds = function (
     hydrogen_bond ? HYDROGEN_BOND_DIST_CUTOFF : HALOGEN_BOND_DIST_CUTOFF,
   );
   if (hydrogen_bond) {
-    var angle_cutoff = _set_default(
-      angle_cutoff,
-      HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
-    );
+    var angle_cutoff = _set_default(angle_cutoff, HYDROGEN_BOND_ANGLE_CUTOFF);
   } else {
     var angle_cutoff = _set_default(angle_cutoff, HALOGEN_BOND_ANGLE_CUTOFF);
   }

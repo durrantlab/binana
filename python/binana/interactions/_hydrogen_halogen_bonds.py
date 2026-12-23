@@ -4,7 +4,7 @@
 
 from binana._utils.shim import _set_default
 from binana.interactions.default_params import (
-    HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
+    HYDROGEN_BOND_ANGLE_CUTOFF,
     HYDROGEN_BOND_DIST_CUTOFF,
     HALOGEN_BOND_DIST_CUTOFF,
     HALOGEN_BOND_ANGLE_CUTOFF,
@@ -555,9 +555,8 @@ def _get_hydrogen_or_halogen_bonds(
         dist_cutoff (float, optional): The distance cutoff. Defaults to
             HYDROGEN_BOND_DIST_CUTOFF or HALOGEN_BOND_DIST_CUTOFF.
         angle_cutoff (float, optional): The angle cutoff, as a deviation from
-            linear. Defaults to HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF for hydrogen
-            bonds and to the stricter HALOGEN_BOND_ANGLE_CUTOFF for halogen
-            bonds.
+            linear. Defaults to HYDROGEN_BOND_ANGLE_CUTOFF for hydrogen bonds
+            and to the stricter HALOGEN_BOND_ANGLE_CUTOFF for halogen bonds.
         hydrogen_bond (boolean, optional): If True, calculates hydrogen bonds.
             Otherwise, calculates halogen bonds. Defaults to True.
         hydrogens_optimized (boolean, optional): Whether the hydrogen atoms
@@ -584,7 +583,7 @@ def _get_hydrogen_or_halogen_bonds(
         HYDROGEN_BOND_DIST_CUTOFF if hydrogen_bond else HALOGEN_BOND_DIST_CUTOFF,
     )
     if hydrogen_bond:
-        angle_cutoff = _set_default(angle_cutoff, HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF)
+        angle_cutoff = _set_default(angle_cutoff, HYDROGEN_BOND_ANGLE_CUTOFF)
     else:
         angle_cutoff = _set_default(angle_cutoff, HALOGEN_BOND_ANGLE_CUTOFF)
     hydrogens_optimized = _set_default(hydrogens_optimized, HYDROGENS_OPTIMIZED)
@@ -806,7 +805,7 @@ def get_hydrogen_bonds(
         dist_cutoff (float, optional): The distance cutoff. Defaults to
             HYDROGEN_BOND_DIST_CUTOFF.
         angle_cutoff (float, optional): The angle cutoff. Defaults to
-            HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF.
+            HYDROGEN_BOND_ANGLE_CUTOFF.
         hydrogens_optimized (boolean, optional): Whether the hydrogen atoms
             were optimized in the context of the complex. If True, the measured
             donor-hydrogen-acceptor angle must satisfy angle_cutoff for every

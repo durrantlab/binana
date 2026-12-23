@@ -36,7 +36,7 @@ def run(args=None):
             "-active_site_flexibility_dist_cutoff", "4",
             "-hydrophobic_dist_cutoff", "4",
             "-hydrogen_bond_dist_cutoff", "4",
-            "-hydrogen_halogen_bond_angle_cutoff", "40",
+            "-hydrogen_bond_angle_cutoff", "40",
             "-halogen_bond_dist_cutoff", "5.5",
             "-pi_padding_dist", "0.75",
             "-pi_pi_interacting_dist_cutoff", "7.5",

@@ -551,11 +551,11 @@ export function setup(): void {
                                             acceptor." placeholder="$store.state.hydrogen_bond_dist_cutoff"
                                         ></numeric-input>
                                         <numeric-input
-                                            label="Hydrogen and Halogen Bond Angle Cutoff"
-                                            id="hydrogen_halogen_bond_angle_cutoff"
-                                            description="A hydrogen or halogen bond is identified if the angle formed
-                                            between the donor, the hydrogen/halide atom, and the acceptor is no
-                                            greater than this number of degrees." placeholder="$store.state.hydrogen_halogen_bond_angle_cutoff"
+                                            label="Hydrogen Bond Angle Cutoff"
+                                            id="hydrogen_bond_angle_cutoff"
+                                            description="A hydrogen bond is identified if the angle formed
+                                            between the donor, the hydrogen atom, and the acceptor departs from
+                                            linear by no more than this number of degrees." placeholder="$store.state.hydrogen_bond_angle_cutoff"
                                         ></numeric-input>
                                         <numeric-input
                                             label="Halogen Bond Dist Cutoff"

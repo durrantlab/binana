@@ -162,8 +162,8 @@ import {
   HALOGEN_BOND_ANGLE_CUTOFF,
   HALOGEN_BOND_DIST_CUTOFF,
   HYDROGENS_OPTIMIZED,
+  HYDROGEN_BOND_ANGLE_CUTOFF,
   HYDROGEN_BOND_DIST_CUTOFF,
-  HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
   HYDROPHOBIC_DIST_CUTOFF,
   PI_PADDING_DIST,
   PI_PI_INTERACTING_DIST_CUTOFF,
@@ -183,8 +183,8 @@ export {
   HALOGEN_BOND_ANGLE_CUTOFF,
   HALOGEN_BOND_DIST_CUTOFF,
   HYDROGENS_OPTIMIZED,
+  HYDROGEN_BOND_ANGLE_CUTOFF,
   HYDROGEN_BOND_DIST_CUTOFF,
-  HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
   HYDROPHOBIC_DIST_CUTOFF,
   METAL_COORDINATION_DIST_CUTOFF,
   PI_PADDING_DIST,
@@ -335,10 +335,7 @@ export var get_hydrogen_bonds = function (
     var hydrogens_optimized = null;
   }
   var dist_cutoff = _set_default(dist_cutoff, HYDROGEN_BOND_DIST_CUTOFF);
-  var angle_cutoff = _set_default(
-    angle_cutoff,
-    HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
-  );
+  var angle_cutoff = _set_default(angle_cutoff, HYDROGEN_BOND_ANGLE_CUTOFF);
   var hydrogens_optimized = _set_default(
     hydrogens_optimized,
     HYDROGENS_OPTIMIZED,
@@ -451,7 +448,7 @@ export var get_all_interactions = function (
   active_site_flexibility_dist_cutoff,
   hydrophobic_dist_cutoff,
   hydrogen_bond_dist_cutoff,
-  hydrogen_halogen_bond_angle_cutoff,
+  hydrogen_bond_angle_cutoff,
   halogen_bond_dist_cutoff,
   halogen_bond_angle_cutoff,
   pi_pi_general_dist_cutoff,
@@ -463,6 +460,7 @@ export var get_all_interactions = function (
   metal_coordination_dist_cutoff,
   pi_padding,
   hydrogens_optimized,
+  hydrogen_halogen_bond_angle_cutoff,
 ) {
   if (
     typeof closest_dist_cutoff == "undefined" ||
@@ -507,11 +505,11 @@ export var get_all_interactions = function (
     var hydrogen_bond_dist_cutoff = null;
   }
   if (
-    typeof hydrogen_halogen_bond_angle_cutoff == "undefined" ||
-    (hydrogen_halogen_bond_angle_cutoff != null &&
-      hydrogen_halogen_bond_angle_cutoff.hasOwnProperty("__kwargtrans__"))
+    typeof hydrogen_bond_angle_cutoff == "undefined" ||
+    (hydrogen_bond_angle_cutoff != null &&
+      hydrogen_bond_angle_cutoff.hasOwnProperty("__kwargtrans__"))
   ) {
-    var hydrogen_halogen_bond_angle_cutoff = null;
+    var hydrogen_bond_angle_cutoff = null;
   }
   if (
     typeof halogen_bond_dist_cutoff == "undefined" ||
@@ -589,6 +587,13 @@ export var get_all_interactions = function (
   ) {
     var hydrogens_optimized = null;
   }
+  if (
+    typeof hydrogen_halogen_bond_angle_cutoff == "undefined" ||
+    (hydrogen_halogen_bond_angle_cutoff != null &&
+      hydrogen_halogen_bond_angle_cutoff.hasOwnProperty("__kwargtrans__"))
+  ) {
+    var hydrogen_halogen_bond_angle_cutoff = null;
+  }
   var closest_dist_cutoff = _set_default(
     closest_dist_cutoff,
     CLOSE_CONTACTS_DIST1_CUTOFF,
@@ -613,9 +618,26 @@ export var get_all_interactions = function (
     hydrogen_bond_dist_cutoff,
     HYDROGEN_BOND_DIST_CUTOFF,
   );
-  var hydrogen_halogen_bond_angle_cutoff = _set_default(
-    hydrogen_halogen_bond_angle_cutoff,
-    HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF,
+  if (hydrogen_halogen_bond_angle_cutoff !== null) {
+    if (hydrogen_bond_angle_cutoff !== null) {
+      var __except0__ = Exception(
+        "Both hydrogen_bond_angle_cutoff and its former name " +
+          "hydrogen_halogen_bond_angle_cutoff were given. Pass only " +
+          "hydrogen_bond_angle_cutoff.",
+      );
+      __except0__.__cause__ = null;
+      throw __except0__;
+    }
+    print(
+      "WARNING: hydrogen_halogen_bond_angle_cutoff has been renamed to " +
+        "hydrogen_bond_angle_cutoff, since halogen bonds now take " +
+        "halogen_bond_angle_cutoff. The former name still works.",
+    );
+    var hydrogen_bond_angle_cutoff = hydrogen_halogen_bond_angle_cutoff;
+  }
+  var hydrogen_bond_angle_cutoff = _set_default(
+    hydrogen_bond_angle_cutoff,
+    HYDROGEN_BOND_ANGLE_CUTOFF,
   );
   var halogen_bond_angle_cutoff = _set_default(
     halogen_bond_angle_cutoff,
@@ -675,7 +697,7 @@ export var get_all_interactions = function (
     ligand,
     receptor,
     hydrogen_bond_dist_cutoff,
-    hydrogen_halogen_bond_angle_cutoff,
+    hydrogen_bond_angle_cutoff,
     hydrogens_optimized,
   );
   var halogen_bonds = get_halogen_bonds(

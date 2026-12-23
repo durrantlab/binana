@@ -71,7 +71,7 @@ def _get_all_interactions(parameters):
         parameters.params["active_site_flexibility_dist_cutoff"],
         parameters.params["hydrophobic_dist_cutoff"],
         parameters.params["hydrogen_bond_dist_cutoff"],
-        parameters.params["hydrogen_halogen_bond_angle_cutoff"],
+        parameters.params["hydrogen_bond_angle_cutoff"],
         parameters.params["halogen_bond_dist_cutoff"],
         parameters.params["halogen_bond_angle_cutoff"],
         parameters.params["pi_pi_interacting_dist_cutoff"],

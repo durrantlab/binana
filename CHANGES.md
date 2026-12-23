@@ -204,6 +204,14 @@
      files carry hydrogen atoms, since the library treats the option as a
      mistake when neither molecule has any; it is also cleared before a run
      that would otherwise send it for a structure without them.
+   - `hydrogen_halogen_bond_angle_cutoff` is now `hydrogen_bond_angle_cutoff`,
+     and the constant `HYDROGEN_HALOGEN_BOND_ANGLE_CUTOFF` is now
+     `HYDROGEN_BOND_ANGLE_CUTOFF`. It stopped applying to halogen bonds when
+     those gained `halogen_bond_angle_cutoff`. The former spelling still works
+     everywhere it worked before, on the command line, as a keyword argument to
+     `get_all_interactions`, and as a constant, and reports once that it has
+     moved; passing both names to `get_all_interactions` is an error. The log's
+     parameter table lists the current name.
    - A parameter whose value is a boolean is now read as one. Every value was
      passed through `float()` where it looked like a number, and a boolean
      does, so `True` became 1.0 and the true/false parameters rejected it for
